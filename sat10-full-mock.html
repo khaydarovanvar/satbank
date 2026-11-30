@@ -1,0 +1,488 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>SAT Practice Test 10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --hdr:#0a2240;--hdr-text:#fff;--hdr-accent:#4a90d9;
+  --bg:#f5f5f5;--surface:#fff;--surface-alt:#f0f2f5;
+  --ink:#1a1a1a;--ink-soft:#4a4a4a;--muted:#6b7280;--faint:#9ca3af;
+  --rule:#d1d5db;--rule-soft:#e5e7eb;
+  --blue:#1a5276;--blue-light:#d4e6f1;--blue-dark:#0a2240;
+  --green:#27ae60;--green-bg:#d5f5e3;--red:#e74c3c;--red-bg:#fadbd8;
+  --orange:#f39c12;--orange-bg:#fef3cd;
+  --sans:"Inter",-apple-system,system-ui,sans-serif;--mono:"JetBrains Mono",monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1d23;--surface:#22262e;--surface-alt:#2a2e38;--ink:#e4e6eb;--ink-soft:#b8bcc8;
+  --muted:#8890a0;--faint:#5c6478;--rule:#3a3f4a;--rule-soft:#2e323c;
+  --blue-light:#1a2d42;--green-bg:#1a3028;--red-bg:#3a1a18;--orange-bg:#3a2e10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1d23;--surface:#22262e;--surface-alt:#2a2e38;--ink:#e4e6eb;
+  --ink-soft:#b8bcc8;--muted:#8890a0;--faint:#5c6478;--rule:#3a3f4a;--rule-soft:#2e323c;
+  --blue-light:#1a2d42;--green-bg:#1a3028;--red-bg:#3a1a18;--orange-bg:#3a2e10;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--hdr);color:var(--hdr-text);display:none;height:52px}
+.hdr.show{display:flex}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 20px;height:100%}
+.hdr-left{display:flex;align-items:center;gap:16px}
+.hdr-logo{font-weight:700;font-size:16px;letter-spacing:.5px}.hdr-logo span{color:var(--hdr-accent)}
+.hdr-section{font-size:13px;font-weight:500;opacity:.85;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-center{display:flex;align-items:center;gap:12px}
+.hdr-timer{font-family:var(--mono);font-size:18px;font-weight:600;background:rgba(255,255,255,.12);padding:4px 14px;border-radius:4px;min-width:70px;text-align:center}
+.hdr-timer.warn{background:rgba(231,76,60,.3);color:#fca5a5}
+.hdr-hide-timer{font-size:11px;opacity:.7;cursor:pointer;text-decoration:underline}
+.hdr-right{display:flex;align-items:center;gap:16px;font-size:13px}
+.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:var(--surface)}
+.landing-logo{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.landing h1{font-size:clamp(26px,4.5vw,38px);font-weight:700;margin-bottom:6px;text-wrap:balance}
+.landing .sub{color:var(--muted);font-size:14px;margin-bottom:32px}
+.landing-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:620px;width:100%;margin-bottom:28px}
+.info-card{background:var(--surface-alt);border:1px solid var(--rule-soft);border-radius:6px;padding:14px 12px;text-align:left}
+.info-card .label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.info-card .val{font-size:19px;font-weight:700;color:var(--blue)}
+.info-card .detail{font-size:12px;color:var(--faint);margin-top:1px}
+.adaptive-note{max-width:620px;font-size:12.5px;color:var(--muted);background:var(--blue-light);border-radius:6px;padding:10px 14px;margin-bottom:28px;line-height:1.5;text-align:left}
+.btn-begin{background:var(--blue);color:#fff;border:none;font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 40px;border-radius:6px;cursor:pointer}
+.btn-begin:hover{background:var(--blue-dark)}
+.name-input{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:28px;width:100%;max-width:360px}
+.name-input label{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.name-input input{width:100%;padding:10px 14px;border:2px solid var(--rule);border-radius:6px;font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--surface);outline:none;text-align:center}
+.name-input input:focus{border-color:var(--blue)}
+.name-input .name-err{font-size:12px;color:var(--red);display:none}
+.main{display:none;padding-top:52px;height:100vh;overflow:hidden}
+.main.show{display:flex;flex-direction:column}
+.dir-overlay{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:20px}
+.dir-overlay.show{display:flex}
+.dir-box{background:var(--surface);border-radius:8px;padding:32px;max-width:560px;width:100%;max-height:80vh;overflow-y:auto}
+.dir-box h2{font-size:18px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.dir-box .dir-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.dir-box p{font-size:14px;line-height:1.7;color:var(--ink-soft);margin-bottom:20px}
+.dir-box .adaptive-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-light);padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.dir-box .btn-begin{width:100%}
+.content-area{flex:1;display:flex;overflow:hidden}
+.pane{flex:1;overflow-y:auto;padding:24px;background:var(--surface);max-width:860px;margin:0 auto;width:100%}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:1px solid var(--rule-soft);padding-bottom:10px}
+.q-number{font-size:14px;font-weight:700}
+.q-tags{display:flex;gap:6px;margin-left:10px}
+.q-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:4px;background:var(--surface-alt);color:var(--muted)}
+.q-tag.Easy{background:var(--green-bg);color:var(--green)}
+.q-tag.Medium{background:var(--orange-bg);color:var(--orange)}
+.q-tag.Hard{background:var(--red-bg);color:var(--red)}
+.q-flag{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;background:transparent}
+.q-flag:hover{border-color:var(--orange);color:var(--orange)}
+.q-flag.flagged{border-color:var(--orange);background:var(--orange-bg);color:var(--orange)}
+.q-flag svg{width:14px;height:14px}
+.qtext{font-size:16px;line-height:1.65;margin-bottom:14px;white-space:pre-wrap}
+.qtext .katex{font-size:1.02em}
+.figwrap{margin:4px 0 18px;max-width:640px}
+.figwrap svg{max-width:100%;height:auto}
+.datatable{border-collapse:collapse;font-size:13px;margin:4px 0 18px}
+.datatable th,.datatable td{border:1px solid var(--rule);padding:6px 12px;text-align:center}
+.datatable th{background:var(--surface-alt);font-weight:600}
+.options{display:grid;gap:8px;max-width:640px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:6px;cursor:pointer;transition:all .12s;font-size:14px;line-height:1.5;background:var(--surface)}
+.opt:hover{border-color:var(--blue);background:var(--blue-light)}
+.opt.selected{border-color:var(--blue);background:var(--blue-light);font-weight:500}
+.opt.correct-reveal{border-color:var(--green);background:var(--green-bg)}
+.opt.wrong-reveal{border-color:var(--red);background:var(--red-bg)}
+.opt .letter{width:28px;height:28px;border:2px solid var(--rule);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted)}
+.opt.selected .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.correct-reveal .letter{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong-reveal .letter{background:var(--red);border-color:var(--red);color:#fff}
+.opt .opt-text{padding-top:3px;min-width:0}
+.spr-wrap{margin-top:4px}
+.spr-input{font-family:var(--mono);font-size:16px;border:2px solid var(--rule);border-radius:6px;padding:10px 14px;width:220px;max-width:100%;background:var(--surface);color:var(--ink)}
+.spr-input:focus{outline:none;border-color:var(--blue)}
+.spr-label{font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+.explanation{font-size:13px;padding:10px 14px;margin-top:12px;border-radius:6px;max-width:640px;line-height:1.6}
+.bottom-bar{background:var(--surface);border-top:1px solid var(--rule);padding:8px 16px;display:none;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;position:relative;z-index:10}
+.bottom-bar.show{display:flex}
+.nav-btn{background:var(--surface-alt);border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:13px;padding:8px 20px;border-radius:4px;cursor:pointer}
+.nav-btn:hover{background:var(--blue-light);border-color:var(--blue)}
+.nav-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.nav-btn.primary:hover{background:var(--blue-dark)}
+.nav-btn:disabled{opacity:.4;cursor:default}
+.q-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.q-dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;background:var(--surface);font-family:var(--mono)}
+.q-dot:hover{border-color:var(--blue)}
+.q-dot.current{border-color:var(--blue);background:var(--blue);color:#fff}
+.q-dot.answered{background:var(--blue-light);border-color:var(--blue);color:var(--blue)}
+.q-dot.flagged{border-color:var(--orange);position:relative}
+.q-dot.flagged::after{content:"";position:absolute;top:-2px;right:-2px;width:7px;height:7px;background:var(--orange);border-radius:50%}
+.results{display:none;padding:40px 20px;text-align:center;overflow-y:auto;flex:1}
+.results.show{display:block}
+.results h2{font-size:24px;font-weight:700;margin-bottom:4px}
+.results .sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+.sat-score-hero{margin:0 auto 20px;max-width:700px;background:linear-gradient(135deg,#1e3a5f,#2c5282);border-radius:12px;padding:32px 24px;color:#fff}
+.sat-score-hero .sat-total{font-size:64px;font-weight:800;line-height:1}
+.sat-score-hero .sat-max{font-size:22px;font-weight:400;opacity:.7}
+.sat-section-scores{display:flex;justify-content:center;gap:32px;margin-top:16px}
+.sat-section-scores .sec-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+.sat-section-scores .sec-val{font-size:28px;font-weight:700}
+.path-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 24px}
+.path-badge{display:inline-block;font-size:13px;font-weight:600;padding:8px 16px;border-radius:20px}
+.path-hard{background:var(--green-bg);color:var(--green)}
+.path-easy{background:var(--orange-bg);color:var(--orange)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:760px;margin:0 auto 28px}
+.score-card{background:var(--surface);border:1px solid var(--rule-soft);border-radius:8px;padding:16px;text-align:left}
+.sc-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.sc-val{font-size:28px;font-weight:700}
+.sc-sub{font-size:12px;color:var(--faint);margin-bottom:6px}
+.score-bar{height:6px;background:var(--surface-alt);border-radius:3px;overflow:hidden}
+.score-bar .fill{height:100%;border-radius:3px}
+.section-title{max-width:900px;margin:36px auto 14px;text-align:left;font-size:16px;font-weight:700;color:var(--blue);border-bottom:2px solid var(--blue-light);padding-bottom:6px}
+.analysis-table{max-width:900px;margin:0 auto 10px;text-align:left;border-collapse:collapse;width:100%;font-size:13px}
+.analysis-table th,.analysis-table td{padding:8px 12px;border-bottom:1px solid var(--rule-soft)}
+.analysis-table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;text-align:left}
+.analysis-table td.num{text-align:center;font-family:var(--mono)}
+.mini-bar{display:inline-block;width:80px;height:6px;background:var(--surface-alt);border-radius:3px;overflow:hidden;vertical-align:middle;margin-left:8px}
+.mini-bar .fill{height:100%;border-radius:3px}
+.q-breakdown{max-width:900px;margin:0 auto 24px;text-align:left}
+.q-breakdown h3{font-size:14px;font-weight:700;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule-soft)}
+.q-grid{display:flex;flex-wrap:wrap;gap:5px}
+.q-cell{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:var(--mono);cursor:default;position:relative}
+.q-cell.right{background:var(--green-bg);color:var(--green)}
+.q-cell.wrong{background:var(--red-bg);color:var(--red)}
+.q-cell.skip{background:var(--surface-alt);color:var(--muted)}
+.results-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@media(max-width:700px){.hdr-section{display:none}.pane{padding:16px}.hdr-inner{padding:0 12px}.q-nav{max-width:100%}
+  .sat-score-hero .sat-total{font-size:48px}.sat-section-scores{gap:20px}.analysis-table{font-size:12px}.mini-bar{width:50px}}
+</style>
+</head><body>
+
+<div id="landing" class="landing">
+  <div class="landing-logo">SAT QBank</div>
+  <h1>SAT Practice Test 10</h1>
+  <p class="sub">Full-length adaptive mock exam &middot; Bluebook-style</p>
+  <div class="landing-info">
+    <div class="info-card"><div class="label">Section 1</div><div class="val">Reading &amp; Writing</div><div class="detail">2 modules &middot; 54 questions &middot; 64 min</div></div>
+    <div class="info-card"><div class="label">Section 2</div><div class="val">Math</div><div class="detail">2 modules &middot; 44 questions &middot; 70 min</div></div>
+    <div class="info-card"><div class="label">Total Time</div><div class="val">2 hr 14 min</div><div class="detail">Timed per module</div></div>
+    <div class="info-card"><div class="label">Questions</div><div class="val">98</div><div class="detail">Multiple choice</div></div>
+  </div>
+  <div class="adaptive-note"><b>Adaptive Test.</b> Both sections adapt. Score about 60% or higher on Module 1 of Reading &amp; Writing (and again on Module 1 of Math) and you advance to a harder Module 2 with a higher score ceiling, just like the real digital SAT. Below that, you get a standard Module 2.</div>
+  <div class="name-input">
+    <label>Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+    <div class="name-err" id="nameErr">Please enter your name to begin</div>
+  </div>
+  <button class="btn-begin" onclick="beginTest()">Begin Test</button>
+</div>
+
+<div class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-left"><div class="hdr-logo"><span>SAT</span> Practice</div><div class="hdr-section" id="hdrSection"></div></div>
+    <div class="hdr-center"><div class="hdr-timer" id="hdrTimer">32:00</div><span class="hdr-hide-timer" id="hdrHideTimer" onclick="toggleTimer()">Hide</span></div>
+    <div class="hdr-right"><span id="hdrProgress"></span></div>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="dir-overlay" id="dirOverlay">
+    <div class="dir-box">
+      <h2 id="dirTitle"></h2><div class="dir-sub" id="dirSub"></div>
+      <div id="dirTag"></div>
+      <p id="dirText"></p>
+      <button class="btn-begin" onclick="closeDirections()">Start Module</button>
+    </div>
+  </div>
+  <div class="content-area" id="contentArea"><div class="pane" id="pane"></div></div>
+  <div class="results" id="results">
+    <h2>Test Complete</h2><p class="sub">Here is your detailed score report</p>
+    <div id="satScoreHero"></div><div id="pathBadges"></div>
+    <div class="score-grid" id="scoreGrid"></div>
+    <div id="analysisArea"></div>
+    <div id="qBreakdown"></div>
+    <div class="results-btns"><button class="nav-btn" onclick="reviewAnswers()">Review All Answers</button></div>
+    <div id="saveStatus" style="margin-top:14px;font-size:13px"></div>
+  </div>
+  <div class="bottom-bar" id="bottomBar">
+    <button class="nav-btn" id="btnPrev" onclick="goQ(-1)">Back</button>
+    <div class="q-nav" id="qNav"></div>
+    <button class="nav-btn primary" id="btnNext" onclick="goQ(1)">Next</button>
+  </div>
+</div>
+
+<script src="figures.js"></script>
+<script src="sat10_questions_data.js"></script>
+<script>
+var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzGbRelzG1sMo5RrMhfvX8D-E4D-yjJRN_Rp1vmb7btqAfto5prtNRGTr7CwCupIhXXw/exec";
+var RWDIR = 'The questions in this section address a number of important reading and writing skills. Each question includes one or more passages. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s). All questions in this section are multiple-choice with four answer choices.';
+var MATHDIR = 'The questions in this section address a number of important math skills. Use of a calculator is permitted for all questions. Unless otherwise indicated: all variables and expressions represent real numbers; figures are drawn to scale; all figures lie in a plane; the domain of a given function is the set of all real numbers x for which f(x) is a real number.';
+
+var MODULES = [
+  {id:'rw1', section:'Section 1, Module 1: Reading and Writing', time:32, count:27, type:'rw', dir:RWDIR, q:SAT1Q.RW1},
+  {id:'rw2', section:'Section 1, Module 2: Reading and Writing', time:32, count:27, type:'rw', dir:RWDIR, q:null},
+  {id:'m1',  section:'Section 2, Module 1: Math',               time:35, count:22, type:'math', dir:MATHDIR, q:SAT1Q.M1},
+  {id:'m2',  section:'Section 2, Module 2: Math',               time:35, count:22, type:'math', dir:MATHDIR, q:null}
+];
+var RW_CUTOFF = 16;   // >=16/27 on RW Module 1 -> hard path
+var MATH_CUTOFF = 13; // >=13/22 on Math Module 1 -> hard path
+
+var S = {mod:0,qi:0,answers:{},flags:{},timers:{},timerInt:null,timerHidden:false,submitted:false,reviewing:false,studentName:'',rwPath:null,mathPath:null};
+
+function el(id){return document.getElementById(id);}
+function sprOk(val,ans){
+  if(val==null)return false;
+  var u=String(val).replace(/\s/g,'').toLowerCase();
+  return String(ans).split(',').some(function(a){return a.replace(/\s/g,'').toLowerCase()===u;});
+}
+function beginTest(){
+  var name=el('studentName').value.trim();
+  if(!name){el('nameErr').style.display='block';el('studentName').focus();return;}
+  S.studentName=name;el('nameErr').style.display='none';
+  el('landing').style.display='none';el('hdr').classList.add('show');
+  el('main').classList.add('show');el('bottomBar').classList.add('show');
+  showDirections(0);
+}
+function showDirections(mi){
+  var m=MODULES[mi];
+  el('dirTitle').textContent=m.section;
+  el('dirSub').textContent=m.count+' Questions · '+m.time+' Minutes';
+  var tag='';
+  if(m.id==='rw2'){ tag = S.rwPath==='hard'
+      ? '<div class="adaptive-tag">Adaptive: higher-difficulty module (you scored '+S.rw1correct+'/27 on RW Module 1)</div>'
+      : '<div class="adaptive-tag">Adaptive: standard-difficulty module (you scored '+S.rw1correct+'/27 on RW Module 1)</div>'; }
+  if(m.id==='m2'){ tag = S.mathPath==='hard'
+      ? '<div class="adaptive-tag">Adaptive: higher-difficulty module (you scored '+S.m1correct+'/22 on Math Module 1)</div>'
+      : '<div class="adaptive-tag">Adaptive: standard-difficulty module (you scored '+S.m1correct+'/22 on Math Module 1)</div>'; }
+  el('dirTag').innerHTML=tag;
+  el('dirText').textContent=m.dir;
+  el('dirOverlay').classList.add('show');
+}
+function closeDirections(){el('dirOverlay').classList.remove('show');loadQuestion();startTimer(S.mod);}
+
+function loadQuestion(){
+  var m=MODULES[S.mod],q=m.q[S.qi],key=S.mod+'_'+S.qi;
+  var html='<div class="q-header"><div style="display:flex;align-items:center"><span class="q-number">Question '+(S.qi+1)+' of '+m.count+'</span>'+
+    '<div class="q-tags"><span class="q-tag '+q.diff+'">'+q.diff+'</span></div></div>'+
+    '<button class="q-flag'+(S.flags[key]?' flagged':'')+'" onclick="toggleFlag()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2v12M3 2l9 4-9 4"/></svg>Mark for Review</button></div>';
+
+  html += '<div class="qtext">'+q.text+'</div>';
+
+  if(m.type==='math'){
+    if(q.figure && q.figure.type==='table'){
+      html += '<div class="figwrap"><table class="datatable"><tr>'+q.figure.headers.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+      q.figure.rows.forEach(function(r){ html+='<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>'; });
+      html += '</table></div>';
+    } else if(q.figure){
+      html += '<div class="figwrap">'+renderFigure(q.figure)+'</div>';
+    }
+    if(q.figureSVG){ html += '<div class="figwrap">'+q.figureSVG+'</div>'; }
+  }
+
+  var choiceList = q.choicesHTML || q.choices;
+  if(choiceList){
+    html+='<div class="options">';
+    choiceList.forEach(function(c,j){
+      var sel=S.answers[key]===j,cls='opt'+(sel?' selected':'');
+      if(S.reviewing){ if(j===q.ansIdx)cls+=' correct-reveal'; else if(sel&&j!==q.ansIdx)cls+=' wrong-reveal'; }
+      var letter=String.fromCharCode(65+j);
+      html+='<div class="'+cls+'" onclick="pickOpt('+j+')"><span class="letter">'+letter+'</span><span class="opt-text">'+c+'</span></div>';
+    });
+    html+='</div>';
+    if(S.reviewing){var ok=S.answers[key]===q.ansIdx;
+      html+='<div class="explanation" style="background:'+(ok?'var(--green-bg)':'var(--red-bg)')+'">'+(ok?'Correct!':'Correct answer: '+String.fromCharCode(65+q.ansIdx)+(S.answers[key]==null?' (you skipped this)':''))+(q.rationale?'<br><br>'+q.rationale:'')+'</div>';}
+  } else {
+    var val=typeof S.answers[key]==='string'?S.answers[key]:'';
+    html+='<div class="spr-wrap"><input type="text" class="spr-input" value="'+val+'" placeholder="Your answer" oninput="saveSPR(this.value)"><div class="spr-label">Student-Produced Response &mdash; type your answer</div></div>';
+    if(S.reviewing){var uv=S.answers[key]||'',rt=sprOk(uv,q.ans);
+      html+='<div class="explanation" style="background:'+(rt?'var(--green-bg)':'var(--red-bg)')+'">Correct answer: '+q.ans+(rt?' ✔':' (you answered: '+(uv||'blank')+')')+'</div>';}
+  }
+  el('pane').innerHTML=html;
+  if(typeof renderMathInElement === 'function'){
+    renderMathInElement(el('pane'), {delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]});
+  }
+  updateHdr();buildNav();
+  el('pane').scrollTop=0;
+}
+function pickOpt(j){
+  if(S.reviewing)return;
+  S.answers[S.mod+'_'+S.qi]=j;
+  var nodes=document.querySelectorAll('#pane .options .opt');
+  for(var k=0;k<nodes.length;k++) nodes[k].classList.toggle('selected', k===j);
+  buildNav(); updateHdr();
+}
+function saveSPR(v){ S.answers[S.mod+'_'+S.qi]=v.trim(); updateHdr(); buildNav(); }
+function toggleFlag(){var k=S.mod+'_'+S.qi;S.flags[k]=!S.flags[k];loadQuestion();}
+
+function goQ(dir){
+  var m=MODULES[S.mod],next=S.qi+dir;
+  if(next>=0&&next<m.count){S.qi=next;loadQuestion();return;}
+  if(dir>0&&S.qi===m.count-1){
+    if(S.mod===MODULES.length-1){ if(!S.reviewing) submitTest(); return; }
+    if(S.mod===0&&!S.reviewing){ routeRW(); }
+    if(S.mod===2&&!S.reviewing){ routeMath(); }
+    S.mod++;S.qi=0;
+    if(S.reviewing){ loadQuestion(); } else { showDirections(S.mod); }
+  }
+}
+function routeRW(){
+  var c=0;
+  MODULES[0].q.forEach(function(q,qi){ if(S.answers['0_'+qi]===q.ansIdx)c++; });
+  S.rw1correct=c;
+  S.rwPath = c>=RW_CUTOFF ? 'hard' : 'easy';
+  MODULES[1].q = S.rwPath==='hard' ? SAT1Q.RW2H : SAT1Q.RW2E;
+}
+function routeMath(){
+  var c=0;
+  MODULES[2].q.forEach(function(q,qi){
+    var a=S.answers['2_'+qi];
+    if(q.choices){ if(a===q.ansIdx)c++; } else { if(sprOk(a,q.ans))c++; }
+  });
+  S.m1correct=c;
+  S.mathPath = c>=MATH_CUTOFF ? 'hard' : 'easy';
+  MODULES[3].q = S.mathPath==='hard' ? SAT1Q.M2H : SAT1Q.M2E;
+}
+function jumpQ(i){S.qi=i;loadQuestion();}
+function updateHdr(){
+  var m=MODULES[S.mod];
+  el('hdrSection').textContent=m.section;
+  el('hdrProgress').textContent=(S.qi+1)+' / '+m.count;
+  el('btnPrev').disabled=S.qi===0;
+  var isLast=S.mod===MODULES.length-1&&S.qi===m.count-1;
+  el('btnNext').textContent=isLast?'Submit':(S.qi===m.count-1?'Next Module':'Next');
+}
+function buildNav(){
+  var m=MODULES[S.mod],html='';
+  for(var i=0;i<m.count;i++){
+    var key=S.mod+'_'+i,cls='q-dot';
+    if(i===S.qi)cls+=' current'; else if(S.answers[key]!==undefined&&S.answers[key]!=='')cls+=' answered';
+    if(S.flags[key])cls+=' flagged';
+    html+='<span class="'+cls+'" onclick="jumpQ('+i+')">'+(i+1)+'</span>';
+  }
+  el('qNav').innerHTML=html;
+}
+function startTimer(mi){
+  if(S.timerInt)clearInterval(S.timerInt);
+  if(!S.timers[mi])S.timers[mi]=MODULES[mi].time*60;
+  S.timerInt=setInterval(function(){S.timers[mi]--;if(S.timers[mi]<=0){clearInterval(S.timerInt);S.timers[mi]=0;autoAdvance();return;}showTime(mi);},1000);
+  showTime(mi);
+}
+function autoAdvance(){ S.qi=MODULES[S.mod].count-1; goQ(1); }
+function showTime(mi){
+  if(S.timerHidden){el('hdrTimer').textContent='––:––';return;}
+  var s=S.timers[mi]||0,mm=Math.floor(s/60),sec=s%60,e=el('hdrTimer');
+  e.textContent=mm+':'+(sec<10?'0':'')+sec;e.classList.toggle('warn',s<120);
+}
+function toggleTimer(){S.timerHidden=!S.timerHidden;el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';showTime(S.mod);}
+
+function gradeModule(mi){
+  var m=MODULES[mi],right=0,details=[];
+  m.q.forEach(function(q,qi){
+    var a=S.answers[mi+'_'+qi],correct;
+    if(q.choices) correct=(a===q.ansIdx); else correct=sprOk(a,q.ans);
+    if(correct)right++;
+    details.push({n:qi+1,correct:correct,skipped:(a===undefined||a===''),skill:q.skill,domain:q.domain,diff:q.diff});
+  });
+  return {right:right,details:details};
+}
+function analyzeSection(detailsArr){
+  var byDomain={}, bySkill={}, byDiff={Easy:{r:0,t:0},Medium:{r:0,t:0},Hard:{r:0,t:0}};
+  detailsArr.forEach(function(d){
+    byDomain[d.domain]=byDomain[d.domain]||{r:0,t:0}; byDomain[d.domain].t++; if(d.correct)byDomain[d.domain].r++;
+    bySkill[d.skill]=bySkill[d.skill]||{r:0,t:0}; bySkill[d.skill].t++; if(d.correct)bySkill[d.skill].r++;
+    if(byDiff[d.diff]){ byDiff[d.diff].t++; if(d.correct)byDiff[d.diff].r++; }
+  });
+  return {byDomain:byDomain, bySkill:bySkill, byDiff:byDiff};
+}
+function analysisTable(title, stats){
+  var h='<div class="section-title">'+title+'</div><table class="analysis-table"><tr><th>Domain / Skill</th><th>Correct</th><th>Accuracy</th></tr>';
+  Object.keys(stats.byDomain).forEach(function(dom){
+    var s=stats.byDomain[dom], pct=s.t?Math.round(s.r/s.t*100):0, color=pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)';
+    h+='<tr style="font-weight:700;background:var(--surface-alt)"><td>'+dom+'</td><td class="num">'+s.r+'/'+s.t+'</td><td class="num">'+pct+'%<span class="mini-bar"><span class="fill" style="width:'+pct+'%;background:'+color+'"></span></span></td></tr>';
+    Object.keys(stats.bySkill).forEach(function(sk){
+      if(SKILL_TO_DOMAIN[sk]!==dom) return;
+      var ss=stats.bySkill[sk], p2=ss.t?Math.round(ss.r/ss.t*100):0, c2=p2>=70?'var(--green)':p2>=50?'var(--orange)':'var(--red)';
+      h+='<tr><td style="padding-left:24px;color:var(--muted)">'+sk+'</td><td class="num">'+ss.r+'/'+ss.t+'</td><td class="num">'+p2+'%<span class="mini-bar"><span class="fill" style="width:'+p2+'%;background:'+c2+'"></span></span></td></tr>';
+    });
+  });
+  h+='</table>';
+  h+='<table class="analysis-table"><tr><th>By Difficulty</th><th>Correct</th><th>Accuracy</th></tr>';
+  ['Easy','Medium','Hard'].forEach(function(d){
+    var s=stats.byDiff[d]; if(!s.t) return;
+    var pct=Math.round(s.r/s.t*100), color=pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)';
+    h+='<tr><td>'+d+'</td><td class="num">'+s.r+'/'+s.t+'</td><td class="num">'+pct+'%<span class="mini-bar"><span class="fill" style="width:'+pct+'%;background:'+color+'"></span></span></td></tr>';
+  });
+  h+='</table>';
+  return h;
+}
+var SKILL_TO_DOMAIN = {};
+(function buildSkillMap(){
+  [].concat(SAT1Q.RW1, SAT1Q.M1).forEach(function(q){ SKILL_TO_DOMAIN[q.skill]=q.domain; });
+  // also cover skills only seen in adaptive M2/RW2 paths
+  Object.keys(SAT1Q).forEach(function(k){ SAT1Q[k].forEach(function(q){ if(q) SKILL_TO_DOMAIN[q.skill]=q.domain; }); });
+})();
+
+function submitTest(){
+  if(S.timerInt)clearInterval(S.timerInt);
+  S.submitted=true;
+  el('bottomBar').classList.remove('show');el('contentArea').style.display='none';
+  el('results').classList.add('show');
+  var mr=[0,1,2,3].map(gradeModule);
+  var rwRight=mr[0].right+mr[1].right, rwTotal=54;
+  var mathRight=mr[2].right+mr[3].right, mathTotal=44;
+  var rwFrac=rwRight/rwTotal, rwScore;
+  if(S.rwPath==='hard') rwScore=Math.round(290+rwFrac*510); else rwScore=Math.round(200+rwFrac*390);
+  var mFrac=mathRight/mathTotal, mathScore;
+  if(S.mathPath==='hard') mathScore=Math.round(290+mFrac*510); else mathScore=Math.round(200+mFrac*390);
+  mathScore=Math.min(800,Math.max(200,Math.round(mathScore/10)*10));
+  rwScore=Math.min(800,Math.max(200,Math.round(rwScore/10)*10));
+  var satTotal=rwScore+mathScore;
+  el('satScoreHero').innerHTML='<div class="sat-score-hero"><div class="sat-total">'+satTotal+'<span class="sat-max"> / 1600</span></div>'+
+    '<div class="sat-section-scores"><div><div class="sec-label">Reading &amp; Writing</div><div class="sec-val">'+rwScore+'</div></div>'+
+    '<div><div class="sec-label">Math</div><div class="sec-val">'+mathScore+'</div></div></div></div>';
+  el('pathBadges').innerHTML='<div class="path-badges">'+
+    '<div class="path-badge '+(S.rwPath==='hard'?'path-hard':'path-easy')+'">R&amp;W path: '+(S.rwPath==='hard'?'Higher difficulty':'Standard difficulty')+' (Mod 1: '+S.rw1correct+'/27)</div>'+
+    '<div class="path-badge '+(S.mathPath==='hard'?'path-hard':'path-easy')+'">Math path: '+(S.mathPath==='hard'?'Higher difficulty':'Standard difficulty')+' (Mod 1: '+S.m1correct+'/22)</div>'+
+    '</div>';
+  var labels=['RW Module 1','RW Module 2','Math Module 1','Math Module 2'];
+  var gh='';
+  mr.forEach(function(r,i){var pct=Math.round(r.right/MODULES[i].count*100);
+    var color=pct>=70?'var(--green)':pct>=50?'var(--orange)':'var(--red)';
+    gh+='<div class="score-card"><div class="sc-label">'+labels[i]+'</div><div class="sc-val">'+r.right+'<span style="font-size:15px;color:var(--muted)">/'+MODULES[i].count+'</span></div><div class="sc-sub">'+pct+'%</div><div class="score-bar"><div class="fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+  });
+  el('scoreGrid').innerHTML=gh;
+
+  var rwDetails=mr[0].details.concat(mr[1].details);
+  var mathDetails=mr[2].details.concat(mr[3].details);
+  var rwStats=analyzeSection(rwDetails), mathStats=analyzeSection(mathDetails);
+  el('analysisArea').innerHTML = analysisTable('Reading &amp; Writing — Detailed Analysis', rwStats) + analysisTable('Math — Detailed Analysis', mathStats);
+
+  var bh='';
+  mr.forEach(function(r,i){bh+='<h3>'+labels[i]+' — '+r.right+'/'+MODULES[i].count+'</h3><div class="q-grid">';
+    r.details.forEach(function(d){var cls=d.skipped?'skip':(d.correct?'right':'wrong');bh+='<div class="q-cell '+cls+'" title="Q'+d.n+' — '+d.skill+'">'+d.n+'</div>';});
+    bh+='</div>';});
+  el('qBreakdown').innerHTML='<div class="q-breakdown">'+bh+'</div>';
+
+  sendToGoogleSheets(rwRight+mathRight,98,satTotal,rwScore,mathScore,mr,labels);
+}
+function sendToGoogleSheets(totalRight,totalQ,satTotal,rwScore,mathScore,mr,labels){
+  var status=el('saveStatus');
+  if(!GOOGLE_SCRIPT_URL){status.style.color='var(--muted)';status.textContent='Results shown above. (Sheet URL not configured)';return;}
+  status.style.color='var(--muted)';status.textContent='Sending results…';
+  var qMap={};
+  mr.forEach(function(r,i){r.details.forEach(function(d){qMap[labels[i]+' Q'+d.n]=d.skipped?'skipped':(d.correct?'correct':'wrong');});});
+  fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({name:S.studentName,test:'SAT Practice Test 10',totalRight:totalRight,totalQ:totalQ,
+      pct:Math.round(totalRight/totalQ*100),satTotal:satTotal,rwScore:rwScore,mathScore:mathScore,
+      rwPath:S.rwPath,rw1Correct:S.rw1correct,mathPath:S.mathPath,math1Correct:S.m1correct,
+      modules:mr.map(function(r,i){return {section:labels[i],right:r.right,count:MODULES[i].count};}),
+      questions:qMap})
+  }).then(function(){status.style.color='var(--green)';status.textContent='Results sent to teacher.';})
+   .catch(function(){status.style.color='var(--orange)';status.textContent='Could not send results. Your scores are shown above.';});
+}
+function reviewAnswers(){
+  S.reviewing=true;S.mod=0;S.qi=0;
+  el('results').classList.remove('show');el('contentArea').style.display='';el('bottomBar').classList.add('show');
+  if(S.timerInt)clearInterval(S.timerInt);
+  el('hdrTimer').textContent='Review';el('hdrTimer').classList.remove('warn');el('hdrHideTimer').style.display='none';
+  loadQuestion();
+}
+</script>
+</body></html>
