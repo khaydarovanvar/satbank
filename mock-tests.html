@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Mock Tests</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f5f5f5;--surface:#fff;--surface-alt:#f0f2f5;--ink:#1a1a1a;--muted:#6b7280;--rule:#e5e7eb;--blue:#1a5276;--blue-light:#d4e6f1;--blue-dark:#0a2240}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1d23;--surface:#22262e;--surface-alt:#2a2e38;--ink:#e4e6eb;--muted:#8890a0;--rule:#3a3f4a;--blue-light:#1a2d42;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,system-ui,sans-serif;min-height:100vh;padding:40px 20px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:20px;color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:var(--blue)}
+h1{font-size:30px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .num{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.card .name{font-size:19px;font-weight:700;margin-bottom:8px}
+.card .meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+.note{margin-top:28px;font-size:12.5px;color:var(--muted);background:var(--blue-light);border-radius:8px;padding:14px 16px;line-height:1.6}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Back to SAT QBank</a>
+  <h1>Full Mock Tests</h1>
+  <p class="sub">Bluebook-style adaptive practice exams &middot; 98 questions each (54 R&amp;W + 44 Math)</p>
+  <div class="grid" id="grid"></div>
+  <div class="note">Each test draws a unique, non-overlapping set of questions spanning every official Reading &amp; Writing and Math domain/skill. Both sections adapt: your Module 1 score decides whether Module 2 is standard or higher-difficulty, just like the real digital SAT. Results are saved to the shared results sheet.</div>
+</div>
+<script>
+var grid = document.getElementById('grid');
+for (var i = 1; i <= 6; i++) {
+  var a = document.createElement('a');
+  a.className = 'card';
+  a.href = 'sat' + i + '-full-mock.html';
+  a.target = '_blank';
+  a.innerHTML = '<div class="num">Practice Test</div><div class="name">Test ' + i + '</div><div class="meta">2 R&amp;W modules &middot; 2 Math modules<br>2 hr 14 min &middot; Adaptive</div>';
+  grid.appendChild(a);
+}
+</script>
+</body></html>
