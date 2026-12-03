@@ -2442,6 +2442,410 @@
       </div>
     </div>
     </div>
+
+    <div id="lessonLinesTri" class="lessonroot" data-subnav="ltSubnav" style="display:none">
+    <div class="subnav" id="ltSubnav">
+      <a href="#lt-intro" onclick="return lsNav(event,'lt-intro')">Introduction</a>
+      <a href="#lt-parallel" onclick="return lsNav(event,'lt-parallel')">1. Parallel Lines &amp; a Transversal</a>
+      <a href="#lt-anglesum" onclick="return lsNav(event,'lt-anglesum')">2. Triangle Angle Sum</a>
+      <a href="#lt-isosceles" onclick="return lsNav(event,'lt-isosceles')">3. Isosceles Triangles</a>
+      <a href="#lt-similar" onclick="return lsNav(event,'lt-similar')">4. Similar Triangles</a>
+      <a href="#lt-cheat" onclick="return lsNav(event,'lt-cheat')">5. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="ltBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="lt-intro">
+          <h1>Lines, Angles, and Triangles</h1>
+          <div class="ltag">Geometry &amp; Trigonometry</div>
+          <p>This skill covers the angle relationships you get from <b>parallel lines cut by a transversal</b> and from <b>triangles</b> &mdash; two topics that always come back to the same handful of facts: angles on a straight line add to \(180°\), angles around a point add to \(360°\), and the three angles in any triangle add to \(180°\). Almost every question is really just "which of these facts applies here," followed by one step of arithmetic.</p>
+          <p>There's no Desmos shortcut for most of this &mdash; it's about recognizing the angle pattern in the figure, not computing. The payoff is that once you know the patterns, these are some of the fastest points on the whole test.</p>
+        </div>
+
+        <div class="lsec" id="lt-parallel">
+          <h2>1. Parallel Lines Cut by a Transversal</h2>
+          <div class="lsub">Every angle in the figure is either equal to \(x\) or equal to \(180°-x\) &mdash; nothing else</div>
+          <div class="lrule">When a line crosses two parallel lines, it creates two kinds of angle pairs: <b>equal</b> (corresponding, alternate interior, alternate exterior, or vertical angles) and <b>supplementary</b> (same-side interior/exterior, or a linear pair &mdash; these add to \(180°\)). Look at whether the two angles are in "the same position" at each crossing (equal) or "side by side" along one line (supplementary).</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; reading an angle across the transversal</div>
+            <p class="lstep">Line \(j\) is parallel to line \(k\), and a transversal crosses both. One marked angle is given, and \(x\)° is the angle in the corresponding position at the other intersection. Corresponding angles are always equal, so \(x\) just equals the given angle &mdash; here that works out to \(x=47\).</p>
+            <div class="lsol">\(x=47\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 2.13')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; when the angle is on the "other side"</div>
+            <p class="lstep">If the angle you're given and the angle you want are on the <i>same</i> side of the transversal but at <i>different</i> parallel lines in positions that look like mirror images (same-side interior angles), they're supplementary instead of equal: \(x=180-(\text{given angle})\). Here that gives \(x=70\).</p>
+            <div class="lsol">\(x=70\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT3 M 2.11')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Fastest way to never mix these up: extend both parallel lines mentally and ask "are these two angles sitting in the exact same spot relative to their own intersection?" If yes &rarr; equal. If they're "next to each other" along a single line instead &rarr; supplementary (sum to \(180°\)).</div>
+        </div>
+
+        <div class="lsec" id="lt-anglesum">
+          <h2>2. The Angles of a Triangle Always Add to 180°</h2>
+          <div class="lsub">Know two angles, or know a relationship between them &mdash; either way, subtract from 180</div>
+          <div class="lrule">\(\angle A+\angle B+\angle C=180°\) for every triangle, no exceptions. If you know two of the three angles (or a sum/relationship involving two of them), the third is just \(180°\) minus what you know.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; given the sum of two angles</div>
+            <p class="lstep">In triangle \(EFG\), the measures of angles \(E\) and \(F\) together total \(22°\). Since all three angles add to \(180°\), angle \(G\) must be \(180-22=158°\).</p>
+            <div class="lsol">\(158°\) (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('SATprep Sep Int1 Q23')">Try this exact question &rarr;</button>
+          </div>
+          <p>This also explains the <b>exterior angle</b> shortcut: an exterior angle of a triangle always equals the sum of the two <i>non-adjacent</i> interior angles (because the exterior angle and its adjacent interior angle are supplementary, i.e. together they're \(180°-\)(third interior angle), which is exactly the sum of the other two).</p>
+        </div>
+
+        <div class="lsec" id="lt-isosceles">
+          <h2>3. Isosceles Triangles &amp; Angle-Chasing with Congruent Triangles</h2>
+          <div class="lsub">Equal sides mean equal opposite angles &mdash; and matching marked angles often mean two smaller triangles are congruent</div>
+          <div class="lrule">In an isosceles triangle, the two angles opposite the two congruent sides are themselves congruent. When a question marks two angles in different small triangles as congruent (often written as "angle \(X\) is congruent to angle \(Y\)"), that's usually the clue needed to set up a <b>congruent-triangles</b> ratio rather than a full angle chase.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; congruent angles inside an isosceles triangle</div>
+            <p class="lstep">In isosceles triangle \(ABC\) (with \(AB\cong AC\)), point \(D\) lies on \(BC\) with \(BD=\frac29 BC\) (so \(DC=\frac79BC\)), and points \(E\), \(F\) lie on \(AB\), \(AC\) with \(\angle BED\cong\angle CFD\). Since \(\angle B=\angle C\) (isosceles base angles) and \(\angle BED=\angle CFD\) (given), triangles \(BED\) and \(CFD\) are similar by AA, with \(B\leftrightarrow C\), \(E\leftrightarrow F\), \(D\leftrightarrow D\). That means \(\dfrac{BE}{CF}=\dfrac{BD}{DC}=\dfrac{2/9}{7/9}=\dfrac27\), so \(CF=BE\cdot\dfrac72=14\cdot3.5=49\).</p>
+            <div class="lsol">\(CF=49\) (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SATprep Jun V2 Q42')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">You don't need to find every angle by hand on questions like this &mdash; spot the isosceles base angles, spot the congruent marked angles, and that's usually enough to justify a similar-triangles ratio instead of a long angle chase.</div>
+        </div>
+
+        <div class="lsec" id="lt-similar">
+          <h2>4. Similar Triangles: Matching Angles, Matching Ratios</h2>
+          <div class="lsub">"Corresponds to" tells you exactly which angle equals which &mdash; read it carefully, in order</div>
+          <div class="lrule">If triangle \(XYZ\sim\) triangle \(RST\) with \(X\leftrightarrow R\), \(Y\leftrightarrow S\), \(Z\leftrightarrow T\), then \(\angle X=\angle R\), \(\angle Y=\angle S\), \(\angle Z=\angle T\), and all corresponding side ratios are equal. The order of the letters in the similarity statement is the whole key &mdash; it tells you the correspondence directly, no figure needed.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; matching angles directly from the correspondence</div>
+            <p class="lstep">Right triangles \(PQR\) and \(STU\) are similar, with \(P\leftrightarrow S\) (and, by the standard reading order, \(Q\leftrightarrow T\), \(R\leftrightarrow U\)). The right angle is at \(R\) (so its match, \(U\), is also the right angle). That leaves \(P\) and \(Q\) as the two acute angles of the first triangle, summing to \(90°\): since \(\angle Q=18°\), \(\angle P=90-18=72°\). Because similar triangles have equal corresponding angles and \(P\leftrightarrow S\), \(\angle S=\angle P=72°\).</p>
+            <div class="lsol">\(72°\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('SAT4 M 1.3')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; similar triangles with a side-length ratio given</div>
+            <p class="lstep">Triangle \(XYZ\sim\) triangle \(RST\) (so \(\angle Z=\angle T\)), and \(2\cdot XY=RS\) &mdash; a side-length ratio, which is completely irrelevant to the angle measures. Since \(\angle Z=20°\), its corresponding angle \(\angle T\) is also \(20°\), full stop.</p>
+            <div class="lsol">\(20°\) (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SAT2 M 3.10')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">A classic trap: the question gives you a <i>side-length</i> ratio and asks for an <i>angle</i>. Side ratios never change angle measures in similar figures &mdash; they only scale lengths. If you're asked for an angle, the side-ratio information is usually a distractor.</div>
+        </div>
+
+        <div class="lsec" id="lt-cheat">
+          <h2>5. Quick Reference</h2>
+          <div class="lsub">Everything from this lesson, in one table</div>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>Two angles at a transversal/parallel-line crossing "look the same"</td><td>They're equal (corresponding, alternate, or vertical angles)</td></tr>
+            <tr><td>Two angles sit side-by-side along one line</td><td>They're supplementary: sum to \(180°\)</td></tr>
+            <tr><td>Know two angles of a triangle</td><td>Third angle \(=180°-\)(sum of the other two)</td></tr>
+            <tr><td>Exterior angle of a triangle</td><td>Equals the sum of the two non-adjacent interior angles</td></tr>
+            <tr><td>Isosceles triangle</td><td>Angles opposite the two equal sides are themselves equal</td></tr>
+            <tr><td>Similar triangles, correspondence given (e.g. "\(X\) corresponds to \(R\)")</td><td>Matching letters have equal angles and proportional sides &mdash; read the order carefully</td></tr>
+            <tr><td>Asked for an angle but given a side-length ratio</td><td>Ignore the side ratio &mdash; angles in similar figures never change with scale</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style angle and triangle questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Lines, angles, and triangles');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+    <div id="lessonRightTri" class="lessonroot" data-subnav="rtSubnav" style="display:none">
+    <div class="subnav" id="rtSubnav">
+      <a href="#rt-intro" onclick="return lsNav(event,'rt-intro')">Introduction</a>
+      <a href="#rt-pyth" onclick="return lsNav(event,'rt-pyth')">1. The Pythagorean Theorem</a>
+      <a href="#rt-trig" onclick="return lsNav(event,'rt-trig')">2. SOH&ndash;CAH&ndash;TOA</a>
+      <a href="#rt-cofunction" onclick="return lsNav(event,'rt-cofunction')">3. The Sin/Cos Cofunction Trick</a>
+      <a href="#rt-special" onclick="return lsNav(event,'rt-special')">4. Special Right Triangles</a>
+      <a href="#rt-similar" onclick="return lsNav(event,'rt-similar')">5. Similar Right Triangles</a>
+      <a href="#rt-cheat" onclick="return lsNav(event,'rt-cheat')">6. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="rtBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="rt-intro">
+          <h1>Right Triangles and Trigonometry</h1>
+          <div class="ltag">Geometry &amp; Trigonometry</div>
+          <p>Every question in this skill is built from one shape: a right triangle with a hypotenuse and two legs. The tools you need are the <b>Pythagorean theorem</b> (relates the three side lengths), <b>sine/cosine/tangent</b> (relate an angle to a ratio of two sides), and a small set of <b>special triangles</b> (30-60-90 and 45-45-90) whose side ratios you should just know by heart.</p>
+          <p>Desmos can check almost any numeric trig calculation directly &mdash; type <code>\sin(31°)</code> or <code>\arctan(0.75)</code> and it evaluates immediately (make sure the calculator is in degree mode, which it is by default here).</p>
+        </div>
+
+        <div class="lsec" id="rt-pyth">
+          <h2>1. The Pythagorean Theorem</h2>
+          <div class="lsub">\(a^2+b^2=c^2\), where \(c\) is always the hypotenuse (the side across from the right angle)</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; finding the hypotenuse</div>
+            <p class="lstep">A right triangle has legs of length 11 and 9. \(c^2=11^2+9^2=121+81=202\), so \(c=\sqrt{202}\). Since 202 isn't a perfect square, the answer stays under the radical rather than being simplified to a whole number.</p>
+            <div class="lsol">\(\sqrt{202}\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('SAT5 M 3.1')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Don't assume the hypotenuse is whichever side is listed last in the question &mdash; it's always the side opposite the right angle (and it's always the <i>longest</i> side). If a question gives you the hypotenuse and one leg and asks for the other leg, just solve \(a^2=c^2-b^2\) instead.</div>
+        </div>
+
+        <div class="lsec" id="rt-trig">
+          <h2>2. SOH&ndash;CAH&ndash;TOA</h2>
+          <div class="lsub">Every trig ratio compares two sides <i>relative to one specific angle</i></div>
+          <div class="lrule">For an angle \(\theta\) in a right triangle: \(\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}\), \(\cos\theta=\dfrac{\text{adjacent}}{\text{hypotenuse}}\), \(\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}\). "Opposite" and "adjacent" are only meaningful once you've picked which angle \(\theta\) is &mdash; the same side can be "opposite" for one angle and "adjacent" for the other.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; tangent from similar-triangle side lengths</div>
+            <p class="lstep">Right triangle \(RST\) has \(RS=20\), \(ST=48\), \(TR=52\) (with the right angle at \(S\), since \(20^2+48^2=400+2304=2704=52^2\)). It's similar to triangle \(UVW\) with \(S\leftrightarrow V\), \(T\leftrightarrow W\). Angle \(W\) corresponds to angle \(T\), so \(\tan W=\tan T=\dfrac{\text{opposite }T}{\text{adjacent to }T}=\dfrac{RS}{ST}=\dfrac{20}{48}=\dfrac{5}{12}\).</p>
+            <div class="lsol">\(\frac{5}{12}\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('SAT4 M 1.21')">Try this exact question &rarr;</button>
+          </div>
+          <p>The similarity itself never changes the trig ratio &mdash; \(\tan W\) in the scaled-up triangle \(UVW\) is identical to \(\tan T\) in the original, because trig ratios depend only on the angle, not on the triangle's size.</p>
+          <button class="practicebtn" onclick="goPractice('SAT1 M 2.22')">Try a similar question with larger numbers &rarr;</button>
+        </div>
+
+        <div class="lsec" id="rt-cofunction">
+          <h2>3. The Sin/Cos Cofunction Trick</h2>
+          <div class="lsub">In any right triangle, \(\sin(\text{one acute angle})=\cos(\text{the other acute angle})\)</div>
+          <div class="lrule">The two non-right angles of a right triangle always add to \(90°\) (since all three angles sum to \(180°\) and one is \(90°\)). Because of that, \(\sin(\theta)=\cos(90°-\theta)\) for any acute angle \(\theta\) in the triangle &mdash; so if you're given \(\cos\) of one acute angle, \(\sin\) of the <i>other</i> acute angle is exactly the same number.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; using the cofunction relationship directly</div>
+            <p class="lstep">In triangle \(JKL\), angle \(J\) is the right angle, so angles \(K\) and \(L\) are the two acute angles and together sum to \(90°\). Given \(\cos(K)=\frac{24}{51}\), the cofunction relationship says \(\cos(L)=\sin(K)\) &mdash; not what's given here. But more directly: since \(K+L=90°\), \(\cos(L)=\cos(90-K)=\sin(K)\). Using the right triangle with hypotenuse 51 and the side adjacent to \(K\) equal to 24, the side opposite \(K\) is \(\sqrt{51^2-24^2}=\sqrt{2601-576}=\sqrt{2025}=45\), so \(\sin(K)=\frac{45}{51}=\frac{15}{17}\), which equals \(\cos(L)\).</p>
+            <div class="lsol">\(\cos(L)=\frac{15}{17}\approx0.8824\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 1.19')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Whenever a question gives you \(\sin\) or \(\cos\) of one angle in a right triangle and asks for the <i>other</i> acute angle's \(\cos\) or \(\sin\) (respectively), the answer is just the same number &mdash; no triangle side lengths needed at all.</div>
+        </div>
+
+        <div class="lsec" id="rt-special">
+          <h2>4. Special Right Triangles</h2>
+          <div class="lsub">45-45-90: sides in ratio \(1:1:\sqrt2\). &nbsp; 30-60-90: sides in ratio \(1:\sqrt3:2\)</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; isosceles right triangle (45-45-90) from the hypotenuse</div>
+            <p class="lstep">An isosceles right triangle has two equal legs and a right angle between them &mdash; that's exactly a 45-45-90 triangle, where leg\(:\)leg\(:\)hypotenuse \(=1:1:\sqrt2\). If the hypotenuse is 58, each leg is \(\frac{58}{\sqrt2}=\frac{58\sqrt2}{2}=29\sqrt2\). The perimeter is \(29\sqrt2+29\sqrt2+58=58\sqrt2+58\).</p>
+            <div class="lsol">\(58+58\sqrt2\) (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 3.18')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; 30-60-90 triangle from the perimeter</div>
+            <p class="lstep">A 30-60-90 triangle has sides in ratio \(x:x\sqrt3:2x\) (short leg, long leg, hypotenuse). Its perimeter is \(x+x\sqrt3+2x=3x+x\sqrt3\). Setting this equal to \(18+6\sqrt3\) and matching the rational and irrational parts gives \(x=6\). The area of a right triangle is \(\frac12(\text{leg}_1)(\text{leg}_2)=\frac12(6)(6\sqrt3)=18\sqrt3\approx31.18\).</p>
+            <div class="lsol">\(\approx31.18\) square inches</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent SS2 Q10')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Memorize both ratios cold &mdash; \(1:1:\sqrt2\) and \(1:\sqrt3:2\) &mdash; so you can skip the Pythagorean theorem entirely whenever a question flags one of these two triangle types (45° or 30°/60° angles, or the words "isosceles right triangle").</div>
+        </div>
+
+        <div class="lsec" id="rt-similar">
+          <h2>5. Trig Ratios and Inscribed Shapes</h2>
+          <div class="lsub">A diagonal of a rectangle (or a diameter through a square) often creates the right triangle you need</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a square inscribed in a circle</div>
+            <p class="lstep">A square inscribed in a circle has its diagonal equal to the circle's diameter. The diagonal of a square with side \(s\) is \(s\sqrt2\) (a 45-45-90 relationship). Here the radius is \(\frac{20\sqrt2}{2}\), so the diameter is \(20\sqrt2\). Setting \(s\sqrt2=20\sqrt2\) gives \(s=20\).</p>
+            <div class="lsol">\(s=20\) (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('SAT3 M 2.22')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a rectangle inscribed in a circle</div>
+            <p class="lstep">A rectangle inscribed in a circle also has its diagonal equal to the circle's diameter. Let the shorter side be \(s\) and the longer side \(\ell\); the diagonal is given as \(2s\). By the Pythagorean theorem, \(s^2+\ell^2=(2s)^2=4s^2\), so \(\ell^2=3s^2\) and \(\ell=s\sqrt3\) &mdash; the \(1:\sqrt3:2\) ratio again, this time between the rectangle's two sides and its diagonal. The area is \(s\cdot\ell=s\cdot s\sqrt3=s^2\sqrt3\). Setting \(s^2\sqrt3=1{,}089\sqrt3\) gives \(s^2=1{,}089\), so \(s=33\), and the diagonal (= the circle's diameter) is \(2s=66\).</p>
+            <div class="lsol">66 units</div>
+            <button class="practicebtn" onclick="goPractice('SAT6 M 2.20')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="rt-cheat">
+          <h2>6. Quick Reference</h2>
+          <div class="lsub">Everything from this lesson, in one table</div>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>Two sides of a right triangle known</td><td>\(a^2+b^2=c^2\) (\(c\)=hypotenuse, opposite the right angle)</td></tr>
+            <tr><td>Need a ratio involving one angle \(\theta\)</td><td>\(\sin\theta=\frac{\text{opp}}{\text{hyp}}\), \(\cos\theta=\frac{\text{adj}}{\text{hyp}}\), \(\tan\theta=\frac{\text{opp}}{\text{adj}}\)</td></tr>
+            <tr><td>Given \(\sin\)/\(\cos\) of one acute angle, asked for the other</td><td>Same value &mdash; \(\sin\theta=\cos(90°-\theta)\)</td></tr>
+            <tr><td>Isosceles right triangle / 45° angles</td><td>Sides in ratio \(1:1:\sqrt2\)</td></tr>
+            <tr><td>30°/60° angles mentioned</td><td>Sides in ratio \(1:\sqrt3:2\)</td></tr>
+            <tr><td>Similar right triangles, asked for a trig ratio</td><td>Trig ratios don't change with scale &mdash; use whichever triangle's side lengths you know</td></tr>
+            <tr><td>Square or rectangle inscribed in a circle</td><td>The diagonal = the circle's diameter</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style right-triangle and trigonometry questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Right triangles and trigonometry');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+    <div id="lessonCircles" class="lessonroot" data-subnav="circSubnav" style="display:none">
+    <div class="subnav" id="circSubnav">
+      <a href="#circ-intro" onclick="return lsNav(event,'circ-intro')">Introduction</a>
+      <a href="#circ-equation" onclick="return lsNav(event,'circ-equation')">1. The Circle Equation</a>
+      <a href="#circ-circumference" onclick="return lsNav(event,'circ-circumference')">2. Circumference &amp; Radius</a>
+      <a href="#circ-arc" onclick="return lsNav(event,'circ-arc')">3. Arcs &amp; Central Angles</a>
+      <a href="#circ-cheat" onclick="return lsNav(event,'circ-cheat')">4. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="circBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="circ-intro">
+          <h1>Circles</h1>
+          <div class="ltag">Geometry &amp; Trigonometry</div>
+          <p>This skill has two separate flavors: <b>algebraic</b> (the equation of a circle in the \(xy\)-plane) and <b>geometric</b> (circumference, arcs, and central angles). The algebraic side is really just one formula to recognize; the geometric side is really just one proportion &mdash; "what fraction of the whole circle am I looking at" &mdash; applied to degrees, arc length, or area depending on what's asked.</p>
+        </div>
+
+        <div class="lsec" id="circ-equation">
+          <h2>1. The Circle Equation: \((x-h)^2+(y-k)^2=r^2\)</h2>
+          <div class="lsub">Center \((h,k)\), radius \(r\) &mdash; read the signs carefully</div>
+          <div class="lrule">In \((x-h)^2+(y-k)^2=r^2\), the center is \((h,k)\) &mdash; note the <i>minus</i> signs, so \((x+5)^2\) means \(h=-5\). The number on the right side is \(r^2\), not \(r\) &mdash; always take a square root to get the actual radius.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; scaling the radius</div>
+            <p class="lstep">Circle A: \((x+5)^2+(y-5)^2=4\), so its radius is \(\sqrt4=2\). Circle B has the same center and a radius that's twice as large, so \(r_B=4\), which means \(r_B^2=16\). The equation keeps the same left side (same center) with \(k=16\) on the right.</p>
+            <div class="lsol">\(k=16\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 3.9')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; testing a possible point on the circle</div>
+            <p class="lstep">\((x+4)^2+(y-19)^2=121\) has center \((-4,19)\) and radius \(\sqrt{121}=11\). A point \((a,b)\) on the circle must satisfy the equation, and in particular \(a\) can range from \(-4-11=-15\) to \(-4+11=7\) (the leftmost and rightmost points of the circle). Checking the choices, \(-14\) falls in that range (with a valid matching \(b\)), while the others don't.</p>
+            <div class="lsol">\(a=-14\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('SAT5 M 1.20')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">If a circle equation is given in expanded form (with \(x^2\) and \(y^2\) terms spread out, plus linear \(x\) and \(y\) terms), complete the square on both the \(x\)-terms and the \(y\)-terms separately to get back to \((x-h)^2+(y-k)^2=r^2\) &mdash; or just type the expanded equation directly into Desmos and read the center/radius off the graph.</div>
+        </div>
+
+        <div class="lsec" id="circ-circumference">
+          <h2>2. Circumference, Diameter, and Radius</h2>
+          <div class="lsub">\(C=2\pi r=\pi d\) &mdash; and "arc length" questions are just fractions of this</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; splitting a circle's circumference among several arcs</div>
+            <p class="lstep">A circle has circumference \(144\pi\), with two diameters \(\overline{PR}\) and \(\overline{QS}\) drawn, splitting it into four arcs: \(PQ\), \(QR\), \(RS\), \(SP\). Because \(\overline{PR}\) is a diameter, going from \(P\) to \(R\) through \(Q\) is half the circle: \(\text{arc }PQ+\text{arc }QR=180°\). Because \(\overline{QS}\) is a diameter, going from \(Q\) to \(S\) through \(R\) is also half: \(\text{arc }QR+\text{arc }RS=180°\). Subtracting these two equations gives \(\text{arc }PQ=\text{arc }RS\), and the same reasoning on the other pair of half-circles gives \(\text{arc }QR=\text{arc }SP\). The question says arc \(SP\) is twice arc \(PQ\), so \(\text{arc }QR=\text{arc }SP=2\cdot\text{arc }PQ\). Plugging into \(\text{arc }PQ+\text{arc }QR=180°\): \(\text{arc }PQ+2\cdot\text{arc }PQ=180°\), so \(\text{arc }PQ=60°\) and \(\text{arc }QR=120°\). Since \(144\pi\) is the full \(360°\), each degree of arc is \(\frac{144\pi}{360}=0.4\pi\) of length, so arc \(QR=120\times0.4\pi=48\pi\).</p>
+            <div class="lsol">\(48\pi\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 1.11')">Try this exact question &rarr;</button>
+          </div>
+          <p>The core idea to hold onto: whatever fraction of the full \(360°\) (or of the full circumference) one arc represents, that same fraction applies consistently all the way around the circle &mdash; use the given ratios to set up fractions of the whole, then solve.</p>
+        </div>
+
+        <div class="lsec" id="circ-arc">
+          <h2>3. Arcs and Central Angles: Same Fraction, Different Units</h2>
+          <div class="lsub">Degrees of arc and the central angle are literally the same number</div>
+          <div class="lrule">A central angle (vertex at the circle's center \(O\)) and the arc it "cuts off" always have the <i>same degree measure</i> &mdash; a \(100°\) arc corresponds to exactly a \(100°\) central angle, with no conversion needed. To convert between degrees and arc <i>length</i>, use \(\dfrac{\text{arc length}}{\text{circumference}}=\dfrac{\text{degree measure}}{360°}\).</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; arc measure to central angle (no conversion at all)</div>
+            <p class="lstep">\(O\) is the circle's center, and arc \(RS\) measures \(100°\). The central angle \(\angle ROS\) that cuts off this exact arc has the same measure: \(100°\).</p>
+            <div class="lsol">\(100°\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT2 M 1.17')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; using the degree-measure-to-arc-length ratio</div>
+            <p class="lstep">Arc \(ADC\) has length \(5\pi\), and the given angle is \(x=100°\), which (based on the figure) corresponds to arc \(ADC\) being \(\frac{100}{360}\) of the full circle, so the full circumference is \(5\pi\div\frac{100}{360}=5\pi\cdot\frac{360}{100}=18\pi\). Arc \(ABC\) is the rest of the circle: \(18\pi-5\pi=13\pi\).</p>
+            <div class="lsol">\(13\pi\) (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('Q326 M 3.24')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Set up arc problems as a proportion &mdash; \(\dfrac{\text{part}}{\text{whole}}=\dfrac{\text{part}}{\text{whole}}\) &mdash; rather than memorizing a single formula. It works whether you're given degrees, arc length, or even area of a sector (same idea, with area instead of length).</div>
+        </div>
+
+        <div class="lsec" id="circ-cheat">
+          <h2>4. Quick Reference</h2>
+          <div class="lsub">Everything from this lesson, in one table</div>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>Circle equation \((x-h)^2+(y-k)^2=r^2\)</td><td>Center \((h,k)\); radius \(=\sqrt{\text{right side}}\) (watch the sign flip on \(h,k\))</td></tr>
+            <tr><td>Equation given in expanded form</td><td>Complete the square on \(x\) and \(y\) separately, or graph it in Desmos</td></tr>
+            <tr><td>Circumference / diameter / radius</td><td>\(C=2\pi r=\pi d\)</td></tr>
+            <tr><td>Central angle vs. the arc it cuts off</td><td>Same degree measure &mdash; no conversion</td></tr>
+            <tr><td>Arc length, sector area, or degrees given as a ratio</td><td>Set up \(\dfrac{\text{part}}{\text{whole}}=\dfrac{\text{part}}{\text{whole}}\) and solve</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style circle questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Circles');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+    <div id="lessonAreaVolume" class="lessonroot" data-subnav="avSubnav" style="display:none">
+    <div class="subnav" id="avSubnav">
+      <a href="#av-intro" onclick="return lsNav(event,'av-intro')">Introduction</a>
+      <a href="#av-area" onclick="return lsNav(event,'av-area')">1. Area Formulas</a>
+      <a href="#av-volume" onclick="return lsNav(event,'av-volume')">2. Volume Formulas</a>
+      <a href="#av-scaling" onclick="return lsNav(event,'av-scaling')">3. Scaling: Why Area Uses \(k^2\) and Volume Uses \(k^3\)</a>
+      <a href="#av-cheat" onclick="return lsNav(event,'av-cheat')">4. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="avBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="av-intro">
+          <h1>Area and Volume</h1>
+          <div class="ltag">Geometry &amp; Trigonometry</div>
+          <p>This skill is mostly about knowing the right formula and plugging in &mdash; rectangles, triangles, circles for area; prisms, cylinders, cones, and spheres for volume. The one genuinely conceptual idea (and the one that shows up in the trickiest questions) is <b>scaling</b>: what happens to area or volume when every length in a shape is multiplied by some factor \(k\).</p>
+          <p>Desmos can evaluate any of these formulas directly once you plug in numbers &mdash; e.g. type <code>\pi\cdot4^2\cdot12</code> for a cylinder's volume &mdash; so the real skill is picking the right formula and the right numbers from the question.</p>
+        </div>
+
+        <div class="lsec" id="av-area">
+          <h2>1. Area Formulas</h2>
+          <div class="lsub">Rectangle: \(\ell w\). &nbsp; Triangle: \(\frac12 bh\). &nbsp; Circle: \(\pi r^2\)</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; rectangle area</div>
+            <p class="lstep">A rectangle has length 17 cm and width 7 cm. Area \(=17\times7=119\) cm\(^2\).</p>
+            <div class="lsol">119 cm\(^2\) (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 2.3')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; triangle area set equal to an expression</div>
+            <p class="lstep">A triangle's area is \(x^2\), its base is \(2x+6\), and its height is \(x-2\). Using \(\text{Area}=\frac12 bh\): \(x^2=\frac12(2x+6)(x-2)\). Multiply out the right side: \(\frac12(2x+6)(x-2)=\frac12(2x^2-4x+6x-12)=\frac12(2x^2+2x-12)=x^2+x-6\). Setting this equal to \(x^2\): \(x^2=x^2+x-6\), so \(0=x-6\), giving \(x=6\).</p>
+            <div class="lsol">\(x=6\)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent MathBook2 Geometry Q176')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="av-volume">
+          <h2>2. Volume Formulas</h2>
+          <div class="lsub">Prism/cylinder: (base area)\(\times\)height. &nbsp; Cone/pyramid: \(\frac13\times\)(base area)\(\times\)height. &nbsp; Sphere: \(\frac43\pi r^3\)</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; cylinder volume from diameter and height</div>
+            <p class="lstep">A cylinder has diameter 8 inches (so radius \(r=4\)) and height 12 inches. Volume \(=\pi r^2h=\pi(4^2)(12)=\pi(16)(12)=192\pi\) cubic inches.</p>
+            <div class="lsol">\(192\pi\) (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SAT1 M 1.17')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; cone volume from height and diameter</div>
+            <p class="lstep">A cone has height 22 cm and base diameter 18 cm (so radius \(r=9\)). Volume \(=\frac13\pi r^2h=\frac13\pi(81)(22)=\frac13\pi(1782)=594\pi\) cm\(^3\), so \(n=594\).</p>
+            <div class="lsol">\(n=594\)</div>
+            <button class="practicebtn" onclick="goPractice('Q326 M 3.41')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; sphere inscribed in a cube, leftover space</div>
+            <p class="lstep">A cube has edge length 68 inches, so its volume is \(68^3=314{,}432\) in\(^3\). A sphere of radius 34 (touching the center of each face &mdash; so its diameter 68 exactly fits the cube) has volume \(\frac43\pi(34)^3=\frac43\pi(39{,}304)\approx164{,}636\) in\(^3\). The leftover space is \(314{,}432-164{,}636\approx149{,}796\) in\(^3\).</p>
+            <div class="lsol">149,796 (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('SAT8 M 3.10')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Always double the radius to check you haven't been given a diameter by mistake (or vice versa) &mdash; mixing up \(r\) and \(d\) is the single most common error on volume questions.</div>
+        </div>
+
+        <div class="lsec" id="av-scaling">
+          <h2>3. Scaling a Shape: Area Grows by \(k^2\), Volume Grows by \(k^3\)</h2>
+          <div class="lsub">If every length is multiplied by \(k\), area is multiplied by \(k^2\) and volume by \(k^3\) &mdash; never just by \(k\)</div>
+          <div class="lrule">This falls straight out of the formulas: area formulas multiply two lengths together (so scaling both by \(k\) gives \(k\times k=k^2\)); volume formulas multiply three lengths together (so scaling all three by \(k\) gives \(k\times k\times k=k^3\)).</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; area ratio from a side-length ratio</div>
+            <p class="lstep">Square A's side lengths are 166 times square B's. Since area scales by the <i>square</i> of the length ratio, the area ratio is \(166^2=27{,}556\). So \(k=27{,}556\) &mdash; not 166.</p>
+            <div class="lsol">\(k=27{,}556\)</div>
+            <button class="practicebtn" onclick="goPractice('SAT3 M 1.17')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; area ratio between two circles from their radii</div>
+            <p class="lstep">Circle A has radius \(3n\); circle B has radius \(129n\). The radius ratio is \(\frac{129n}{3n}=43\). Area scales by the square of this ratio: the area of circle B is \(43^2=1{,}849\) times the area of circle A.</p>
+            <div class="lsol">1,849 (choice D)</div>
+            <button class="practicebtn" onclick="goPractice('SAT9 M 3.8')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">The single most common trap in this whole domain: a question gives a <i>length</i> ratio (like "166 times the side length") and asks for an <i>area</i> or <i>volume</i> ratio. Never answer with the length ratio itself &mdash; square it for area, cube it for volume.</div>
+        </div>
+
+        <div class="lsec" id="av-cheat">
+          <h2>4. Quick Reference</h2>
+          <div class="lsub">Everything from this lesson, in one table</div>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>Rectangle / Triangle / Circle area</td><td>\(\ell w\) &nbsp;/&nbsp; \(\frac12bh\) &nbsp;/&nbsp; \(\pi r^2\)</td></tr>
+            <tr><td>Prism / Cylinder volume</td><td>(base area) \(\times\) height</td></tr>
+            <tr><td>Cone / Pyramid volume</td><td>\(\frac13\times\)(base area)\(\times\)height</td></tr>
+            <tr><td>Sphere volume</td><td>\(\frac43\pi r^3\)</td></tr>
+            <tr><td>Lengths scaled by \(k\): area ratio?</td><td>\(k^2\)</td></tr>
+            <tr><td>Lengths scaled by \(k\): volume ratio?</td><td>\(k^3\)</td></tr>
+            <tr><td>Given diameter, formula needs radius</td><td>Divide by 2 first &mdash; don't plug the diameter in directly</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style area and volume questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Area and volume');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
   </div>
 </div>
 </div>
@@ -3467,10 +3871,10 @@ var TOPICS = [
     {name:"Evaluating statistical claims: Observational studies and experiments", key:"Evaluating statistical claims: Observational studies and experiments"}
   ]},
   {domain:"Geometry and Trigonometry", color:"#b5651d", skills:[
-    {name:"Lines, angles, and triangles", key:"Lines, angles, and triangles"},
-    {name:"Right triangles and trigonometry", key:"Right triangles and trigonometry"},
-    {name:"Circles", key:"Circles"},
-    {name:"Area and volume", key:"Area and volume"}
+    {name:"Lines, angles, and triangles", key:"Lines, angles, and triangles", lesson:"lessonLinesTri"},
+    {name:"Right triangles and trigonometry", key:"Right triangles and trigonometry", lesson:"lessonRightTri"},
+    {name:"Circles", key:"Circles", lesson:"lessonCircles"},
+    {name:"Area and volume", key:"Area and volume", lesson:"lessonAreaVolume"}
   ]}
 ];
 buildPracticeTopicTree();
