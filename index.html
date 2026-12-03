@@ -63,6 +63,11 @@
   .maintab.active{background:var(--accent-light);color:var(--accent-dark);border-color:#c6d9ef;font-weight:700;}
   .appheader .avatar{margin-left:auto;}
 
+  .engmodebar{flex:none;display:flex;gap:4px;padding:8px 20px;border-bottom:1px solid #e5e5e5;background:#fafafa;}
+  .emodebtn{border:1px solid transparent;border-radius:4px;padding:6px 14px;font-size:13px;font-weight:500;background:transparent;color:#555;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .emodebtn:hover{background:#f0f0f0;}
+  .emodebtn.active{background:var(--accent-light);color:var(--accent-dark);border-color:#c6d9ef;font-weight:700;}
+
   .practicebar{height:50px;background:#fafafa;border-bottom:1px solid #d7d7d7;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;gap:12px;flex:none;}
 
   .appbody{flex:1;display:flex;overflow:hidden;min-height:0;}
@@ -452,6 +457,12 @@
 </div>
 
 <div class="section" id="sectionEnglish">
+  <div style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;width:100%" id="engShell">
+  <div class="engmodebar">
+    <button class="emodebtn active" id="engModePracticeBtn" onclick="setEngMode('practice')">&#9998; Practice</button>
+    <button class="emodebtn" id="engModeLessonsBtn" onclick="setEngMode('lessons')">&#128218; Lessons</button>
+  </div>
+  <div id="engPracticeView" style="display:flex;flex-direction:row;flex:1;min-height:0;overflow:hidden">
   <button class="treeToggle" id="engTreeToggleBtn" onclick="toggleEngTree()">&#9776; Topics</button>
   <div class="treescrim" id="engTreeScrim" onclick="closeEngTree()"></div>
   <div class="topictree" id="engTopicTree"></div>
@@ -463,6 +474,518 @@
   <button class="navbtn" id="engPrevBtn" onclick="goEng(-1)">Previous</button>
   <button class="progress" id="engProgress" onclick="openEngNav(event)"></button>
   <button class="navbtn primary" id="engNextBtn" onclick="goEng(1)">Next</button>
+  </div>
+  </div>
+  </div>
+  <div id="engLessonView" style="display:none;flex-direction:row;flex:1;min-height:0;overflow:hidden">
+  <button class="treeToggle" id="engLessonTreeToggleBtn" onclick="toggleEngLessonTree()">&#9776; Topics</button>
+  <div class="treescrim" id="engLessonTreeScrim" onclick="closeEngLessonTree()"></div>
+  <div class="topictree" id="engLessonTree"></div>
+  <div class="lessonmain" id="engLessonMain">
+
+    <div class="lessonplaceholder" id="engLessonPlaceholder" style="display:flex">
+      <div class="placardcard">
+        <div class="picon" id="engPlacardIcon">&#128218;</div>
+        <div class="ptag" id="engPlacardTag">Coming soon</div>
+        <h2 id="engPlacardTitle">Lesson topic</h2>
+        <p id="engPlacardText">Pick a topic from the sidebar.</p>
+        <button class="practicebtn" id="engPlacardBtn" style="display:none">Practice these questions instead &rarr;</button>
+      </div>
+    </div>
+
+<div id="lessonWIC" class="lessonroot elessonroot" data-subnav="wicSubnav" style="display:none">
+    <div class="subnav" id="wicSubnav">
+      <a href="#wic-intro" onclick="return lsNav(event,'wic-intro')">Introduction</a>
+      <a href="#wic-howitworks" onclick="return lsNav(event,'wic-howitworks')">1. How the Question Works</a>
+      <a href="#wic-golden" onclick="return lsNav(event,'wic-golden')">2. The Golden Rule: Predict First</a>
+      <a href="#wic-clues" onclick="return lsNav(event,'wic-clues')">3. Finding Context Clues</a>
+      <a href="#wic-tricky" onclick="return lsNav(event,'wic-tricky')">4. Tricky Words (Secondary Meanings)</a>
+      <a href="#wic-tone" onclick="return lsNav(event,'wic-tone')">5. Connotation and Degree</a>
+      <a href="#wic-eliminate" onclick="return lsNav(event,'wic-eliminate')">6. Eliminating Answer Choices</a>
+      <a href="#wic-glossary" onclick="return lsNav(event,'wic-glossary')">7. Vocabulary Glossary</a>
+      <a href="#wic-cheat" onclick="return lsNav(event,'wic-cheat')">8. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="wicBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="wic-intro">
+          <h1>Words in Context</h1>
+          <div class="ltag">Craft and Structure</div>
+          <p>In this type of question, you'll read a short passage (usually 2&ndash;5 sentences) with <b>one word or phrase missing</b>, shown as a blank line: <code>______</code>. Your job is to choose the word or phrase, from four choices, that fits best in that blank. Sometimes the blank isn't a blank at all &mdash; instead, one word in the passage is <b>underlined</b>, and the question asks "what does this word most nearly mean <i>as used in the text</i>?" Both versions test the exact same skill: understanding what a word means <b>in this specific sentence</b>, not just what it usually means in general.</p>
+          <p>This lesson explains that skill from the ground up. If some of the words in the examples below are new to you, that's completely normal &mdash; a large part of this skill is simply building your vocabulary, and the glossary near the end of this lesson is there to help with exactly that. Don't skip it.</p>
+          <p><b>Why this skill matters:</b> on the real test, Words in Context questions make up roughly 15 of the 54 Reading and Writing questions &mdash; more than any other single skill. Getting good at this one skill alone will meaningfully raise your score.</p>
+        </div>
+
+        <div class="lsec" id="wic-howitworks">
+          <h2>1. How the Question Actually Works</h2>
+          <div class="lsub">Two formats, one skill</div>
+          <p><b>Format A &mdash; fill in the blank.</b> A short passage has a blank in it. Below the passage, you'll see: <i>"Which choice completes the text with the most logical and precise word or phrase?"</i> You pick from 4 choices (A, B, C, D).</p>
+          <div class="lex">
+            <div class="lextitle">Example of Format A</div>
+            <p class="lstep">"Researchers and conservationists stress that biodiversity loss due to invasive species is ______. For example, people can take simple steps such as washing their footwear after travel to avoid introducing potentially invasive organisms into new environments."</p>
+            <p class="lstep">Choices: (A) preventable &nbsp; (B) undeniable &nbsp; (C) common &nbsp; (D) concerning</p>
+            <div class="lsol">preventable (choice A)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAT1 RW 1.1')">Try this exact question &rarr;</button>
+          </div>
+          <p><b>Format B &mdash; "most nearly means."</b> A short passage has no blank, but one word is <b>underlined</b>. The question asks: <i>"As used in the text, what does the word '[underlined word]' most nearly mean?"</i> You again pick from 4 choices, each a different possible meaning of that word.</p>
+          <div class="lex">
+            <div class="lextitle">Example of Format B</div>
+            <p class="lstep">"LADY BRITOMART: You must learn to face life seriously, Stephen. I really cannot bear the whole burden of our family affairs any longer. You must advise me: you must <u>assume</u> the responsibility."</p>
+            <p class="lstep">As used in the text, what does the word "assume" most nearly mean?</p>
+            <p class="lstep">Choices: (A) Infer &nbsp; (B) Mimic &nbsp; (C) Undertake &nbsp; (D) Presuppose</p>
+            <div class="lsol">Undertake (choice C) &mdash; Lady Britomart is telling Stephen he must <i>take on</i> (undertake) the responsibility, not that he must "guess" or "assume" it in the everyday sense of "assume something is true."</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Jun v1 Q3')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Notice something important in that second example: the word "assume" is a word you probably already know &mdash; but its most common meaning ("to suppose something is true without proof," like choice D, "Presuppose") is <b>wrong</b> here. This is one of the biggest traps in this entire skill, and Section 4 of this lesson is dedicated to it.</div>
+        </div>
+
+        <div class="lsec" id="wic-golden">
+          <h2>2. The Golden Rule: Guess the Word Yourself First</h2>
+          <div class="lsub">The single most important habit for this entire skill</div>
+          <div class="lrule">Before you look at the four answer choices, cover them with your hand (or just don't read them yet). Read the whole passage. Then, in your own head, say what word YOU would put in the blank. It doesn't need to be a fancy word &mdash; a simple word like "good," "bad," "fast," "many," or "clear" is fine. <b>Only after you have your own word in mind</b> should you look at the choices and pick whichever one is closest in meaning to your word.</div>
+          <p><b>Why this works, and why it's especially helpful if English isn't your first language:</b> the four answer choices are deliberately designed to include "trap" words that <i>sound</i> sophisticated and <i>sound</i> like they could fit, especially to someone who is still building their English vocabulary. If you read the choices first, your brain naturally starts trying to justify each one ("well, maybe this could work if I read the sentence this way&hellip;"), and it becomes very easy to talk yourself into a wrong answer. But if you already have your own simple word in mind first, a trap answer just won't match it, and you can reject it immediately &mdash; even if you don't know that trap word's exact definition.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; predicting before looking</div>
+            <p class="lstep">"A number of recording artists ____________ Indigenous music with other musical styles. For example, Choctaw singer-songwriter Samantha Crain incorporated elements of Choctaw hymns into folk-pop&hellip; and Wayuu singer-songwriter Lido Pimienta combined Afro-Indigenous music from Colombia with Latin pop&hellip;"</p>
+            <p class="lstep">Before looking at choices: the second sentence gives two examples, and both examples use the words "incorporated" and "combined." So a good guess for the blank is simply <b>"combine"</b> or <b>"mix."</b></p>
+            <p class="lstep">Choices: (A) acquire &nbsp; (B) fuse &nbsp; (C) exaggerate &nbsp; (D) analyze. "Fuse" means to join or blend two things into one &mdash; that matches "combine" exactly.</p>
+            <div class="lsol">fuse (choice B)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading WiCGap Q32')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="wic-clues">
+          <h2>3. Finding Context Clues</h2>
+          <div class="lsub">The passage always gives you a clue. Your job is to spot it.</div>
+          <p>A "context clue" is a part of the sentence (or a nearby sentence) that tells you, indirectly, what the missing word must mean. There are four common types. Learning to recognize each one is the real skill being tested here.</p>
+
+          <h3 style="margin-top:22px;font-size:15px">3a. Contrast clues</h3>
+          <p>A contrast clue signals that the blank means the <b>opposite</b> of some other idea in the sentence. Watch for these signal words &mdash; memorize them, because they appear constantly: <b>although, but, however, yet, while, despite, in spite of, on the other hand, not&hellip;but, rather than, unlike.</b> Each one of these words/phrases means roughly "the opposite is true" or "here comes a contrasting idea."</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; spotting "not&hellip;but"</div>
+            <p class="lstep">"&hellip;we expect a person of helpful character to be frequently helpful, not ___ helpful."</p>
+            <p class="lstep">The word "not" right before the blank is the clue: whatever word goes in the blank must be the <b>opposite</b> of "frequently." "Frequently" means "often, regularly." The opposite idea is "only sometimes, not regularly."</p>
+            <p class="lstep">Choices: (A) self-servingly &nbsp; (B) sporadically &nbsp; (C) grudgingly &nbsp; (D) unfailingly. "Sporadically" means "happening occasionally, at irregular times" &mdash; the opposite of "frequently." (Note: "unfailingly" is a trap &mdash; it means "always, without exception," which is the <i>same</i> idea as "frequently," not its opposite. If you were guessing based on which word "sounds negative," you might also wrongly pick "grudgingly," which means "done unwillingly" &mdash; a real English word, but not about <i>frequency</i> at all.)</p>
+            <div class="lsol">sporadically (choice B)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Aug Int v1 Q31')">Try this exact question &rarr;</button>
+          </div>
+
+          <h3 style="margin-top:22px;font-size:15px">3b. Example clues</h3>
+          <p>An example clue gives you a specific illustration of the general idea the blank is describing. Watch for: <b>for example, for instance, such as, including, like.</b> Read the example carefully &mdash; it tells you, in concrete terms, exactly what kind of word belongs in the blank.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; using the example to find the word</div>
+            <p class="lstep">"Possessing an outstanding collection of public art, Chicago has everything from monumental sculptures&hellip; to innovative street art&hellip; The ________ public art on display in the city can thus satisfy any art lover."</p>
+            <p class="lstep">The phrase "everything from&hellip; to&hellip;" is itself a clue meaning "a wide range/variety." The blank should mean something like "wide variety" or "large amount."</p>
+            <p class="lstep">Choices: (A) controversy over &nbsp; (B) breadth of &nbsp; (C) apathy toward &nbsp; (D) confusion about. "Breadth" means "a wide range" &mdash; exactly matching "everything from&hellip;to&hellip;."</p>
+            <div class="lsol">breadth of (choice B)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading WiCGap Q124')">Try this exact question &rarr;</button>
+          </div>
+
+          <h3 style="margin-top:22px;font-size:15px">3c. Restatement / definition clues</h3>
+          <p>Sometimes the sentence (or the next sentence) basically <b>says the same thing twice</b>, once in plain words and once as the missing word. Your job is to find the plain-words version and match the meaning.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; the sentence explains itself</div>
+            <p class="lstep">"One reasonable way to evaluate the _______ of a scholar's research is to track how often other scholars refer to that research. For example&hellip; Anne Case&hellip; is among the world's most frequently cited researchers&hellip; indicating that her work has had a <b>significant effect</b> on the field."</p>
+            <p class="lstep">The phrase "significant effect" at the end is a restatement of what the blank should mean.</p>
+            <p class="lstep">Choices: (A) expense &nbsp; (B) unity &nbsp; (C) complexity &nbsp; (D) impact. "Impact" means "effect" &mdash; a direct match.</p>
+            <div class="lsol">impact (choice D)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Dec US v3 Q29')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; the clue is in the same sentence</div>
+            <p class="lstep">"&hellip;Advancing US Latino Entrepreneurship (2020) is notable for its _____. Featuring contributions from&hellip; it explores contemporary issues while also providing context dating all the way back to the sixteenth century&hellip;"</p>
+            <p class="lstep">"From contemporary issues" all the way "back to the sixteenth century" describes a very <b>wide range</b> &mdash; of time, of topics, of contributors.</p>
+            <p class="lstep">Choices: (A) scope &nbsp; (B) reputation &nbsp; (C) impartiality &nbsp; (D) terseness. "Scope" means "the range or extent of something" &mdash; exactly matching that wide range.</p>
+            <div class="lsol">scope (choice A)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Sep US v4 Q30')">Try this exact question &rarr;</button>
+          </div>
+
+          <h3 style="margin-top:22px;font-size:15px">3d. Cause/result clues</h3>
+          <p>Watch for: <b>because, since, so, therefore, as a result, thus, due to.</b> These words connect a cause to its result &mdash; if you know one half of the sentence, these words tell you the other half must logically follow from it.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; the result tells you what caused it</div>
+            <p class="lstep">"The tendency to group authors together into distinct literary movements often encourages literary scholars to __________ subtleties in an author's style. Those studying&hellip; Channing&hellip; may inadvertently <b>overlook</b> nuances in his work&hellip;"</p>
+            <p class="lstep">"Overlook" (meaning "fail to notice/ignore") in the second sentence restates what the blank should mean.</p>
+            <p class="lstep">Choices: (A) discount &nbsp; (B) scrutinize &nbsp; (C) magnify &nbsp; (D) denounce. "Discount" here means "dismiss as unimportant" &mdash; close to "overlook." ("Scrutinize" is a trap: it means to examine very closely &mdash; the <i>opposite</i> of overlooking something.)</p>
+            <div class="lsol">discount (choice A)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading WiCGap Q94')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="wic-tricky">
+          <h2>4. Tricky Words: When a Simple Word Has an Unusual Meaning</h2>
+          <div class="lsub">The single biggest trap in this entire skill</div>
+          <div class="lrule">Many English words have more than one meaning. The SAT often tests an <b>uncommon</b> meaning of a word you already know well &mdash; especially in "most nearly means" (Format B) questions, which are frequently taken from older or more literary texts. Never assume a word means what it <i>usually</i> means. Always check what makes sense <i>in that specific sentence</i>.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; "betraying" doesn't mean "cheating on"</div>
+            <p class="lstep">"I am at a loss how to describe the success of the work, without <u>betraying</u> the vanity of the writer."</p>
+            <p class="lstep">You likely know "betray" from phrases like "betray a friend" (to be disloyal to someone). But that meaning makes no sense here &mdash; you can't "be disloyal to" an abstract idea like "vanity." The author means that describing his own success risks <b>revealing or exposing</b> his vanity (a normally hidden personal feeling), even though he doesn't want to seem vain.</p>
+            <p class="lstep">Choices: (A) Exploiting &nbsp; (B) Exposing &nbsp; (C) Forsaking &nbsp; (D) Distorting.</p>
+            <div class="lsol">Exposing (choice B)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Oct Int v1 Q30')">Try this exact question &rarr;</button>
+          </div>
+          <p>Here is a short list of common English words that often show up on the SAT with an uncommon meaning. Memorizing these pairs will directly help you:</p>
+          <table class="cheat">
+            <tr><th>Word</th><th>Meaning you probably know</th><th>Meaning the SAT often tests</th></tr>
+            <tr><td>assume</td><td>to suppose something is true</td><td>to take on / undertake (a responsibility, a role)</td></tr>
+            <tr><td>betray</td><td>to be disloyal to someone</td><td>to reveal or expose (a hidden feeling)</td></tr>
+            <tr><td>address</td><td>a location; to speak to someone</td><td>to deal with / handle (a problem)</td></tr>
+            <tr><td>table</td><td>a piece of furniture</td><td>to postpone / set aside (a discussion) &mdash; or, as a noun, a chart of data</td></tr>
+            <tr><td>novel</td><td>a long work of fiction</td><td>(adjective) new and original</td></tr>
+            <tr><td>singular</td><td>grammar: not plural</td><td>remarkable, unusual, one-of-a-kind</td></tr>
+            <tr><td>sophisticated</td><td>stylish, worldly</td><td>complex, advanced, refined (of a method or idea)</td></tr>
+            <tr><td>qualify</td><td>to become eligible</td><td>to limit or add a condition to a statement</td></tr>
+            <tr><td>arrest</td><td>to take someone into police custody</td><td>to stop or catch (someone's attention)</td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="wic-tone">
+          <h2>5. Connotation and Degree (Why Two "Close" Words Aren't Equal)</h2>
+          <div class="lsub">Not every "almost right" synonym is actually correct</div>
+          <p><b>Connotation</b> is the feeling or attitude a word carries, beyond its plain dictionary meaning. Two words can mean almost the same thing but carry a different feeling: <i>"frugal"</i> (positive &mdash; careful with money, a good quality) versus <i>"stingy"</i> (negative &mdash; unwilling to share, a bad quality). Both describe someone who doesn't spend much money, but one praises the person and the other criticizes them.</p>
+          <p><b>Degree</b> is about strength or intensity. <i>"Annoyed"</i> is mild. <i>"Furious"</i> is extreme. Even if two choices are both "negative," one might be far too strong or far too weak for what the passage actually describes.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; matching the right degree, not just the right direction</div>
+            <p class="lstep">"&hellip;although voters claim to prefer candidates who have nuanced perspectives&hellip; and who show a willingness to compromise, when asked to compare speeches expressing such views with speeches expressing ____________ views, voters tend to regard the unyielding rhetoric of the latter more favorably."</p>
+            <p class="lstep">This is a contrast clue (the word "although" at the start signals it). "Nuanced" and "willing to compromise" are being contrasted with the blank, and the sentence tells us the blank's quality is described as "unyielding" &mdash; meaning rigid, inflexible, refusing to bend.</p>
+            <p class="lstep">Choices: (A) dogmatic &nbsp; (B) vacillating &nbsp; (C) banal &nbsp; (D) disingenuous. "Dogmatic" means "asserting opinions as certainly true, refusing to consider other views" &mdash; matching "unyielding" exactly. ("Vacillating" is a trap precisely because it's the <i>wrong direction</i>: it means "going back and forth, unable to decide" &mdash; the opposite of unyielding, not a synonym for it.)</p>
+            <div class="lsol">dogmatic (choice A)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading WiCGap Q62')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">A useful B1-level habit: whenever you learn a new English adjective, ask yourself "does this word make the person/thing sound good, bad, or neutral?" Building this instinct (connotation awareness) will help you eliminate wrong choices even on words you've never seen before, just from how they "feel."</div>
+        </div>
+
+        <div class="lsec" id="wic-eliminate">
+          <h2>6. If You Don't Know a Word: How to Eliminate Anyway</h2>
+          <div class="lsub">You will not know every word. Here is what to do when that happens.</div>
+          <ol style="padding-left:22px;line-height:1.9;font-size:14.5px">
+            <li>Re-read the sentence and get your own simple predicted word (Section 2), even if it's a basic word like "good" or "unusual."</li>
+            <li>Eliminate any choice whose <b>connotation</b> clearly doesn't match &mdash; even if you don't know its exact definition, you may recognize it as clearly positive/negative/neutral from how it's used elsewhere, or from word parts you recognize (see below).</li>
+            <li>Look for familiar word parts. Many English words are built from Latin/Greek pieces that repeat across many words: <code>mal-</code> = bad (malfunction), <code>bene-</code> = good (benefit), <code>-less</code> = without, <code>in-/im-/un-</code> = not, <code>pre-</code> = before, <code>anti-</code> = against. Recognizing a piece like this can tell you a word's general "direction" even if you've never seen the whole word.</li>
+            <li>Of the choices you can't eliminate, pick the one that best matches your predicted word's basic meaning &mdash; not the one that merely "sounds impressive."</li>
+            <li>Never pick a choice purely because it's the longest, fanciest-sounding word, and never pick one purely because it's the only word you recognize &mdash; the SAT deliberately includes familiar-looking wrong answers for exactly this reason.</li>
+          </ol>
+        </div>
+
+        <div class="lsec" id="wic-glossary">
+          <h2>7. Vocabulary Glossary</h2>
+          <div class="lsub">Common words that show up repeatedly in Words in Context questions, with simple definitions</div>
+          <p>You don't need to memorize all of these at once. Come back to this list regularly as you practice &mdash; every time you see an unfamiliar word in a practice question, check here first, then add it to your own list if it's not here.</p>
+          <table class="cheat">
+            <tr><th>Word</th><th>Simple meaning</th><th>Simple example</th></tr>
+            <tr><td>ambiguous</td><td>unclear; can be understood in more than one way</td><td>His answer was ambiguous &mdash; I couldn't tell if he meant yes or no.</td></tr>
+            <tr><td>arbitrary</td><td>based on random choice, not on a reason or system</td><td>The rule felt arbitrary &mdash; nobody could explain why that number was chosen.</td></tr>
+            <tr><td>candid</td><td>honest and direct, even about difficult things</td><td>She gave a candid opinion instead of a polite, vague one.</td></tr>
+            <tr><td>comprehensive</td><td>complete; covering everything</td><td>The report was comprehensive, covering every part of the problem.</td></tr>
+            <tr><td>concede</td><td>to admit something is true, often reluctantly</td><td>He conceded that his first plan had been a mistake.</td></tr>
+            <tr><td>contradict</td><td>to say the opposite of; to disagree with</td><td>The new evidence contradicts the earlier theory.</td></tr>
+            <tr><td>convey</td><td>to communicate or express (an idea or feeling)</td><td>The painting conveys a sense of calm.</td></tr>
+            <tr><td>credible</td><td>believable; worthy of trust</td><td>Her explanation was credible because it matched the facts.</td></tr>
+            <tr><td>discrepancy</td><td>a difference between two things that should match</td><td>There was a discrepancy between the two reports' numbers.</td></tr>
+            <tr><td>diverse</td><td>having many different kinds within one group</td><td>The city has a diverse population from many countries.</td></tr>
+            <tr><td>elicit</td><td>to bring out a response or reaction from someone</td><td>The question elicited a long discussion.</td></tr>
+            <tr><td>feasible</td><td>possible to do; practical</td><td>The plan isn't feasible with our current budget.</td></tr>
+            <tr><td>hypothesis</td><td>an idea proposed as a possible explanation, not yet proven</td><td>Her hypothesis was that warmer water caused the fish to leave.</td></tr>
+            <tr><td>inherent</td><td>existing as a natural, basic part of something</td><td>Risk is inherent in any new business.</td></tr>
+            <tr><td>mitigate</td><td>to make something bad less severe</td><td>The new policy helped mitigate the damage.</td></tr>
+            <tr><td>notable</td><td>worth noticing; important</td><td>A notable feature of the design is its low cost.</td></tr>
+            <tr><td>plausible</td><td>reasonable; likely to be true (but not proven)</td><td>That's a plausible explanation, though we need more evidence.</td></tr>
+            <tr><td>prevalent</td><td>common; widespread</td><td>This disease is more prevalent in warmer climates.</td></tr>
+            <tr><td>refute</td><td>to prove that a claim is wrong</td><td>New data refuted the old theory.</td></tr>
+            <tr><td>skeptical</td><td>doubtful; not easily convinced</td><td>Scientists were skeptical of the surprising result at first.</td></tr>
+            <tr><td>subtle</td><td>not obvious; easy to miss</td><td>There's a subtle difference between the two colors.</td></tr>
+            <tr><td>underscore</td><td>to emphasize; to show the importance of</td><td>The results underscore the need for more research.</td></tr>
+            <tr><td>unprecedented</td><td>never having happened before</td><td>The storm caused unprecedented flooding.</td></tr>
+            <tr><td>viable</td><td>capable of working successfully</td><td>Solar power is now a viable option for many homes.</td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="wic-cheat">
+          <h2>8. Quick Reference</h2>
+          <div class="lsub">Your step-by-step checklist for every Words in Context question</div>
+          <table class="cheat">
+            <tr><th>Step</th><th>What to do</th></tr>
+            <tr><td>1</td><td>Read the whole passage, including sentences before and after the blank/underlined word.</td></tr>
+            <tr><td>2</td><td>Before looking at the choices, predict your own simple word for the blank.</td></tr>
+            <tr><td>3</td><td>Find the context clue type: contrast (although/but/however), example (for example/such as), restatement (says the same idea twice), or cause/result (because/so/therefore).</td></tr>
+            <tr><td>4</td><td>Check: does a familiar word in this sentence have an unusual secondary meaning being tested (Section 4)?</td></tr>
+            <tr><td>5</td><td>Compare your predicted word's connotation (positive/negative/neutral) and degree (mild/strong) to each choice.</td></tr>
+            <tr><td>6</td><td>Eliminate any choice with the wrong connotation or wrong direction, even one that "sounds smart."</td></tr>
+            <tr><td>7</td><td>Pick the choice closest to your own predicted word &mdash; not the fanciest-sounding one.</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style Words in Context questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="setEngMode('practice'); applyFilterEng('Words in Context');">Go practice Words in Context &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+<div id="lessonTSP" class="lessonroot elessonroot" data-subnav="tspSubnav" style="display:none">
+    <div class="subnav" id="tspSubnav">
+      <a href="#tsp-intro" onclick="return lsNav(event,'tsp-intro')">Introduction</a>
+      <a href="#tsp-sentence" onclick="return lsNav(event,'tsp-sentence')">1. Function of One Sentence</a>
+      <a href="#tsp-mainpurpose" onclick="return lsNav(event,'tsp-mainpurpose')">2. Main Purpose of the Whole Text</a>
+      <a href="#tsp-structure" onclick="return lsNav(event,'tsp-structure')">3. Overall Structure</a>
+      <a href="#tsp-traps" onclick="return lsNav(event,'tsp-traps')">4. Common Wrong-Answer Traps</a>
+      <a href="#tsp-glossary" onclick="return lsNav(event,'tsp-glossary')">5. Purpose-Verb Glossary</a>
+      <a href="#tsp-cheat" onclick="return lsNav(event,'tsp-cheat')">6. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="tspBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="tsp-intro">
+          <h1>Text Structure and Purpose</h1>
+          <div class="ltag">Craft and Structure</div>
+          <p>This skill asks you to step back from <i>what</i> a passage says and think about <b>why</b> the author wrote it that way, and <b>how</b> it's organized. There are three question types that all belong to this one skill. They look similar, but they're asking three different things:</p>
+          <table class="cheat">
+            <tr><th>Question type</th><th>What it's really asking</th></tr>
+            <tr><td>"What is the function of [one underlined sentence/portion]?"</td><td>Why did the author include <b>this one sentence</b>? What job does it do for the sentences around it?</td></tr>
+            <tr><td>"What is the main purpose of the text?"</td><td>Why did the author write the <b>whole passage</b>? (Not "what is it about," but "why write it at all.")</td></tr>
+            <tr><td>"What is the overall structure of the text?"</td><td>In what <b>order/pattern</b> does the passage move from idea to idea?</td></tr>
+          </table>
+          <p>A key idea that applies to <b>all three</b>: <b>"purpose" is not the same as "topic."</b> The topic is simply what the passage discusses (e.g., "sloths," "a mosque in Egypt"). The purpose is <i>why</i> the author is telling you about it &mdash; to explain something, to compare two things, to correct a mistaken belief, to argue a point, to describe a process, and so on. Every wrong answer choice in this skill will usually be true about the <i>topic</i> but wrong about the actual <i>purpose</i>.</p>
+        </div>
+
+        <div class="lsec" id="tsp-sentence">
+          <h2>1. Function of One Sentence (or Underlined Portion)</h2>
+          <div class="lsub">Read the sentence before it, and the sentence after it &mdash; the answer is almost always about the relationship between them</div>
+          <div class="lrule">A single sentence inside a passage is never there "just because." It is always doing a specific job: giving an example, providing background information, introducing a contrast or problem, explaining a cause, defining a term, summarizing, or reacting to something said earlier. To find that job, don't just read the sentence in isolation &mdash; read what comes immediately before and after it, and ask: "what does this sentence add that wasn't there yet?"</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; identifying a definition</div>
+            <p class="lstep">"In Nuxalk, an Indigenous language&hellip;, wats' means 'a dog,' whereas wawats'ii means 'a small or cute dog.' <u>This phenomenon, in which an element of a root word is repeated, sometimes with modification, within another word that is related to the root word, is called reduplication.</u> In this case, the element 'wa' in wats' gets repeated in wawats'ii."</p>
+            <p class="lstep">The underlined sentence takes the specific example from the sentence before it (wats'/wawats'ii) and names/explains the general pattern. That's the job of a <b>definition</b>: it explains what a term means in general.</p>
+            <p class="lstep">Choices: (A) It explains where the language discussed in the text is from. (B) It provides English translations of the Nuxalk words discussed in the text. (C) It contrasts the language discussed in the text with other languages. (D) It provides a general definition of the phenomenon discussed in the text.</p>
+            <div class="lsol">It provides a general definition of the phenomenon discussed in the text. (choice D)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading UnderlinedPurpose Q21')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; identifying "why another method was needed"</div>
+            <p class="lstep">"Postcranial skeletal pneumaticity (PSP)&hellip; <u>Vascularity and other identifying characteristics of pneumatic diverticula tend not to fossilize, so paleontologists have relied on studies of living bird species&hellip; augmenting their findings from fossil analysis</u> to glean additional insights into&hellip; extinct genera&hellip;"</p>
+            <p class="lstep">Look at the word "so" in the underlined part &mdash; that's a cause/result signal (see the Words in Context lesson for more on these). The sentence says: [fossils don't preserve this feature] <b>so</b> [scientists also study living birds]. The underlined part explains <i>why</i> a second method (studying living birds) became necessary alongside the first (fossil analysis).</p>
+            <p class="lstep">Choices: (A) presents information&hellip;that has led paleontologists to question the applicability of studies of certain living species (B) accounts for disagreements among paleontologists&hellip; (C) highlights an issue with fossils that previously led paleontologists to misidentify certain characteristics&hellip; (D) indicates why paleontologists have used another approach in addition to fossil analysis&hellip;</p>
+            <div class="lsol">indicates why paleontologists have used another approach in addition to fossil analysis&hellip; (choice D)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Nov Int v1 Q7')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a sentence that "describes a limitation"</div>
+            <p class="lstep">"Astronomers are confident that the star Betelgeuse will eventually&hellip; explode&hellip;. They are much less confident, however, about when this will happen&hellip;. Astrophysicist Sarafina El-Badry Nance and colleagues recently investigated whether acoustic waves in the star could be used to determine internal stellar states but concluded that this method could not sufficiently reveal Betelgeuse's internal characteristics&hellip;"</p>
+            <p class="lstep">The question asks about the function of the <i>second sentence</i> &mdash; the one about Nance's team. That sentence describes an attempt to solve the "when will it happen" problem (mentioned in sentence one), and tells us the attempt <b>did not succeed</b> ("concluded that this method could not&hellip;"). So its job is to identify a problem that was attempted but not solved.</p>
+            <p class="lstep">Choices: (A) describes a serious limitation of the method used by Nance and colleagues (B) presents the central finding reported by Nance and colleagues (C) identifies the problem that Nance and colleagues attempted to solve but did not (D) explains how the work&hellip;was received by others in the field</p>
+            <div class="lsol">identifies the problem that Nance and colleagues attempted to solve but did not (choice C)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAT1 RW 1.3')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Choice A in that last example ("describes a serious limitation of the method") is tempting because it's also partly true &mdash; the method did have a limitation. But it misses the bigger picture: the sentence is really about the unsolved <i>problem</i>, not just a technical flaw in the method. When two choices both seem partly true, pick the one that best captures the sentence's main job in context, not just one true detail from it.</div>
+        </div>
+
+        <div class="lsec" id="tsp-mainpurpose">
+          <h2>2. Main Purpose of the Whole Text</h2>
+          <div class="lsub">Ask "why was this written?" not "what is this about?"</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a simple, direct purpose</div>
+            <p class="lstep">"When people think of dinosaurs with feathers, they typically think of winged dinosaurs, such as the bat-like Ambopteryx. However, many dinosaurs that didn't have wings also had feathers on their bodies. For instance, research indicates that the wingless large Yutyrannus likely had feathers."</p>
+            <p class="lstep">What is the author doing? Simply pointing out, with an example, that feathers weren't only on winged dinosaurs. That's a straightforward act of <b>discussing/pointing out a fact.</b></p>
+            <p class="lstep">Choices: (A) To discuss the presence of feathers on certain types of dinosaurs. (B) To point out the differences between dinosaur feathers and bird feathers. (C) To explain why feathered dinosaurs went extinct. (D) To argue that only one species of dinosaur had feathers.</p>
+            <div class="lsol">To discuss the presence of feathers on certain types of dinosaurs. (choice A)</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading MainPurpose Q1')">Try this exact question &rarr;</button>
+          </div>
+          <p>Choices B, C, and D in that example are all wrong for the same reason: they introduce ideas that <b>the passage never actually discusses</b> (bird-feather comparisons, extinction, or a claim that only one species had feathers). This is extremely common &mdash; most wrong "purpose" choices aren't wrong because they contradict the text; they're wrong because they describe a <i>different text that wasn't written</i>.</p>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; purpose with two parts (presenting AND explaining)</div>
+            <p class="lstep">"Karl Polanyi and other historians of capitalism rarely discuss domestic capitalism in Africa before&hellip; colonization, implicitly presenting capitalism as external to and imposed on Africa. Mariana Candido and other Africanist scholars have shown, however, that&hellip; features of capitalism predated colonization. One reason for this discrepancy is that historians of capitalism tend to focus on longitudinal economic data drawn from archival records, which do not exist for much of precolonial Africa."</p>
+            <p class="lstep">Notice the passage does two things: (1) it points out that historians of capitalism give a misleading impression (ignoring precolonial African capitalism), and (2) it explains <i>why</i> that happened (a lack of archival records). A correct "main purpose" answer for a two-part passage like this usually needs to capture <b>both</b> parts.</p>
+            <p class="lstep">Choices: (A) To explain why historians of capitalism and Africanist scholars disagree about which activities are features of capitalism (B) To present and account for a potentially misleading characteristic of the work of historians of capitalism (C) To describe and evaluate a method used by Africanist scholars&hellip; (D) To summarize a debate&hellip;about how to interpret longitudinal economic data&hellip;</p>
+            <div class="lsol">To present and account for a potentially misleading characteristic of the work of historians of capitalism (choice B) &mdash; "present" = point out the misleading impression; "account for" = explain why it happened.</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading MainPurpose Q26')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Choice A is a classic trap: it sounds similar, but it claims the two groups of scholars <i>disagree about what counts as capitalism</i>. The real passage never says that &mdash; it says historians simply <i>overlooked</i> something, for an explainable reason. Don't let an answer that "sounds academic and related" substitute for one that actually matches what the passage says.</div>
+        </div>
+
+        <div class="lsec" id="tsp-structure">
+          <h2>3. Overall Structure</h2>
+          <div class="lsub">Each choice is a mini-story in 2&ndash;3 steps. Check each step, in order, against the real passage.</div>
+          <div class="lrule">For "overall structure" questions, every answer choice describes the passage as a sequence, like: "It states X, then describes Y, then explains Z." The fastest and most reliable method: check the <b>first</b> part of each choice against the passage's actual first part. If it's already wrong, eliminate that whole choice immediately and move to the next one &mdash; don't waste time reading the rest of a choice that already failed at step one.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; checking each step against the passage</div>
+            <p class="lstep">"The Lartington is just one of approximately three million known historical shipwrecks&hellip;, and their impact on sea life&hellip; is of great interest to researchers. Rachel Mugge and colleagues were particularly curious about the effects of wooden shipwrecks on seafloor microbial communities. The researchers studied two wooden shipwrecks&hellip; They found that&hellip; peak diversity&hellip; was observed on&hellip; samples placed approximately 125 meters from the shipwrecks."</p>
+            <p class="lstep">Step 1 of the passage: general scientific interest in shipwrecks' ecological effects (the opening sentence). Step 2: describes a specific study (Mugge's). Step 3: states a finding (peak diversity at 125m).</p>
+            <p class="lstep">Choices: (A) It notes a general scientific interest in shipwrecks' ecological effects, describes a specific study related to that interest, and then states one of the study's findings. (B) It states the number of known shipwrecks, describes the historical significance of one of those shipwrecks&hellip; (C) It names a famous historical shipwreck, describes the type of wood used&hellip; (D) It introduces a study&hellip;that has received significant scholarly attention, summarizes the results&hellip; and then describes a research team's reaction&hellip;</p>
+            <p class="lstep">Choice B's first step ("describes the historical significance of one of those shipwrecks") is wrong &mdash; the passage never discusses the Lartington's history. Choice C's first step is also wrong for the same reason. Choice D's last step ("describes a research team's reaction") never happens. Only A matches all three steps.</p>
+            <div class="lsol">Choice A</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading OverallStructure Q19')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="tsp-traps">
+          <h2>4. Common Wrong-Answer Traps</h2>
+          <div class="lsub">The same few trap types appear over and over &mdash; learn to recognize them</div>
+          <table class="cheat">
+            <tr><th>Trap type</th><th>What it looks like</th></tr>
+            <tr><td>Describes a different part of the text</td><td>The choice accurately describes <i>something</i> in the passage &mdash; just not the sentence/portion actually being asked about.</td></tr>
+            <tr><td>Too extreme</td><td>Words like "proves," "completely," "entirely," "the only reason" &mdash; when the real text is more cautious or partial (e.g., "suggests," "one factor," "may").</td></tr>
+            <tr><td>Invents something not in the text</td><td>Sounds related to the topic but describes an idea, comparison, or reaction the passage never actually makes.</td></tr>
+            <tr><td>Reverses cause and effect, or reverses who did what</td><td>Swaps which side caused which result, or attributes an action to the wrong person/group.</td></tr>
+            <tr><td>True but not the "function"/"purpose"</td><td>A factually accurate statement about the passage's topic, but it doesn't answer the specific "why is this here" question being asked.</td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="tsp-glossary">
+          <h2>5. Purpose-Verb Glossary</h2>
+          <div class="lsub">Answer choices in this skill are built from a small set of recurring verbs. Know these cold.</div>
+          <table class="cheat">
+            <tr><th>Verb</th><th>Simple meaning</th></tr>
+            <tr><td>account for</td><td>to explain the reason for something</td></tr>
+            <tr><td>concede</td><td>to admit a point is true, often while still disagreeing overall</td></tr>
+            <tr><td>qualify</td><td>to add a limit or condition to an earlier, broader statement</td></tr>
+            <tr><td>illustrate</td><td>to show something clearly using an example</td></tr>
+            <tr><td>critique / challenge</td><td>to point out a problem or weakness in an idea</td></tr>
+            <tr><td>corroborate / support</td><td>to provide evidence that backs up a claim</td></tr>
+            <tr><td>contrast</td><td>to show how two things are different</td></tr>
+            <tr><td>summarize</td><td>to briefly restate the main points</td></tr>
+            <tr><td>speculate</td><td>to guess or propose an idea without being certain</td></tr>
+            <tr><td>underscore / emphasize</td><td>to stress the importance of something already mentioned</td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="tsp-cheat">
+          <h2>6. Quick Reference</h2>
+          <table class="cheat">
+            <tr><th>Question type</th><th>Strategy</th></tr>
+            <tr><td>Function of one sentence</td><td>Read the sentence before and after it. Ask: what job does this sentence do that wasn't done yet (example, cause, definition, contrast, summary)?</td></tr>
+            <tr><td>Main purpose of whole text</td><td>Separate "topic" from "purpose." Eliminate choices that introduce ideas the text never discusses.</td></tr>
+            <tr><td>Overall structure</td><td>Check each choice's first step against the text's actual first part. Eliminate immediately on the first mismatch.</td></tr>
+            <tr><td>Any of the three</td><td>Watch for traps: wrong location in the text, too extreme, invented idea, reversed cause/effect, true-but-irrelevant.</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style function/purpose/structure questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="setEngMode('practice'); applyFilterEng('Text Structure and Purpose');">Go practice Text Structure and Purpose &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+<div id="lessonCTC" class="lessonroot elessonroot" data-subnav="ctcSubnav" style="display:none">
+    <div class="subnav" id="ctcSubnav">
+      <a href="#ctc-intro" onclick="return lsNav(event,'ctc-intro')">Introduction</a>
+      <a href="#ctc-step1" onclick="return lsNav(event,'ctc-step1')">1. Step 1: Simplify Each Text</a>
+      <a href="#ctc-step2" onclick="return lsNav(event,'ctc-step2')">2. Step 2: Name the Relationship</a>
+      <a href="#ctc-step3" onclick="return lsNav(event,'ctc-step3')">3. Step 3: Predict Before You Look</a>
+      <a href="#ctc-traps" onclick="return lsNav(event,'ctc-traps')">4. Common Wrong-Answer Traps</a>
+      <a href="#ctc-cheat" onclick="return lsNav(event,'ctc-cheat')">5. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="ctcBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="ctc-intro">
+          <h1>Cross-Text Connections</h1>
+          <div class="ltag">Craft and Structure</div>
+          <p>In this question type, you get <b>two short texts</b> (labeled Text 1 and Text 2) instead of one. Both texts discuss a related topic, but they usually come from different authors with <b>different viewpoints, findings, or emphases</b>. The question then asks something like: "Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?" or "With which statement would both authors most likely agree?"</p>
+          <p><b>Why this feels hard, especially for a B1&ndash;B2 reader:</b> you have to understand <i>two</i> separate short arguments (not just one), keep both of them clearly in your head at the same time, and then reason about how they relate &mdash; a step beyond simply understanding what each text says on its own. The good news: once you break it into the three steps below, it becomes very mechanical and much less intimidating.</p>
+        </div>
+
+        <div class="lsec" id="ctc-step1">
+          <h2>1. Step 1: Simplify Each Text to One Short Sentence</h2>
+          <div class="lsub">Before comparing the two texts, make sure you actually understand each one alone</div>
+          <div class="lrule">For each text, ask yourself: "If I had to tell a friend what this text says in one short sentence, what would I say?" Write (or just think) a simple sentence for Text 1, and a separate simple sentence for Text 2. Do this <i>before</i> you try to figure out how they relate &mdash; trying to do both steps at once is where most mistakes happen.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; simplifying two texts about newspaper mergers</div>
+            <p class="lstep"><b>Text 1:</b> "When companies in the same industry propose merging&hellip;, they often claim&hellip; the merger will benefit consumers by increasing efficiency and&hellip; lowering prices. Economist Ying Fan investigated this&hellip; in the&hellip; newspaper market. She modeled a hypothetical merger of Minneapolis-area newspapers and found that subscription prices would rise following a merger."</p>
+            <p class="lstep">Simplified Text 1: "Fan studied one case and found that, in the short term at least, a newspaper merger made prices go <b>up</b>, not down."</p>
+            <p class="lstep"><b>Text 2:</b> "Economists&hellip; Focarelli and Panetta have argued that research on the effect of mergers on prices has focused excessively on short-term effects, which tend to be adverse for consumers. Using the case of consumer banking in Italy, they show that over the long term&hellip;, the efficiency gains&hellip; do result in economic benefits for consumers."</p>
+            <p class="lstep">Simplified Text 2: "Focarelli and Panetta say that studies like Fan's only look at the <b>short term</b>; over the <b>long term</b>, mergers actually do help consumers."</p>
+            <button class="practicebtn" onclick="goPracticeEng('SAT1 RW 1.5')">See the full question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="ctc-step2">
+          <h2>2. Step 2: Name the Relationship Between the Two Texts</h2>
+          <div class="lsub">Once you have both simplified sentences, the relationship almost always falls into one of these four patterns</div>
+          <table class="cheat">
+            <tr><th>Relationship</th><th>What it looks like</th></tr>
+            <tr><td>Text 2 qualifies/complicates Text 1</td><td>Text 2 doesn't say Text 1 is simply wrong &mdash; it says Text 1 is missing something (a longer timeframe, a different context, an extra factor).</td></tr>
+            <tr><td>Text 2 explains why Text 1's view might be mistaken</td><td>Text 2 identifies a hidden cause (a bias, a limited sample, an old assumption) behind the view described in Text 1.</td></tr>
+            <tr><td>Both texts agree on a shared point</td><td>Even though the texts focus on different details, they both support (or would both accept) one common statement.</td></tr>
+            <tr><td>The two texts combine into one joint conclusion</td><td>Text 1 gives one fact, Text 2 gives a general principle, and putting them together produces a conclusion that neither text states alone.</td></tr>
+          </table>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; "Text 2 qualifies/complicates Text 1" (continuing the merger example)</div>
+            <p class="lstep">Going back to the newspaper-merger example: Text 2 doesn't say Fan is wrong. It says her study only looked at the short term, and that mergers' real effects should be judged over the long term. So the relationship is: <b>Text 2 says Text 1's finding is incomplete, not false</b> &mdash; it's missing a longer time frame.</p>
+            <p class="lstep">Question: "how would Focarelli and Panetta (Text 2) most likely respond to Fan's findings (Text 1)?" Choices: (A) recommend Fan compare the near-term effect&hellip;with the effect of a merger in another newspaper market (B) argue that over the long term the expenses incurred by the merged company will also increase (C) encourage Fan to investigate whether the projected effect on subscription prices persists over an extended period (D) claim that mergers have a different effect&hellip;in the newspaper industry than in most other industries.</p>
+            <p class="lstep">Choice C matches our Step 2 conclusion exactly: Focarelli and Panetta's whole point is about long-term vs. short-term, so they would want Fan to check whether the price increase she found actually <i>lasts</i> over a longer period.</p>
+            <div class="lsol">choice C</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAT1 RW 1.5')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; "Text 2 explains why Text 1's view might be mistaken"</div>
+            <p class="lstep"><b>Text 1:</b> ornithologists long assumed that a singing Bell's vireo must be male, because birdsong was considered a male trait (used to attract mates/defend territory). <b>Text 2:</b> Odom and colleagues found that female birdsong is actually common in 71% of species studied, and say the old mischaracterization happened because most research was done near universities in temperate regions, where female song is rarer than in the tropics.</p>
+            <p class="lstep">Simplified: Text 1 = "scientists assumed only males sing." Text 2 = "that assumption was wrong, and it happened because of <i>where</i> the research was done." This is the "explains why the mistaken view arose" pattern &mdash; Text 2 doesn't just disagree, it diagnoses the <i>cause</i> of Text 1's mistake.</p>
+            <p class="lstep">Question: how would Odom and colleagues most likely respond to the view in Text 1? Choices: (A) suggest it reflects a tendency to study male birds rather than female birds (B) claim other factors&hellip;have driven the evolution of singing in male birds (C) underscore that male songbirds in temperate zones use their songs differently than those in the tropics (D) argue it was influenced by the kinds of study sites researchers tended to select.</p>
+            <div class="lsol">choice D &mdash; Text 2's own explanation is specifically about <i>where</i> (which "study sites") research happened, not about which sex was studied (that rules out A) and not about songbird behavior itself (that rules out B and C).</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading CrossText Q2')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; "both texts agree on a shared point"</div>
+            <p class="lstep"><b>Text 1:</b> sloths spend most of their time high in trees, and this "inaccessibility has made it hard for scientists to study them." <b>Text 2:</b> a new hat-like monitor lets biologists "at last discover the previously hidden activities of sloths," correcting old misconceptions.</p>
+            <p class="lstep">Both texts, in different words, say the same underlying thing: sloths have been <b>difficult to observe/study</b> (Text 1 says it directly; Text 2 implies it by celebrating a new tool that finally reveals "hidden" behavior).</p>
+            <p class="lstep">Question: the author of Text 1 and the author of Text 2 would most likely agree with which statement about sloths? Choices include: "Sloths typically live very long lives." / "<b>Sloths have been challenging to observe.</b>" / "Sloths are usually unpleasant animals." / "Sloths prefer certain types of trees over other types."</p>
+            <div class="lsol">"Sloths have been challenging to observe." &mdash; the only statement both texts actually support.</div>
+            <button class="practicebtn" onclick="goPracticeEng('SATprep RW Dec US v3 Q38')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; "combine into one joint conclusion"</div>
+            <p class="lstep"><b>Text 1:</b> a conservation study finds that northern wild rice will suffer much worse outcomes from climate warming than white-tailed deer will, so the deer "likely won't require the conservation efforts that the&hellip;rice will." <b>Text 2:</b> government conservation agencies "are not able to address every possible threat" and must prioritize using the best available information about which species need help most.</p>
+            <p class="lstep">Neither text alone gives you the final answer &mdash; but put them together: Text 1 tells you <i>which</i> species is more at risk (rice over deer); Text 2 tells you agencies should prioritize based on risk. Combine them and you get a specific recommendation neither text stated on its own.</p>
+            <p class="lstep">Question: both authors would most likely agree with which statement? Correct choice: "Agencies&hellip;should focus their conservation efforts more on the northern wild rice than on the white-tailed deer."</p>
+            <div class="lsol">That combined conclusion &mdash; built from Text 1's specific fact + Text 2's general principle.</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading CrossText Q22')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="ctc-step3">
+          <h2>3. Step 3: Predict the Answer Before Reading the Choices</h2>
+          <div class="lsub">Exactly like the Golden Rule from Words in Context &mdash; don't let the choices think for you</div>
+          <div class="lrule">Once you've simplified both texts (Step 1) and named the relationship (Step 2), you can usually predict, in your own simple words, what the correct answer should say &mdash; <i>before</i> reading the four choices. Then pick whichever choice matches your prediction most closely. This protects you from choices that are well-written and "sound smart" but don't actually match the logic you just worked out.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; predicting first, exposing-a-belief pattern</div>
+            <p class="lstep"><b>Text 1:</b> the famous story that the first audience of the 1896 film <i>Arrival of the Train</i> screamed and ran from the room, because they'd never seen a train seem to come right at them &mdash; a moment the author says "marks a major cultural shift." <b>Text 2:</b> there is actually no real evidence this ever happened, yet the story is still told, because "our belief that the coming of film was transformative is so strong that we invented&hellip;a founding myth."</p>
+            <p class="lstep">Predicted answer in your own words, before even looking at choices: "Text 2 would say that Text 1's dramatic story isn't based on real facts &mdash; people just want to believe it because they're convinced film was a huge turning point."</p>
+            <p class="lstep">Choices: (A) It is not based on evidence and reflects film historians' belief that they are more sophisticated than today's audiences. (B) It expresses a view&hellip;that film historians tend to regard as naïve. (C) It is more motivated by a perception of the significance of the invention of film than by facts. (D) It reflects a misconception&hellip;because it captures early film audiences' sense that the new medium was alarming.</p>
+            <div class="lsol">choice C &mdash; it matches the prediction almost word for word: motivated by a <i>belief in significance</i>, not by actual facts.</div>
+            <button class="practicebtn" onclick="goPracticeEng('SAToplam Reading CrossText Q12')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="ctc-traps">
+          <h2>4. Common Wrong-Answer Traps</h2>
+          <table class="cheat">
+            <tr><th>Trap type</th><th>What it looks like</th></tr>
+            <tr><td>Just restates Text 1</td><td>A choice that simply repeats Text 1's own view, when the question is asking what <i>Text 2's author</i> would say about it.</td></tr>
+            <tr><td>Too certain / too extreme</td><td>Words like "proves," "completely disproves," "entirely rejects" when the real relationship is softer (e.g., "would likely question," "would want more evidence").</td></tr>
+            <tr><td>Brings in an outside idea</td><td>Introduces a comparison, cause, or claim that neither text actually makes &mdash; it only sounds plausible because it's "in the neighborhood" of the topic.</td></tr>
+            <tr><td>Gets the direction backwards</td><td>Correctly identifies the general topic of the relationship but reverses who agrees/disagrees with whom, or which text supports which claim.</td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="ctc-cheat">
+          <h2>5. Quick Reference</h2>
+          <table class="cheat">
+            <tr><th>Step</th><th>What to do</th></tr>
+            <tr><td>1</td><td>Simplify Text 1 to one short sentence in your own words. Do the same for Text 2, separately.</td></tr>
+            <tr><td>2</td><td>Name the relationship: qualifies/complicates &mdash; explains a mistake &mdash; shared agreement &mdash; joint conclusion.</td></tr>
+            <tr><td>3</td><td>Predict the answer in your own words before reading the choices.</td></tr>
+            <tr><td>4</td><td>Match your prediction to the closest choice; eliminate any that are too extreme, restate only one text, or introduce an idea neither text makes.</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style cross-text questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="setEngMode('practice'); applyFilterEng('Cross-Text Connections');">Go practice Cross-Text Connections &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+
+
+  </div>
   </div>
   </div>
 </div>
@@ -3551,9 +4074,9 @@ buildHardDomainOptions();
 var ENG_DOMAIN_COLOR = {'Craft and Structure':'#2f6fb0','Information and Ideas':'#1e7a35','Standard English Conventions':'#7a4fbd','Expression of Ideas':'#b5651d'};
 var ENGTOPICS = [
   {domain:'Craft and Structure', color:ENG_DOMAIN_COLOR['Craft and Structure'], skills:[
-    {name:'Words in Context', key:'Words in Context'},
-    {name:'Text Structure and Purpose', key:'Text Structure and Purpose'},
-    {name:'Cross-Text Connections', key:'Cross-Text Connections'}
+    {name:'Words in Context', key:'Words in Context', lesson:'lessonWIC'},
+    {name:'Text Structure and Purpose', key:'Text Structure and Purpose', lesson:'lessonTSP'},
+    {name:'Cross-Text Connections', key:'Cross-Text Connections', lesson:'lessonCTC'}
   ]},
   {domain:'Information and Ideas', color:ENG_DOMAIN_COLOR['Information and Ideas'], skills:[
     {name:'Central Ideas and Details', key:'Central Ideas and Details'},
@@ -3575,6 +4098,87 @@ var engIdx = 0;
 var engAnswered = {};
 var engFlagged = {};
 var engTopicTreeBuilt = false;
+
+// ---- English Lessons mode (separate from the English Practice tree above) ----
+var engMode = 'practice', engLessonTreeBuilt = false;
+function setEngMode(mode){
+  engMode = mode;
+  document.getElementById('engModePracticeBtn').classList.toggle('active', mode==='practice');
+  document.getElementById('engModeLessonsBtn').classList.toggle('active', mode==='lessons');
+  document.getElementById('engPracticeView').style.display = mode==='practice' ? 'flex' : 'none';
+  document.getElementById('engLessonView').style.display = mode==='lessons' ? 'flex' : 'none';
+  if(mode==='lessons' && !engLessonTreeBuilt) buildEngLessonTree();
+}
+function buildEngLessonTree(){
+  engLessonTreeBuilt = true;
+  var html = '<div class="ttitle">English Topics</div>';
+  ENGTOPICS.forEach(function(group, gi){
+    html += '<div class="domaingroup"><div class="domainhead"><span class="domaindot" style="background:'+group.color+'"></span>'+group.domain+'</div>';
+    group.skills.forEach(function(obj, si){
+      var done = !!obj.lesson;
+      var id = 'esk-'+gi+'-'+si;
+      html += '<div class="skillitem" id="'+id+'" onclick="selectEngLessonTopic(\''+id+'\')" data-name="'+obj.name.replace(/"/g,'&quot;')+'" data-key="'+(obj.key||'')+'" data-lesson="'+(obj.lesson||'')+'" data-color="'+group.color+'" data-domain="'+group.domain+'">'+
+        '<span class="sname">'+obj.name+'</span>'+
+        '<span class="skillbadge '+(done?'done':'soon')+'">'+(done?'Lesson':'Soon')+'</span>'+
+      '</div>';
+    });
+    html += '</div>';
+  });
+  document.getElementById('engLessonTree').innerHTML = html;
+  selectEngLessonTopic('esk-0-0');
+}
+function toggleEngLessonTree(){
+  document.getElementById('engLessonTree').classList.toggle('open');
+  document.getElementById('engLessonTreeScrim').classList.toggle('open');
+}
+function closeEngLessonTree(){
+  document.getElementById('engLessonTree').classList.remove('open');
+  document.getElementById('engLessonTreeScrim').classList.remove('open');
+}
+var renderedEngLessons = new Set();
+function selectEngLessonTopic(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  document.querySelectorAll('#engLessonTree .skillitem').forEach(function(s){ s.classList.remove('active'); });
+  el.classList.add('active');
+  closeEngLessonTree();
+  document.getElementById('engLessonMain').scrollTop = 0;
+  var label = el.getAttribute('data-name');
+  var lessonId = el.getAttribute('data-lesson');
+  var key = el.getAttribute('data-key');
+  document.querySelectorAll('.elessonroot').forEach(function(r){ r.style.display = 'none'; });
+  var ph = document.getElementById('engLessonPlaceholder');
+  if(lessonId){
+    ph.style.display = 'none';
+    document.getElementById(lessonId).style.display = 'block';
+    if(!renderedEngLessons.has(lessonId) && typeof renderMathInElement === 'function'){
+      renderMathInElement(document.getElementById(lessonId), {delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]});
+      renderedEngLessons.add(lessonId);
+    }
+  } else {
+    ph.style.display = 'flex';
+    var color = el.getAttribute('data-color'), domain = el.getAttribute('data-domain');
+    document.getElementById('engPlacardIcon').style.color = color;
+    document.getElementById('engPlacardTag').textContent = domain;
+    document.getElementById('engPlacardTitle').textContent = label;
+    var btn = document.getElementById('engPlacardBtn');
+    if(key){
+      document.getElementById('engPlacardText').textContent = 'The written lesson for this topic isn\'t ready yet, but '+ENGDATA.filter(function(q){return q.skill===key;}).length+' real SAT practice questions on it are already in this set.';
+      btn.style.display = 'inline-block';
+      btn.onclick = function(){ setEngMode('practice'); applyFilterEng(key); };
+    } else {
+      document.getElementById('engPlacardText').textContent = 'This lesson hasn\'t been written yet.';
+      btn.style.display = 'none';
+    }
+  }
+}
+function goPracticeEng(ref){
+  setEngMode('practice');
+  var q = ENGDATA.find(function(d){ return d.ref===ref; });
+  applyFilterEng(q ? q.skill : 'All');
+  var i = ENGVIEW.findIndex(function(di){ return ENGDATA[di].ref===ref; });
+  if(i>=0){ engIdx=i; renderEng(); }
+}
 
 function applyFilterEng(mode){
   engFilterMode = mode;
