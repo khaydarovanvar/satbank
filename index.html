@@ -4253,6 +4253,226 @@
       </div>
     </div>
     </div>
+
+    <div id="lessonMarginError" class="lessonroot" data-subnav="meSubnav" style="display:none">
+    <div class="subnav" id="meSubnav">
+      <a href="#me-intro" onclick="return lsNav(event,'me-intro')">Introduction</a>
+      <a href="#me-whatis" onclick="return lsNav(event,'me-whatis')">1. What Margin of Error Means</a>
+      <a href="#me-plausible" onclick="return lsNav(event,'me-plausible')">2. Plausible Values Within the Margin</a>
+      <a href="#me-scale" onclick="return lsNav(event,'me-scale')">3. Scaling a Sample Estimate to a Population</a>
+      <a href="#me-samplesize" onclick="return lsNav(event,'me-samplesize')">4. Sample Size and Margin of Error</a>
+      <a href="#me-cheat" onclick="return lsNav(event,'me-cheat')">5. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="meBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="me-intro">
+          <h1>Inference from Sample Statistics and Margin of Error</h1>
+          <div class="ltag">Problem-Solving &amp; Data Analysis</div>
+          <p>Researchers almost never survey an <i>entire</i> population (every single person) &mdash; that would take too long and cost too much. Instead, they survey a smaller <b>sample</b> and use the result to <b>estimate</b> what's true about the whole population. The <b>margin of error</b> is a number that says "our estimate could be off by up to this much, in either direction," because a different random sample would likely give a slightly different result.</p>
+          <p>Every question in this skill boils down to one of three moves: (1) checking whether a value is a <b>plausible</b> result given an estimate and its margin of error, (2) <b>scaling</b> a sample percentage up to estimate a count in the full population, or (3) reasoning about what makes the margin of error itself <b>larger or smaller</b>.</p>
+        </div>
+
+        <div class="lsec" id="me-whatis">
+          <h2>1. What Margin of Error Means</h2>
+          <div class="lsub">The true population value is estimated to lie somewhere in [estimate &minus; margin, estimate + margin]</div>
+          <div class="lrule">If a survey estimates a value of \(E\%\) with a margin of error of \(M\%\), the true population value is most plausibly somewhere between \(E-M\) and \(E+M\) percent &mdash; not guaranteed to be exactly \(E\%\).</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; finding the plausible range</div>
+            <p class="lstep">A poll says 40% of voters favor Candidate 1, with a 3% margin of error. The plausible range is \(40-3=37\%\) to \(40+3=43\%\). Checking the choices (35%, 38%, 44%, 47%), only 38% falls inside \([37,43]\).</p>
+            <div class="lsol">38% (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('Barron24 Surveys Q1')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; computing the margin of error itself from a given interval</div>
+            <p class="lstep">A sample of 100 students found 32% interested in a chess club, and the faculty expects the true schoolwide percentage is between 24% and 40%. The margin of error is just half the width of this interval: \(\frac{40-24}{2}=\frac{16}{2}=8\). (Check: \(32-8=24\) and \(32+8=40\) &mdash; matches both ends.)</p>
+            <div class="lsol">8% (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv f85bbf7a')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="me-plausible">
+          <h2>2. "Which Value Could Be True?" vs. "What Must Be True?"</h2>
+          <div class="lsub">An estimate with a margin of error never guarantees an exact value &mdash; it only narrows the plausible range</div>
+          <div class="lwarn">Watch the exact wording of the question. "Which of the following <i>could</i> be the actual value?" just means: find the one choice that falls inside the plausible range (Section 1). But "which statement <i>must</i> be true?" is a much higher bar &mdash; a sample estimate essentially never "must" guarantee an exact population value, because any single sample has natural random variation. Be very suspicious of a choice claiming a sample result is certainly/exactly true for the whole population.</div>
+        </div>
+
+        <div class="lsec" id="me-scale">
+          <h2>3. Scaling a Sample Estimate to the Full Population</h2>
+          <div class="lsub">If a fraction/percent of the sample has some property, assume roughly the same fraction applies to the whole population</div>
+          <div class="lrule">To estimate a <b>count</b> in the full population: take the sample's percentage (or fraction), and multiply it by the total population size.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a direct one-step scale-up</div>
+            <p class="lstep">A reporter polled a random sample of 20 of a city council's 50 members, and 6 supported a bill. Sample proportion: \(\frac{6}{20}=30\%\). Applying that same percentage to all 50 members: \(0.30\times50=15\).</p>
+            <div class="lsol">15 (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv 90eed2e5')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a two-step version (complement, then scale)</div>
+            <p class="lstep">In a survey, 34.6% of a representative class of 26 students had <i>at least</i> two siblings, so \(100-34.6=65.4\%\) had <i>fewer</i> than two. Total eighth-graders in the state: \(1{,}800\text{ classes}\times26\text{ students}=46{,}800\). Applying the percentage: \(0.654\times46{,}800\approx30{,}600\).</p>
+            <div class="lsol">30,600 (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv 9ba3e283')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Always double check whether the question asks for the group <i>with</i> a property or the complementary group <i>without</i> it ("at least two" vs. "fewer than two") &mdash; a very common trap is scaling up the wrong percentage.</div>
+        </div>
+
+        <div class="lsec" id="me-samplesize">
+          <h2>4. Sample Size and Margin of Error</h2>
+          <div class="lsub">The single most important relationship in this entire skill</div>
+          <div class="lrule">A <b>larger</b> random sample produces a <b>smaller</b> margin of error (more data means a more precise, more trustworthy estimate). A <b>smaller</b> sample produces a <b>larger</b> margin of error. This relationship goes only one direction &mdash; memorize it.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; identifying which sample was larger from the margins of error</div>
+            <p class="lstep">Two test centers estimate iPad usage: Sample A gives 55% with a 1% margin of error; Sample B gives 43% with a 4% margin of error. Sample B's margin is larger, so (by the rule above) Sample B's sample size must have been <i>smaller</i> &mdash; equivalently, Sample A included <i>more</i> test takers.</p>
+            <div class="lsol">Sample A included more test takers than Sample B. (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent SS2 Q17')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; predicting the effect of increasing sample size</div>
+            <p class="lstep">A gym manager surveys 139 members (margin of error 6.39%) and plans to resurvey with 278 members (double the sample size). Since a larger sample means a smaller margin of error, the new margin of error will be <i>lower</i> than 6.39%.</p>
+            <div class="lsol">The margin of error will be lower. (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent MathBook2 ProbSolv Q118')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="me-cheat">
+          <h2>5. Quick Reference</h2>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>"Which value could be the true population value?"</td><td>Check which choice falls in \([\text{estimate}-\text{margin},\ \text{estimate}+\text{margin}]\).</td></tr>
+            <tr><td>Given the plausible interval, find the margin of error</td><td>Margin = half the width of the interval = (estimate &minus; low end) = (high end &minus; estimate).</td></tr>
+            <tr><td>Estimate a count in the full population</td><td>Sample percentage &times; total population size.</td></tr>
+            <tr><td>Larger sample size</td><td>Smaller margin of error (more precise estimate).</td></tr>
+            <tr><td>Smaller sample size</td><td>Larger margin of error (less precise estimate).</td></tr>
+            <tr><td>"Which statement MUST be true?"</td><td>Be skeptical &mdash; a sample estimate rarely guarantees an exact population value with certainty.</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style margin-of-error questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Inference from sample statistics and margin of error');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
+
+    <div id="lessonEvalClaims" class="lessonroot" data-subnav="ecSubnav" style="display:none">
+    <div class="subnav" id="ecSubnav">
+      <a href="#ec-intro" onclick="return lsNav(event,'ec-intro')">Introduction</a>
+      <a href="#ec-generalize" onclick="return lsNav(event,'ec-generalize')">1. Generalizing to the Right Population</a>
+      <a href="#ec-bias" onclick="return lsNav(event,'ec-bias')">2. Random Sampling and Bias</a>
+      <a href="#ec-causal" onclick="return lsNav(event,'ec-causal')">3. Random Assignment and Cause-and-Effect</a>
+      <a href="#ec-musttrue" onclick="return lsNav(event,'ec-musttrue')">4. "Must Be True" Traps</a>
+      <a href="#ec-cheat" onclick="return lsNav(event,'ec-cheat')">5. Cheat Sheet</a>
+    </div>
+    <div class="lessonbody" id="ecBody" onscroll="onLessonScroll(this)">
+      <div class="lessoncol">
+
+        <div class="lsec" id="ec-intro">
+          <h1>Evaluating Statistical Claims: Observational Studies and Experiments</h1>
+          <div class="ltag">Problem-Solving &amp; Data Analysis</div>
+          <p>This skill tests whether you understand the <b>rules</b> that make a study's conclusions trustworthy (or not). There's no calculation here at all &mdash; it's entirely about reasoning through <i>how</i> a study was designed: who was sampled, how they were chosen, and (for experiments) how they were assigned to groups.</p>
+          <p>Two different skills are easy to confuse here, so keep them separate from the start:</p>
+          <table class="cheat">
+            <tr><th>Term</th><th>What it controls</th></tr>
+            <tr><td><b>Random sampling</b> (how participants are <i>selected</i> for the study)</td><td>Whether you can <b>generalize</b> the results to a larger population</td></tr>
+            <tr><td><b>Random assignment</b> (how participants are <i>split</i> into treatment/control groups, in an experiment)</td><td>Whether you can conclude <b>cause and effect</b></td></tr>
+          </table>
+        </div>
+
+        <div class="lsec" id="ec-generalize">
+          <h2>1. Generalizing to the Right Population &mdash; Never Further Than That</h2>
+          <div class="lsub">You can only generalize results to the exact group the sample was randomly drawn from &mdash; nothing broader</div>
+          <div class="lrule">If a study randomly samples from Group X, its results can only be safely generalized back to Group X &mdash; never to some larger or different group that wasn't part of the random selection process, even if Group X is a part of that larger group.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; staying within the surveyed group</div>
+            <p class="lstep">250 junior high students in a town were surveyed; 75 (30%) wanted to study Chinese. You can only conclude something about the <i>junior high students surveyed</i> &mdash; not "all students in the town" (that would include elementary and high schoolers who were never part of the sample).</p>
+            <div class="lsol">Approximately 30% of the junior high students surveyed were interested in studying Chinese. (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('Barron24 Surveys Q2')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; the sample was random, but from a narrower group than the question asks about</div>
+            <p class="lstep">History professors were randomly sampled <i>from California State Universities only</i>. The results can be generalized to all history professors at CSU campuses &mdash; but not to history professors nationwide (professors outside CSU were never eligible to be sampled) and not to all professors at CSU (only history professors were surveyed).</p>
+            <div class="lsol">All history professors at all California State Universities. (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv b4f5a7ca')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; the same idea, with numbers removed entirely</div>
+            <p class="lstep">A travel agency randomly sampled 100 <i>adults</i> in its city. The largest group you can generalize to is "adult residents of the city" &mdash; not children (not sampled), not the whole country (never part of the random selection).</p>
+            <div class="lsol">The adult residents of the travel agency's city. (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('Barron24 Surveys Q8')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; a one-school experiment</div>
+            <p class="lstep">80 students at one Ohio high school were randomly selected for a smell/taste experiment. Results can be generalized only to students at that one school &mdash; not to all Ohio high schools (only one school's students were in the sampling pool).</p>
+            <div class="lsol">All students from the high school. (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent HardBook2 ProbSolv Q81')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="ec-bias">
+          <h2>2. Random Sampling and Bias</h2>
+          <div class="lsub">A sample must give every member of the target population a fair, random chance of being chosen &mdash; any shortcut introduces bias</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; recognizing a biased (non-random) sampling method</div>
+            <p class="lstep">To test the average apartment size across 10 buildings (1,000 apartments total), which method is unbiased? Picking "the first 50 built," "the first 50 occupied," or "5 top-floor apartments from each building" all systematically favor certain apartments (older ones, quickly-rented ones, or top floors, which may be a different size than other floors) over others. Only selecting 50 apartments <b>completely at random from all 1,000</b> gives every apartment an equal, fair chance.</p>
+            <div class="lsol">Select at random 50 apartments from all the apartments in the 10 buildings. (choice D)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent HardBook2 ProbSolv Q29')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; self-selection (voluntary response) bias</div>
+            <p class="lstep">A TV show invited <i>any viewer who wanted to</i> respond to an online poll. This is <b>not</b> a random sample: people who feel strongly (in either direction) are far more likely to bother responding than people with mild or no opinions, so the responders don't represent the general population fairly.</p>
+            <div class="lsol">Those who responded to the poll were not a random sample of the population of the United States. (choice B)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv aa43b41f')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Watch for sampling methods that let people <b>choose</b> to participate (call-in polls, website polls, "ask for volunteers") &mdash; these are a classic source of bias, called <b>voluntary response bias</b>, because the people who opt in are rarely a fair cross-section of everyone.</div>
+        </div>
+
+        <div class="lsec" id="ec-causal">
+          <h2>3. Random Assignment and Cause-and-Effect</h2>
+          <div class="lsub">To claim one thing CAUSES another, participants must be randomly assigned to groups &mdash; comparing pre-existing groups is not enough</div>
+          <div class="lrule">If you simply compare two groups that already existed for some other reason (two different schools, two pre-existing categories), any difference you find might be caused by something else entirely that differs between those groups &mdash; not by the thing you're actually testing. To isolate the true effect of one variable, you must <b>randomly assign</b> individual participants to the treatment or control group yourself.</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; fixing a flawed "two different schools" comparison</div>
+            <p class="lstep">A study compares DSAT score improvement between students at School A (given access to test-prep videos) and School B (not given access) &mdash; but the schools themselves might differ in countless other ways (teaching quality, student makeup, resources) that could explain any score difference, regardless of the videos. The fix: combine both schools' students into one pool and <b>randomly assign</b> individuals from both schools to either the "videos" group or the "no videos" group.</p>
+            <div class="lsol">Half of the students from each school should be randomly assigned to each study plan. (choice C)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent SS1 Q9')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; choosing a genuinely random assignment method</div>
+            <p class="lstep">Testing a new allergy vaccine: assigning patients based on an existing trait (more than one allergy, below-median weight) isn't random &mdash; it directly ties the groups to a characteristic that might itself affect the outcome. Letting patients sort themselves, even with a coin flip deciding which self-formed group gets the vaccine, also isn't individually random. Giving <i>each individual patient</i> a random number and splitting by even/odd is a genuinely random, unbiased assignment.</p>
+            <div class="lsol">Each patient is given a random number. Those with an even number are assigned to the new vaccine. (choice D)</div>
+            <button class="practicebtn" onclick="goPractice('SATashkent HardBook2 ProbSolv Q11')">Try this exact question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="lsec" id="ec-musttrue">
+          <h2>4. "Which Statement Must Be True?" &mdash; A High Bar</h2>
+          <div class="lsub">A single sample never guarantees an exact fact about the population, about a hypothetical repeat sample, or about a different population entirely</div>
+          <div class="lex">
+            <div class="lextitle">Worked example &mdash; testing three tempting-but-false statements</div>
+            <p class="lstep">1,000 randomly sampled adults in a city: 78% satisfied with air quality. Consider three claims: <b>I.</b> Exactly 78% of <i>all</i> adults in the city are satisfied. <b>II.</b> A <i>different</i> random sample of 1,000 from the <i>same</i> city would also get exactly 78%. <b>III.</b> A random sample of 1,000 from a <i>different</i> city would also get 78%.</p>
+            <p class="lstep">All three are false: (I) a sample gives an <i>estimate</i>, not a guaranteed exact population value (that's exactly why margin of error exists); (II) different random samples naturally vary a bit from each other by chance; (III) results from one city's sample say nothing certain about a completely different, unsampled city.</p>
+            <div class="lsol">None (choice A)</div>
+            <button class="practicebtn" onclick="goPractice('CB ProbSolv 642519d7')">Try this exact question &rarr;</button>
+          </div>
+          <div class="lwarn">Whenever a question uses the word "<b>must</b>" with sample data, assume the answer requires more certainty than any single real-world sample can actually provide &mdash; the correct choice is very often "none of these" or the most cautious, limited option.</div>
+        </div>
+
+        <div class="lsec" id="ec-cheat">
+          <h2>5. Quick Reference</h2>
+          <table class="cheat">
+            <tr><th>Situation</th><th>What to do</th></tr>
+            <tr><td>"What's the largest population these results generalize to?"</td><td>Exactly the group that was randomly sampled from &mdash; never broader, never a different group.</td></tr>
+            <tr><td>Sampling method given</td><td>Check it gives every member of the target population an equal, random chance &mdash; reject shortcuts like "first N," "top floor only," or "whoever volunteers."</td></tr>
+            <tr><td>Comparing two pre-existing groups (e.g., two schools)</td><td>Can't claim cause-and-effect &mdash; other differences between the groups could explain the result.</td></tr>
+            <tr><td>Want to claim cause-and-effect (an experiment)</td><td>Individuals must be randomly assigned to treatment/control, not split by an existing trait or self-selection.</td></tr>
+            <tr><td>"Which statement MUST be true?"</td><td>Be very skeptical of exact-certainty claims about the population, a repeated sample, or a different population.</td></tr>
+          </table>
+          <p style="margin-top:22px">Ready to practice? This filter covers real SAT-style study-design questions, including every pattern from this lesson.</p>
+          <button class="practicebtn" onclick="switchSection('practice'); applyFilter('Evaluating statistical claims: Observational studies and experiments');">Go practice this skill &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+    </div>
   </div>
 </div>
 </div>
@@ -5355,8 +5575,8 @@ var TOPICS = [
     {name:"One-variable data: Distributions and measures of center and spread", key:"One-variable", lesson:"lessonOneVariable"},
     {name:"Two-variable data: Models and scatterplots", key:"Two-variable", lesson:"lessonTwoVariable"},
     {name:"Probability and conditional probability", key:"Probability and conditional probability", lesson:"lessonProbability"},
-    {name:"Inference from sample statistics and margin of error", key:"Inference from sample statistics and margin of error"},
-    {name:"Evaluating statistical claims: Observational studies and experiments", key:"Evaluating statistical claims: Observational studies and experiments"}
+    {name:"Inference from sample statistics and margin of error", key:"Inference from sample statistics and margin of error", lesson:"lessonMarginError"},
+    {name:"Evaluating statistical claims: Observational studies and experiments", key:"Evaluating statistical claims: Observational studies and experiments", lesson:"lessonEvalClaims"}
   ]},
   {domain:"Geometry and Trigonometry", color:"#b5651d", skills:[
     {name:"Lines, angles, and triangles", key:"Lines, angles, and triangles", lesson:"lessonLinesTri"},
