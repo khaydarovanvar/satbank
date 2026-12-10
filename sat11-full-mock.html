@@ -226,6 +226,28 @@ var MATH_CUTOFF = 13; // >=13/22 on Math Module 1 -> hard path
 
 var S = {mod:0,qi:0,answers:{},flags:{},timers:{},timerInt:null,timerHidden:false,submitted:false,reviewing:false,studentName:'',rwPath:null,mathPath:null};
 
+var LSKEY='satFullMockProgress_test11';
+function saveState(){
+  if(S.submitted||S.reviewing) return;
+  try{ localStorage.setItem(LSKEY, JSON.stringify({
+    started:true, mod:S.mod, qi:S.qi, answers:S.answers, flags:S.flags,
+    timers:S.timers, timerHidden:S.timerHidden, studentName:S.studentName,
+    rwPath:S.rwPath, rw1correct:S.rw1correct, mathPath:S.mathPath, m1correct:S.m1correct })); }catch(e){}
+}
+function clearState(){ try{ localStorage.removeItem(LSKEY); }catch(e){} }
+function loadState(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LSKEY)||'null');
+    if(!o||!o.started) return false;
+    S.mod=o.mod||0; S.qi=o.qi||0; S.answers=o.answers||{}; S.flags=o.flags||{};
+    S.timers=o.timers||{}; S.timerHidden=!!o.timerHidden; S.studentName=o.studentName||'';
+    S.rwPath=o.rwPath||null; S.rw1correct=o.rw1correct; S.mathPath=o.mathPath||null; S.m1correct=o.m1correct;
+    if(S.rwPath) MODULES[1].q = S.rwPath==='hard' ? SAT1Q.RW2H : SAT1Q.RW2E;
+    if(S.mathPath) MODULES[3].q = S.mathPath==='hard' ? SAT1Q.M2H : SAT1Q.M2E;
+    return true;
+  }catch(e){ return false; }
+}
+
 function el(id){return document.getElementById(id);}
 function sprOk(val,ans){
   if(val==null)return false;
@@ -238,6 +260,7 @@ function beginTest(){
   S.studentName=name;el('nameErr').style.display='none';
   el('landing').style.display='none';el('hdr').classList.add('show');
   el('main').classList.add('show');el('bottomBar').classList.add('show');
+  saveState();
   showDirections(0);
 }
 function showDirections(mi){
@@ -303,23 +326,23 @@ function loadQuestion(){
 }
 function pickOpt(j){
   if(S.reviewing)return;
-  S.answers[S.mod+'_'+S.qi]=j;
+  S.answers[S.mod+'_'+S.qi]=j; saveState();
   var nodes=document.querySelectorAll('#pane .options .opt');
   for(var k=0;k<nodes.length;k++) nodes[k].classList.toggle('selected', k===j);
   buildNav(); updateHdr();
 }
-function saveSPR(v){ S.answers[S.mod+'_'+S.qi]=v.trim(); updateHdr(); buildNav(); }
-function toggleFlag(){var k=S.mod+'_'+S.qi;S.flags[k]=!S.flags[k];loadQuestion();}
+function saveSPR(v){ S.answers[S.mod+'_'+S.qi]=v.trim(); saveState(); updateHdr(); buildNav(); }
+function toggleFlag(){var k=S.mod+'_'+S.qi;S.flags[k]=!S.flags[k];saveState();loadQuestion();}
 
 function goQ(dir){
   var m=MODULES[S.mod],next=S.qi+dir;
-  if(next>=0&&next<m.count){S.qi=next;loadQuestion();return;}
+  if(next>=0&&next<m.count){S.qi=next;saveState();loadQuestion();return;}
   if(dir>0&&S.qi===m.count-1){
     if(S.mod===MODULES.length-1){ if(!S.reviewing) submitTest(); return; }
     if(S.mod===0&&!S.reviewing){ routeRW(); }
     if(S.mod===2&&!S.reviewing){ routeMath(); }
     S.mod++;S.qi=0;
-    if(S.reviewing){ loadQuestion(); } else { showDirections(S.mod); }
+    if(S.reviewing){ loadQuestion(); } else { saveState(); showDirections(S.mod); }
   }
 }
 function routeRW(){
@@ -339,7 +362,7 @@ function routeMath(){
   S.mathPath = c>=MATH_CUTOFF ? 'hard' : 'easy';
   MODULES[3].q = S.mathPath==='hard' ? SAT1Q.M2H : SAT1Q.M2E;
 }
-function jumpQ(i){S.qi=i;loadQuestion();}
+function jumpQ(i){S.qi=i;saveState();loadQuestion();}
 function updateHdr(){
   var m=MODULES[S.mod];
   el('hdrSection').textContent=m.section;
@@ -361,7 +384,7 @@ function buildNav(){
 function startTimer(mi){
   if(S.timerInt)clearInterval(S.timerInt);
   if(!S.timers[mi])S.timers[mi]=MODULES[mi].time*60;
-  S.timerInt=setInterval(function(){S.timers[mi]--;if(S.timers[mi]<=0){clearInterval(S.timerInt);S.timers[mi]=0;autoAdvance();return;}showTime(mi);},1000);
+  S.timerInt=setInterval(function(){S.timers[mi]--;if(S.timers[mi]<=0){clearInterval(S.timerInt);S.timers[mi]=0;saveState();autoAdvance();return;}if(S.timers[mi]%3===0)saveState();showTime(mi);},1000);
   showTime(mi);
 }
 function autoAdvance(){ S.qi=MODULES[S.mod].count-1; goQ(1); }
@@ -370,7 +393,7 @@ function showTime(mi){
   var s=S.timers[mi]||0,mm=Math.floor(s/60),sec=s%60,e=el('hdrTimer');
   e.textContent=mm+':'+(sec<10?'0':'')+sec;e.classList.toggle('warn',s<120);
 }
-function toggleTimer(){S.timerHidden=!S.timerHidden;el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';showTime(S.mod);}
+function toggleTimer(){S.timerHidden=!S.timerHidden;saveState();el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';showTime(S.mod);}
 
 function gradeModule(mi){
   var m=MODULES[mi],right=0,details=[];
@@ -421,7 +444,7 @@ var SKILL_TO_DOMAIN = {};
 
 function submitTest(){
   if(S.timerInt)clearInterval(S.timerInt);
-  S.submitted=true;
+  S.submitted=true; clearState();
   el('bottomBar').classList.remove('show');el('contentArea').style.display='none';
   el('results').classList.add('show');
   var mr=[0,1,2,3].map(gradeModule);
@@ -484,5 +507,18 @@ function reviewAnswers(){
   el('hdrTimer').textContent='Review';el('hdrTimer').classList.remove('warn');el('hdrHideTimer').style.display='none';
   loadQuestion();
 }
+
+// Resume an in-progress test after a page refresh (progress is saved until submit)
+(function(){
+  if(loadState()){
+    el('landing').style.display='none';
+    el('hdr').classList.add('show');
+    el('main').classList.add('show');
+    el('bottomBar').classList.add('show');
+    el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';
+    loadQuestion();
+    startTimer(S.mod);
+  }
+})();
 </script>
 </body></html>
