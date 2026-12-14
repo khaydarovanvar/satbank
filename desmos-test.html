@@ -6,7 +6,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
 <style>
 :root{
   --hdr:#0a2240;--hdr-text:#fff;--hdr-accent:#4a90d9;
@@ -50,14 +49,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 .name-err{font-size:12px;color:var(--red);display:none}
 .main{display:none;padding-top:52px;height:100vh;overflow:hidden}
 .main.show{display:flex;flex-direction:column}
-.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
-.qcol{overflow-y:auto;padding:24px 28px;background:var(--surface)}
-.calcol{border-left:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;background:var(--surface)}
-.calc-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--rule-soft)}
-.calc-head b{color:var(--ink);font-weight:600}
-.calc-reset{font-size:12px;border:1px solid var(--rule);background:var(--surface);border-radius:4px;padding:3px 10px;cursor:pointer;color:var(--ink-soft)}
-.calc-reset:hover{border-color:var(--blue);color:var(--blue)}
-#calc{flex:1;min-height:0}
+.work{flex:1;display:flex;justify-content:center;min-height:0;overflow-y:auto;background:var(--surface)}
+.qcol{width:100%;max-width:820px;padding:28px 28px 40px}
 .q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--rule-soft);padding-bottom:10px}
 .q-number{font-size:14px;font-weight:700}
 .q-flag{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;background:transparent}
@@ -139,7 +132,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
   .main{height:auto;min-height:100vh;overflow:visible}
   .work{display:block}
   .qcol{overflow:visible;padding:18px 16px}
-  .calcol{height:460px;border-left:0;border-top:1px solid var(--rule)}
   .bottom-bar{position:sticky;bottom:0;z-index:20}
   .q-nav{display:none}
   .hdr-logo{font-size:14px}
@@ -150,7 +142,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 <div id="landing" class="landing">
   <div class="landing-logo">SAT QBank</div>
   <h1>Desmos Skills Test</h1>
-  <p class="sub">30 SAT-style questions built to be solved with Desmos. Every question has a live calculator right next to it &mdash; this checks whether you can use the 21 core Desmos techniques under time pressure.</p>
+  <p class="sub">30 SAT-style questions built to be solved with Desmos. This checks whether you can use the 21 core Desmos techniques under time pressure.</p>
   <div class="landing-info">
     <div class="info-card"><div class="label">Questions</div><div class="val">30</div><div class="detail">18 multiple choice &middot; 12 typed</div></div>
     <div class="info-card"><div class="label">Time</div><div class="val">45 min</div><div class="detail">One timer for the whole test</div></div>
@@ -158,8 +150,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
   </div>
   <div class="note"><b>Before you start</b>
     <ul>
-      <li>Each question keeps its <b>own Desmos workspace</b>. Your work stays there if you come back to the question.</li>
-      <li>The calculator starts in <b>radians</b>, like Bluebook. Switching settings is part of the test.</li>
+      <li>Open <b>Desmos</b> in another tab or window (desmos.com/calculator) or use the Desmos app, and keep it next to this test.</li>
+      <li>Desmos starts in <b>radians</b>, like Bluebook. Switching settings is part of the test.</li>
       <li>Blue highlights show <span class="k">what you know</span>; pink shows <span class="n">what you need</span>.</li>
       <li>Your progress is saved. If the page closes, open it again and you continue where you stopped.</li>
     </ul>
@@ -183,10 +175,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 <div class="main" id="main">
   <div class="work" id="work">
     <div class="qcol" id="qcol"></div>
-    <div class="calcol" id="calcol">
-      <div class="calc-head"><span id="calcLabel"><b>Desmos</b> &middot; workspace for this question</span><button class="calc-reset" id="calcReset" onclick="resetCalc()">Clear</button></div>
-      <div id="calc"></div>
-    </div>
   </div>
   <div class="results" id="results">
     <h2>Test Complete</h2><p class="sub" id="resSub"></p>
@@ -330,8 +318,8 @@ var Q = [
   steps:[R`List the conditions and pick any numbers that fit: \(a=20\), \(b=12\).`, R`Type \(q(x)=a(x-3)^2+b|x-3|\), then \(h=q(10)\) and \(k=q(-4)\).`, R`Type the expression: 15. Change \(a\) to 500 &mdash; still 15, so the answer doesn't depend on your picks.`]}
 ];
 
-var S = {qi:0,answers:{},flags:{},calc:{},timeLeft:TIME_LIMIT,timerHidden:false,started:false,submitted:false,reviewing:false,studentName:''};
-var calc = null, timerInt = null, calcSaveT = null, suppressCalcSave = false;
+var S = {qi:0,answers:{},flags:{},timeLeft:TIME_LIMIT,timerHidden:false,started:false,submitted:false,reviewing:false,studentName:''};
+var timerInt = null;
 
 function el(id){ return document.getElementById(id); }
 function isMC(q){ return !!q.choices; }
@@ -361,45 +349,13 @@ function loadState(){
   try{
     var o = JSON.parse(localStorage.getItem(LSKEY) || 'null');
     if(!o || !o.started || o.submitted) return false;
-    S.qi = o.qi||0; S.answers = o.answers||{}; S.flags = o.flags||{}; S.calc = o.calc||{};
+    S.qi = o.qi||0; S.answers = o.answers||{}; S.flags = o.flags||{};
     S.timeLeft = typeof o.timeLeft==='number' ? o.timeLeft : TIME_LIMIT;
     S.timerHidden = !!o.timerHidden; S.studentName = o.studentName||''; S.started = true;
     return true;
   }catch(e){ return false; }
 }
 
-// ---------- Desmos ----------
-function mountCalc(){
-  if(calc) return;
-  if(typeof Desmos === 'undefined'){
-    el('calc').innerHTML = '<div style="padding:24px;font-size:14px;color:#888">The Desmos calculator needs an internet connection to load. You can still answer the questions.</div>';
-    return;
-  }
-  calc = Desmos.GraphingCalculator(el('calc'), {keypad:true, expressions:true, settingsMenu:true, zoomButtons:true, expressionsTopbar:true, border:false});
-  calc.observeEvent('change', function(){
-    if(suppressCalcSave || S.submitted) return;
-    clearTimeout(calcSaveT);
-    calcSaveT = setTimeout(function(){ stashCalc(); saveState(); }, 800);
-  });
-}
-function stashCalc(){
-  if(!calc || S.submitted) return;
-  try{ S.calc[S.qi] = calc.getState(); }catch(e){}
-}
-function restoreCalc(){
-  if(!calc) return;
-  suppressCalcSave = true;
-  try{ var st = S.calc[S.qi]; if(st) calc.setState(st, {allowUndo:false}); else calc.setBlank(); }
-  catch(e){ try{ calc.setBlank(); }catch(e2){} }
-  setTimeout(function(){ suppressCalcSave = false; }, 50);
-}
-function resetCalc(){
-  if(!calc || S.reviewing) return;
-  if(!confirm('Clear everything in the calculator for this question?')) return;
-  calc.setBlank(); delete S.calc[S.qi]; saveState();
-}
-function resizeCalc(){ if(calc && calc.resize){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ try{ calc.resize(); }catch(e){} }); }); } }
-window.addEventListener('resize', resizeCalc);
 
 // ---------- flow ----------
 function beginTest(){
@@ -413,7 +369,7 @@ function enterTest(){
   el('landing').style.display='none';
   el('hdr').classList.add('show'); el('main').classList.add('show'); el('bottomBar').classList.add('show');
   el('hdrHideTimer').textContent = S.timerHidden ? 'Show' : 'Hide';
-  mountCalc(); restoreCalc(); render(); resizeCalc();
+  render();
   startTimer();
 }
 function render(){
@@ -447,9 +403,7 @@ function render(){
   if(typeof renderMathInElement === 'function'){
     renderMathInElement(el('qcol'), {delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}], throwOnError:false});
   }
-  el('qcol').scrollTop = 0;
-  el('calcLabel').innerHTML = S.reviewing ? '<b>Desmos</b> &middot; your saved work on this question' : '<b>Desmos</b> &middot; workspace for this question';
-  el('calcReset').style.display = S.reviewing ? 'none' : '';
+  el('work').scrollTop = 0; window.scrollTo(0,0);
   updateHdr(); buildNav();
 }
 function pickOpt(j){
@@ -463,7 +417,7 @@ function saveSPR(v){ if(S.reviewing) return; S.answers[S.qi] = v.trim(); saveSta
 function toggleFlag(){ S.flags[S.qi] = !S.flags[S.qi]; saveState(); render(); }
 function jumpQ(i){
   if(i === S.qi) return;
-  stashCalc(); S.qi = i; saveState(); restoreCalc(); render();
+  S.qi = i; saveState(); render();
 }
 function goQ(dir){
   var next = S.qi + dir;
@@ -531,7 +485,7 @@ function grade(){
 }
 function submitTest(){
   if(S.submitted) return;
-  clearInterval(timerInt); stashCalc();
+  clearInterval(timerInt);
   S.submitted = true;
   S.result = grade();
   try{ localStorage.setItem(LSKEY+'_last', JSON.stringify({name:S.studentName, at:new Date().toISOString(), result:S.result})); }catch(e){}
@@ -566,7 +520,7 @@ function showResults(){
 function reviewAnswers(){
   S.reviewing = true;
   el('results').classList.remove('show'); el('work').style.display = ''; el('bottomBar').classList.add('show');
-  S.qi = 0; restoreCalc(); render(); resizeCalc();
+  S.qi = 0; render();
 }
 function sendToGoogleSheets(g){
   var status = el('saveStatus');
