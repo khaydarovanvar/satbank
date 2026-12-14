@@ -39,5 +39,12 @@ for (var i = 1; i <= 11; i++) {
   a.innerHTML = '<div class="num">Practice Test</div><div class="name">Test ' + i + '</div><div class="meta">2 R&amp;W modules &middot; 2 Math modules<br>2 hr 14 min &middot; Adaptive</div>';
   grid.appendChild(a);
 }
+var d = document.createElement('a');
+d.className = 'card';
+d.href = 'desmos-test.html';
+d.target = '_blank';
+d.style.borderColor = 'var(--blue)';
+d.innerHTML = '<div class="num">Skills Check</div><div class="name">Desmos Skills Test</div><div class="meta">30 questions &middot; 45 min<br>Live Desmos on every question &middot; 21 tricks</div>';
+grid.appendChild(d);
 </script>
 </body></html>
