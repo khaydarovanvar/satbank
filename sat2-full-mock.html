@@ -35,6 +35,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 .hdr-center{display:flex;align-items:center;gap:12px}
 .hdr-timer{font-family:var(--mono);font-size:18px;font-weight:600;background:rgba(255,255,255,.12);padding:4px 14px;border-radius:4px;min-width:70px;text-align:center}
 .hdr-timer.warn{background:rgba(231,76,60,.3);color:#fca5a5}
+.hdr-pause{font-family:var(--sans);font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:3px 10px;cursor:pointer}
+.hdr-pause:hover{background:rgba(255,255,255,.25)}
+.pause-ov{position:fixed;inset:52px 0 0 0;z-index:90;background:var(--bg,#f5f5f5);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
+.pause-ov.show{display:flex}
+.pause-ov h2{font-size:24px;font-weight:700;color:var(--ink,#1a1a1a)}
+.pause-ov p{font-size:14px;color:var(--muted,#6b7280);max-width:420px}
+.pause-ov button{background:var(--blue,#1a5276);color:#fff;border:none;font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 36px;border-radius:6px;cursor:pointer}
 .hdr-hide-timer{font-size:11px;opacity:.7;cursor:pointer;text-decoration:underline}
 .hdr-right{display:flex;align-items:center;gap:16px;font-size:13px}
 .landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:var(--surface)}
@@ -174,10 +181,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
   <button class="btn-begin" onclick="beginTest()">Begin Test</button>
 </div>
 
+<div class="pause-ov" id="pauseOv"><h2>Test paused</h2><p>The timer is stopped and your answers are saved. Questions are hidden while the test is paused.</p><p id="pauseTime" style="font-family:var(--mono);font-size:20px;font-weight:600;color:var(--ink,#1a1a1a)"></p><button onclick="togglePause()">Resume test</button></div>
 <div class="hdr" id="hdr">
   <div class="hdr-inner">
     <div class="hdr-left"><div class="hdr-logo"><span>SAT</span> Practice</div><div class="hdr-section" id="hdrSection"></div></div>
-    <div class="hdr-center"><div class="hdr-timer" id="hdrTimer">32:00</div><span class="hdr-hide-timer" id="hdrHideTimer" onclick="toggleTimer()">Hide</span></div>
+    <div class="hdr-center"><div class="hdr-timer" id="hdrTimer">32:00</div><span class="hdr-hide-timer" id="hdrHideTimer" onclick="toggleTimer()">Hide</span><button class="hdr-pause" id="hdrPause" onclick="togglePause()">Pause</button></div>
     <div class="hdr-right"><span id="hdrProgress"></span></div>
   </div>
 </div>
@@ -224,14 +232,14 @@ var MODULES = [
 var RW_CUTOFF = 16;   // >=16/27 on RW Module 1 -> hard path
 var MATH_CUTOFF = 13; // >=13/22 on Math Module 1 -> hard path
 
-var S = {mod:0,qi:0,answers:{},flags:{},timers:{},timerInt:null,timerHidden:false,submitted:false,reviewing:false,studentName:'',rwPath:null,mathPath:null};
+var S = {mod:0,qi:0,answers:{},flags:{},timers:{},timerInt:null,timerHidden:false,paused:false,submitted:false,reviewing:false,studentName:'',rwPath:null,mathPath:null};
 
 var LSKEY='satFullMockProgress_test2';
 function saveState(){
   if(S.submitted||S.reviewing) return;
   try{ localStorage.setItem(LSKEY, JSON.stringify({
     started:true, mod:S.mod, qi:S.qi, answers:S.answers, flags:S.flags,
-    timers:S.timers, timerHidden:S.timerHidden, studentName:S.studentName,
+    timers:S.timers, timerHidden:S.timerHidden, paused:S.paused, studentName:S.studentName,
     rwPath:S.rwPath, rw1correct:S.rw1correct, mathPath:S.mathPath, m1correct:S.m1correct })); }catch(e){}
 }
 function clearState(){ try{ localStorage.removeItem(LSKEY); }catch(e){} }
@@ -240,7 +248,7 @@ function loadState(){
     var o=JSON.parse(localStorage.getItem(LSKEY)||'null');
     if(!o||!o.started) return false;
     S.mod=o.mod||0; S.qi=o.qi||0; S.answers=o.answers||{}; S.flags=o.flags||{};
-    S.timers=o.timers||{}; S.timerHidden=!!o.timerHidden; S.studentName=o.studentName||'';
+    S.timers=o.timers||{}; S.timerHidden=!!o.timerHidden; S.paused=!!o.paused; S.studentName=o.studentName||'';
     S.rwPath=o.rwPath||null; S.rw1correct=o.rw1correct; S.mathPath=o.mathPath||null; S.m1correct=o.m1correct;
     if(S.rwPath) MODULES[1].q = S.rwPath==='hard' ? SAT1Q.RW2H : SAT1Q.RW2E;
     if(S.mathPath) MODULES[3].q = S.mathPath==='hard' ? SAT1Q.M2H : SAT1Q.M2E;
@@ -384,7 +392,7 @@ function buildNav(){
 function startTimer(mi){
   if(S.timerInt)clearInterval(S.timerInt);
   if(!S.timers[mi])S.timers[mi]=MODULES[mi].time*60;
-  S.timerInt=setInterval(function(){S.timers[mi]--;if(S.timers[mi]<=0){clearInterval(S.timerInt);S.timers[mi]=0;saveState();autoAdvance();return;}if(S.timers[mi]%3===0)saveState();showTime(mi);},1000);
+  S.timerInt=setInterval(function(){if(S.paused)return;S.timers[mi]--;if(S.timers[mi]<=0){clearInterval(S.timerInt);S.timers[mi]=0;saveState();autoAdvance();return;}if(S.timers[mi]%3===0)saveState();showTime(mi);},1000);
   showTime(mi);
 }
 function autoAdvance(){ S.qi=MODULES[S.mod].count-1; goQ(1); }
@@ -393,6 +401,8 @@ function showTime(mi){
   var s=S.timers[mi]||0,mm=Math.floor(s/60),sec=s%60,e=el('hdrTimer');
   e.textContent=mm+':'+(sec<10?'0':'')+sec;e.classList.toggle('warn',s<120);
 }
+function togglePause(){if(S.submitted||S.reviewing)return;S.paused=!S.paused;saveState();showPause();}
+function showPause(){var o=el('pauseOv');o.classList.toggle('show',!!S.paused);el('hdrPause').textContent=S.paused?'Resume':'Pause';if(S.paused){var t=S.timers[S.mod]||0;el('pauseTime').textContent='Time left in this module: '+Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60);}}
 function toggleTimer(){S.timerHidden=!S.timerHidden;saveState();el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';showTime(S.mod);}
 
 function gradeModule(mi){
@@ -444,7 +454,7 @@ var SKILL_TO_DOMAIN = {};
 
 function submitTest(){
   if(S.timerInt)clearInterval(S.timerInt);
-  S.submitted=true; clearState();
+  S.submitted=true; S.paused=false; showPause(); el('hdrPause').style.display='none'; clearState();
   el('bottomBar').classList.remove('show');el('contentArea').style.display='none';
   el('results').classList.add('show');
   var mr=[0,1,2,3].map(gradeModule);
@@ -504,7 +514,7 @@ function reviewAnswers(){
   S.reviewing=true;S.mod=0;S.qi=0;
   el('results').classList.remove('show');el('contentArea').style.display='';el('bottomBar').classList.add('show');
   if(S.timerInt)clearInterval(S.timerInt);
-  el('hdrTimer').textContent='Review';el('hdrTimer').classList.remove('warn');el('hdrHideTimer').style.display='none';
+  el('hdrTimer').textContent='Review';el('hdrTimer').classList.remove('warn');el('hdrHideTimer').style.display='none';el('hdrPause').style.display='none';
   loadQuestion();
 }
 
@@ -518,6 +528,7 @@ function reviewAnswers(){
     el('hdrHideTimer').textContent=S.timerHidden?'Show':'Hide';
     loadQuestion();
     startTimer(S.mod);
+    showPause();
   }
 })();
 </script>

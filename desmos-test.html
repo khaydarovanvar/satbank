@@ -27,6 +27,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 .hdr-center{display:flex;align-items:center;gap:12px}
 .hdr-timer{font-family:var(--mono);font-size:18px;font-weight:600;background:rgba(255,255,255,.12);padding:4px 14px;border-radius:4px;min-width:70px;text-align:center}
 .hdr-timer.warn{background:rgba(231,76,60,.3);color:#fca5a5}
+.hdr-pause{font-family:var(--sans);font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:3px 10px;cursor:pointer}
+.hdr-pause:hover{background:rgba(255,255,255,.25)}
+.pause-ov{position:fixed;inset:52px 0 0 0;z-index:90;background:var(--bg,#f5f5f5);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
+.pause-ov.show{display:flex}
+.pause-ov h2{font-size:24px;font-weight:700;color:var(--ink,#1a1a1a)}
+.pause-ov p{font-size:14px;color:var(--muted,#6b7280);max-width:420px}
+.pause-ov button{background:var(--blue,#1a5276);color:#fff;border:none;font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 36px;border-radius:6px;cursor:pointer}
 .hdr-hide-timer{font-size:11px;opacity:.7;cursor:pointer;text-decoration:underline}
 .hdr-right{font-size:13px;white-space:nowrap}
 .landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:var(--surface)}
@@ -164,10 +171,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
   <button class="btn-begin" onclick="beginTest()">Begin Test</button>
 </div>
 
+<div class="pause-ov" id="pauseOv"><h2>Test paused</h2><p>The timer is stopped and your answers are saved. Questions are hidden while the test is paused.</p><p id="pauseTime" style="font-family:var(--mono);font-size:20px;font-weight:600;color:var(--ink,#1a1a1a)"></p><button onclick="togglePause()">Resume test</button></div>
 <div class="hdr" id="hdr">
   <div class="hdr-inner">
     <div class="hdr-logo"><span>Desmos</span> Skills Test</div>
-    <div class="hdr-center"><div class="hdr-timer" id="hdrTimer">45:00</div><span class="hdr-hide-timer" id="hdrHideTimer" onclick="toggleTimer()">Hide</span></div>
+    <div class="hdr-center"><div class="hdr-timer" id="hdrTimer">45:00</div><span class="hdr-hide-timer" id="hdrHideTimer" onclick="toggleTimer()">Hide</span><button class="hdr-pause" id="hdrPause" onclick="togglePause()">Pause</button></div>
     <div class="hdr-right" id="hdrProgress"></div>
   </div>
 </div>
@@ -318,7 +326,7 @@ var Q = [
   steps:[R`List the conditions and pick any numbers that fit: \(a=20\), \(b=12\).`, R`Type \(q(x)=a(x-3)^2+b|x-3|\), then \(h=q(10)\) and \(k=q(-4)\).`, R`Type the expression: 15. Change \(a\) to 500 &mdash; still 15, so the answer doesn't depend on your picks.`]}
 ];
 
-var S = {qi:0,answers:{},flags:{},timeLeft:TIME_LIMIT,timerHidden:false,started:false,submitted:false,reviewing:false,studentName:''};
+var S = {qi:0,answers:{},flags:{},timeLeft:TIME_LIMIT,timerHidden:false,paused:false,started:false,submitted:false,reviewing:false,studentName:''};
 var timerInt = null;
 
 function el(id){ return document.getElementById(id); }
@@ -351,7 +359,7 @@ function loadState(){
     if(!o || !o.started || o.submitted) return false;
     S.qi = o.qi||0; S.answers = o.answers||{}; S.flags = o.flags||{};
     S.timeLeft = typeof o.timeLeft==='number' ? o.timeLeft : TIME_LIMIT;
-    S.timerHidden = !!o.timerHidden; S.studentName = o.studentName||''; S.started = true;
+    S.timerHidden = !!o.timerHidden; S.paused = !!o.paused; S.studentName = o.studentName||''; S.started = true;
     return true;
   }catch(e){ return false; }
 }
@@ -371,6 +379,7 @@ function enterTest(){
   el('hdrHideTimer').textContent = S.timerHidden ? 'Show' : 'Hide';
   render();
   startTimer();
+  showPause();
 }
 function render(){
   var q = Q[S.qi], i = S.qi;
@@ -452,6 +461,7 @@ function buildNav(){
 function startTimer(){
   clearInterval(timerInt); showTime();
   timerInt = setInterval(function(){
+    if(S.paused) return;
     S.timeLeft--;
     if(S.timeLeft <= 0){ S.timeLeft = 0; showTime(); clearInterval(timerInt); alert('Time is up. Your test will be submitted now.'); submitTest(); return; }
     if(S.timeLeft % 5 === 0) saveState();
@@ -464,6 +474,8 @@ function showTime(){
   var m = Math.floor(S.timeLeft/60), s = S.timeLeft % 60;
   t.textContent = m+':'+(s<10?'0':'')+s; t.classList.toggle('warn', S.timeLeft < 300);
 }
+function togglePause(){ if(S.submitted||S.reviewing) return; S.paused=!S.paused; saveState(); showPause(); }
+function showPause(){ el('pauseOv').classList.toggle('show',!!S.paused); el('hdrPause').textContent=S.paused?'Resume':'Pause'; if(S.paused){ var t=S.timeLeft; el('pauseTime').textContent='Time left: '+Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60); } }
 function toggleTimer(){ S.timerHidden = !S.timerHidden; el('hdrHideTimer').textContent = S.timerHidden ? 'Show' : 'Hide'; saveState(); showTime(); }
 
 // ---------- results ----------
@@ -486,7 +498,7 @@ function grade(){
 function submitTest(){
   if(S.submitted) return;
   clearInterval(timerInt);
-  S.submitted = true;
+  S.submitted = true; S.paused = false; showPause(); el('hdrPause').style.display='none';
   S.result = grade();
   try{ localStorage.setItem(LSKEY+'_last', JSON.stringify({name:S.studentName, at:new Date().toISOString(), result:S.result})); }catch(e){}
   clearState();
