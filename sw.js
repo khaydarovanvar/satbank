@@ -1,4 +1,4 @@
-const CACHE = 'sat-math-practice-v2';
+const CACHE = 'sat-math-practice-v3';
 const APP_SHELL = ['./', './index.html', './figures.js', './data_all.js', './hardq_data.js', './manifest.json', './icon-192.png', './icon-512.png',
   './desmos-guide.html', './desmos-mock.html', './desmos_guide_data.js', './desmos_hardest_data.js', './desmos_mock1_data.js', './desmos_mock2_data.js'];
 

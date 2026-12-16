@@ -72,7 +72,9 @@ h3{font-size:17px;margin:22px 0 8px}
 .keys.has-try{padding-right:118px}
 .trybtn{position:absolute;top:8px;right:8px;font-family:var(--sans);font-size:12px;font-weight:600;background:var(--desmos);color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer}
 .trybtn:hover{filter:brightness(1.1)}
+.tscroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
 table.ref{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.tscroll>table.ref{margin:0}
 table.ref th,table.ref td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
 table.ref th{background:var(--surface-alt);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 table.ref td:first-child{white-space:nowrap}
@@ -147,6 +149,15 @@ body.calc-open .calc{display:flex}
 body.resizing{user-select:none;cursor:col-resize}
 body.resizing #calcEl{pointer-events:none}
 .calc .wide{font-size:13px;line-height:1}
+.ch select{font:inherit;font-size:12px;padding:4px 6px;border-radius:7px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);cursor:pointer;max-width:124px}
+.ch select:hover{border-color:var(--desmos)}
+/* the lesson sidebar steps aside when the window is too narrow to hold it AND a
+   calculator wide enough for Desmos to put the expression list beside the graph */
+body.side-off .side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
+body.side-off.nav-open .side{transform:none}
+body.side-off.nav-open .scrim{display:block}
+body.side-off main{margin-left:0}
+body.side-off .menu{display:block}
 @media(max-width:900px){
   .hdr .menu{display:block}
   .side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
@@ -179,6 +190,13 @@ body.resizing #calcEl{pointer-events:none}
 <aside class="calc" id="calc">
   <div class="grip" id="grip" title="Drag to resize · double-click to reset"><i></i></div>
   <div class="ch"><span>Desmos</span><span class="sp"></span>
+    <select id="regSel" onchange="loadReg(this.value); this.value='';" title="Drop in a ready-made regression: an empty table plus the ~ line">
+      <option value="">Regression&hellip;</option>
+      <option value="lin">Linear&nbsp;&nbsp;y&#8321;~mx&#8321;+b</option>
+      <option value="quad">Quadratic&nbsp;&nbsp;y&#8321;~ax&#8321;&#178;+bx&#8321;+c</option>
+      <option value="exp">Exponential&nbsp;&nbsp;y&#8321;~ab^x&#8321;</option>
+      <option value="prop">Proportional&nbsp;&nbsp;y&#8321;~kx&#8321;</option>
+    </select>
     <button class="wide" onclick="calcWide()" id="wideBtn" title="Make the calculator wider">&#8596;</button>
     <button onclick="calcDeg()" id="degBtn" title="Switch between degree and radian mode">Radians</button>
     <button onclick="calcClear()">Clear</button>
@@ -685,11 +703,21 @@ function render(){
   if(v==='hardest') mountHardest();
   if(v==='quiz') mountQuiz();
   addTry(el('view'));
+  wrapTables(el('view'));
   math(el('view'));
   markSide(); toggleNav(false);
   window.scrollTo(0,0);
 }
 function tpl(id){ var t = el('tpl-'+id); return t ? t.innerHTML : ''; }
+/* a reference table is wider than a phone; give it its own scroll box so the
+   page itself never scrolls sideways */
+function wrapTables(node){
+  [].forEach.call(node.querySelectorAll('table.ref'), function(t){
+    if(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('tscroll')) return;
+    var d = document.createElement('div'); d.className = 'tscroll';
+    t.parentNode.insertBefore(d, t); d.appendChild(t);
+  });
+}
 function math(node){
   if(window.renderMathInElement) renderMathInElement(node,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
 }
@@ -891,24 +919,45 @@ function toggleCalc(on){
   var open = on===undefined ? !document.body.classList.contains('calc-open') : on;
   document.body.classList.toggle('calc-open', open);
   el('calcBtn').classList.toggle('on', open);
-  if(open){ applyCalcSize(); ensureCalc(function(){ CALC.resize(); }); }
+  applyCalcSize();
+  if(open) ensureCalc(function(){ CALC.resize(); });
 }
 
 /* ---------- resizable calculator panel ---------- */
-var CALC_DEF = 560, CALC_MIN = 300, root = document.documentElement;
+/* Desmos puts the expression list BESIDE the graph only above 450px, and below
+   that it drops it underneath. So 450 is the floor for the docked panel: the
+   lesson sidebar slides away before the calculator is allowed to get narrower. */
+var CALC_SBS = 450, CALC_MIN = 450, CONTENT_MIN = 340, SIDE_W = 260, root = document.documentElement;
 function vertical(){ return window.matchMedia('(max-width:900px)').matches; }
+function sideOff(){ return document.body.classList.contains('side-off'); }
+/* keep the sidebar only while it still leaves room for a side-by-side calculator */
+function autoSide(){
+  if(vertical()){ document.body.classList.remove('side-off'); return; }
+  var open = document.body.classList.contains('calc-open');
+  var roomWithSide = window.innerWidth - SIDE_W - CONTENT_MIN;
+  var off = open && roomWithSide < CALC_SBS;
+  if(off !== sideOff()){
+    document.body.classList.toggle('side-off', off);
+    if(!off) toggleNav(false);
+  }
+}
 function maxW(){
-  /* the lesson sidebar is fixed-width and always visible above 900px, so it is not space the panel can take */
-  var side = window.matchMedia('(max-width:900px)').matches ? 0 : parseInt(getComputedStyle(root).getPropertyValue('--side')) || 260;
-  return Math.max(CALC_MIN, window.innerWidth - side - 340);
+  var side = (vertical() || sideOff()) ? 0 : SIDE_W;
+  return Math.max(CALC_MIN, window.innerWidth - side - CONTENT_MIN);
+}
+/* roomy by default on a big screen, but never under the side-by-side threshold */
+function defW(){
+  var m = maxW();
+  return Math.max(Math.min(560, m), Math.min(m, Math.round(window.innerWidth * 0.42)));
 }
 function maxH(){ return Math.round(window.innerHeight * 0.85); }
 function applyCalcSize(){
+  autoSide();
   if(vertical()){
     var h = ST.calcH || Math.round(window.innerHeight*0.58);
     root.style.setProperty('--calch', Math.max(220, Math.min(maxH(), h))+'px');
   } else {
-    var w = ST.calcW || CALC_DEF;
+    var w = ST.calcW || defW();
     root.style.setProperty('--calc', Math.max(CALC_MIN, Math.min(maxW(), w))+'px');
   }
 }
@@ -925,7 +974,7 @@ function setCalcSize(px, save){
 }
 function calcWide(){
   if(vertical()) setCalcSize(ST.calcH && ST.calcH > window.innerHeight*0.7 ? Math.round(window.innerHeight*0.5) : maxH(), true);
-  else setCalcSize((ST.calcW||CALC_DEF) > maxW()-40 ? CALC_DEF : maxW(), true);
+  else setCalcSize((ST.calcW||defW()) > maxW()-40 ? defW() : maxW(), true);
   if(CALC) CALC.resize();
 }
 (function(){
@@ -956,6 +1005,29 @@ function calcWide(){
     save_(); applyCalcSize(); if(CALC) CALC.resize();
   });
 })();
+/* ready-made regressions: an empty table and the matching ~ line, so the only
+   thing left to do is type the points and read m, b and r-squared off the list */
+var REG_TPL = {
+  lin:  'y_1\\sim mx_1+b',
+  quad: 'y_1\\sim ax_1^2+bx_1+c',
+  exp:  'y_1\\sim ab^{x_1}',
+  prop: 'y_1\\sim kx_1'
+};
+function loadReg(kind){
+  if(!kind) return;
+  var tpl = REG_TPL[kind]; if(!tpl) return;
+  ensureCalc(function(){
+    CALC.setBlank();
+    CALC.setExpression({ id:'regtable', type:'table', columns:[
+      { latex:'x_1', values:['','','',''] },
+      { latex:'y_1', values:['','','',''], points:true, lines:false }
+    ]});
+    CALC.setExpression({ id:'regline', latex: tpl });
+    syncDeg();
+    CALC.resize();
+  });
+  toggleCalc(true);
+}
 function calcClear(){ if(CALC){ CALC.setBlank(); syncDeg(); } }
 function calcDeg(){ if(!CALC) return; CALC.updateSettings({degreeMode: !CALC.settings.degreeMode}); syncDeg(); }
 function syncDeg(){ if(CALC) el('degBtn').textContent = CALC.settings.degreeMode ? 'Degrees' : 'Radians'; }
