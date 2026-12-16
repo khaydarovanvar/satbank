@@ -15,7 +15,7 @@
   --green:#1e8449;--green-bg:#d5f5e3;--red:#c0392b;--red-bg:#fadbd8;--orange:#b9770e;--orange-bg:#fef3cd;--purple:#6c3483;--purple-bg:#ebdef0;
   --desmos:#2d7d46;--keys-bg:#f3faf5;--keys-ink:#14532d;
   --sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --side:260px;--calc:440px;--hdr:54px;
+  --side:260px;--calc:560px;--calch:58vh;--hdr:54px;
 }
 @media(prefers-color-scheme:dark){:root{
   --bg:#16191f;--surface:#1f232b;--surface-alt:#272c36;--ink:#e6e8ec;--ink-soft:#c3c8d2;--muted:#8d95a5;--rule:#333946;--rule-strong:#414857;
@@ -67,7 +67,7 @@ h3{font-size:17px;margin:22px 0 8px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
 .steps>li{counter-increment:s;position:relative;padding:2px 0 10px 40px}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
-.keys{position:relative;font-family:var(--mono);font-size:13.8px;background:var(--keys-bg);color:var(--keys-ink);border:1px solid rgba(45,125,70,.35);border-left:4px solid var(--desmos);border-radius:8px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-x:auto;line-height:1.55}
+.keys{position:relative;font-family:var(--mono);font-size:13.8px;background:var(--keys-bg);color:var(--keys-ink);border:1px solid rgba(45,125,70,.35);border-left:4px solid var(--desmos);border-radius:8px;padding:10px 12px;margin:10px 0;white-space:pre;overflow-x:auto;line-height:1.55}
 .keys .c{opacity:.65}
 .keys.has-try{padding-right:118px}
 .trybtn{position:absolute;top:8px;right:8px;font-family:var(--sans);font-size:12px;font-weight:600;background:var(--desmos);color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -141,18 +141,26 @@ body.calc-open .calc{display:flex}
 .calc .ch button{font-family:var(--sans);font-size:12px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:5px;padding:4px 9px;cursor:pointer}
 .calc #calcEl{flex:1;min-height:0}
 .calc .cmsg{padding:30px 20px;color:var(--muted);font-size:14px;text-align:center}
-@media(max-width:1100px){:root{--calc:380px}}
+.grip{position:absolute;left:-4px;top:0;bottom:0;width:11px;cursor:col-resize;z-index:3;touch-action:none;display:flex;align-items:center;justify-content:center}
+.grip i{display:block;width:3px;height:42px;border-radius:2px;background:var(--rule-strong);transition:background .12s,height .12s}
+.grip:hover i,.grip.on i{background:var(--desmos);height:90px}
+body.resizing{user-select:none;cursor:col-resize}
+body.resizing #calcEl{pointer-events:none}
+.calc .wide{font-size:13px;line-height:1}
 @media(max-width:900px){
   .hdr .menu{display:block}
   .side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
   body.nav-open .side{transform:none}body.nav-open .scrim{display:block}
   main{margin-left:0;padding:calc(var(--hdr) + 18px) 16px 80px}
-  body.calc-open main{margin-right:0;padding-bottom:62vh}
-  .calc{top:auto;left:0;width:auto;height:58vh;border-left:none;border-top:2px solid var(--desmos);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+  body.calc-open main{margin-right:0;padding-bottom:calc(var(--calch) + 26px)}
+  .calc{top:auto;left:0;width:auto;height:var(--calch);border-left:none;border-top:2px solid var(--desmos);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
   .grid2{grid-template-columns:1fr}
   .hdr .back{display:none}
+  .grip{left:0;right:0;top:-5px;bottom:auto;width:auto;height:14px;cursor:row-resize}
+  .grip i{width:52px;height:3px}
+  .grip:hover i,.grip.on i{width:110px;height:3px}
+  body.resizing{cursor:row-resize}
 }
-@media(max-width:700px){.keys{white-space:pre;overflow-x:auto}}
 @media(max-width:560px){.keys.has-try{padding-right:12px;padding-top:40px}.hdr .logo{font-size:14px}.hdr{padding:0 10px;gap:8px}.hdr .hbtn .lbl{display:none}.hdr .hbtn{padding:7px 10px;font-size:14px}}
 </style>
 </head><body>
@@ -169,7 +177,9 @@ body.calc-open .calc{display:flex}
 <nav class="side" id="side"></nav>
 <main><div class="view" id="view"></div></main>
 <aside class="calc" id="calc">
-  <div class="ch"><span>Desmos Graphing Calculator</span><span class="sp"></span>
+  <div class="grip" id="grip" title="Drag to resize · double-click to reset"><i></i></div>
+  <div class="ch"><span>Desmos</span><span class="sp"></span>
+    <button class="wide" onclick="calcWide()" id="wideBtn" title="Make the calculator wider">&#8596;</button>
     <button onclick="calcDeg()" id="degBtn" title="Switch between degree and radian mode">Radians</button>
     <button onclick="calcClear()">Clear</button>
     <button onclick="toggleCalc(false)">&#10005;</button></div>
@@ -630,6 +640,7 @@ var LS = 'satDesmosGuide_v1';
 var ST = (function(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}'); }catch(e){ return {}; } })();
 ST.done = ST.done || {};
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(ST)); }catch(e){} }
+var save_ = save;
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
@@ -861,7 +872,7 @@ function loadDesmos(cb){
   if(calcLoading){ pendingTry = cb; return; }
   calcLoading = true; pendingTry = cb;
   var s = document.createElement('script');
-  s.src = 'https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6';
+  s.src = 'https://www.desmos.com/api/v1.9/calculator.js?apiKey=9258606a48d5420c912bbee7ac5e69bf';
   s.onload = function(){ var f = pendingTry; pendingTry = null; f && f(); };
   s.onerror = function(){ el('calcEl').innerHTML = '<div class="cmsg">Couldn’t load Desmos. Check your connection, or open <a href="https://www.desmos.com/calculator" target="_blank">desmos.com/calculator</a> in another tab.</div>'; calcLoading=false; };
   document.head.appendChild(s);
@@ -880,8 +891,71 @@ function toggleCalc(on){
   var open = on===undefined ? !document.body.classList.contains('calc-open') : on;
   document.body.classList.toggle('calc-open', open);
   el('calcBtn').classList.toggle('on', open);
-  if(open) ensureCalc(function(){ CALC.resize(); });
+  if(open){ applyCalcSize(); ensureCalc(function(){ CALC.resize(); }); }
 }
+
+/* ---------- resizable calculator panel ---------- */
+var CALC_DEF = 560, CALC_MIN = 300, root = document.documentElement;
+function vertical(){ return window.matchMedia('(max-width:900px)').matches; }
+function maxW(){
+  /* the lesson sidebar is fixed-width and always visible above 900px, so it is not space the panel can take */
+  var side = window.matchMedia('(max-width:900px)').matches ? 0 : parseInt(getComputedStyle(root).getPropertyValue('--side')) || 260;
+  return Math.max(CALC_MIN, window.innerWidth - side - 340);
+}
+function maxH(){ return Math.round(window.innerHeight * 0.85); }
+function applyCalcSize(){
+  if(vertical()){
+    var h = ST.calcH || Math.round(window.innerHeight*0.58);
+    root.style.setProperty('--calch', Math.max(220, Math.min(maxH(), h))+'px');
+  } else {
+    var w = ST.calcW || CALC_DEF;
+    root.style.setProperty('--calc', Math.max(CALC_MIN, Math.min(maxW(), w))+'px');
+  }
+}
+function setCalcSize(px, save){
+  if(vertical()){
+    px = Math.max(220, Math.min(maxH(), Math.round(px)));
+    root.style.setProperty('--calch', px+'px');
+    if(save){ ST.calcH = px; save_(); }
+  } else {
+    px = Math.max(CALC_MIN, Math.min(maxW(), Math.round(px)));
+    root.style.setProperty('--calc', px+'px');
+    if(save){ ST.calcW = px; save_(); }
+  }
+}
+function calcWide(){
+  if(vertical()) setCalcSize(ST.calcH && ST.calcH > window.innerHeight*0.7 ? Math.round(window.innerHeight*0.5) : maxH(), true);
+  else setCalcSize((ST.calcW||CALC_DEF) > maxW()-40 ? CALC_DEF : maxW(), true);
+  if(CALC) CALC.resize();
+}
+(function(){
+  var g = el('grip'), dragging = false, frame = null;
+  if(!g) return;
+  g.addEventListener('pointerdown', function(e){
+    dragging = true; g.classList.add('on'); document.body.classList.add('resizing');
+    g.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  g.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var px = vertical() ? (window.innerHeight - e.clientY) : (window.innerWidth - e.clientX);
+    setCalcSize(px, false);
+    if(!frame) frame = requestAnimationFrame(function(){ frame = null; if(CALC) CALC.resize(); });
+  });
+  function stop(e){
+    if(!dragging) return;
+    dragging = false; g.classList.remove('on'); document.body.classList.remove('resizing');
+    try{ g.releasePointerCapture(e.pointerId); }catch(err){}
+    var px = vertical() ? parseInt(getComputedStyle(root).getPropertyValue('--calch')) : parseInt(getComputedStyle(root).getPropertyValue('--calc'));
+    setCalcSize(px, true);
+    if(CALC) CALC.resize();
+  }
+  g.addEventListener('pointerup', stop);
+  g.addEventListener('pointercancel', stop);
+  g.addEventListener('dblclick', function(){
+    if(vertical()){ ST.calcH = 0; } else { ST.calcW = 0; }
+    save_(); applyCalcSize(); if(CALC) CALC.resize();
+  });
+})();
 function calcClear(){ if(CALC){ CALC.setBlank(); syncDeg(); } }
 function calcDeg(){ if(!CALC) return; CALC.updateSettings({degreeMode: !CALC.settings.degreeMode}); syncDeg(); }
 function syncDeg(){ if(CALC) el('degBtn').textContent = CALC.settings.degreeMode ? 'Degrees' : 'Radians'; }
@@ -913,7 +987,7 @@ function addTry(root){
     k.classList.add('has-try'); k.appendChild(b);
   });
 }
-window.addEventListener('resize', function(){ if(CALC) CALC.resize(); });
+window.addEventListener('resize', function(){ applyCalcSize(); if(CALC) CALC.resize(); });
 
 /* ---------- boot ---------- */
 buildSide();
