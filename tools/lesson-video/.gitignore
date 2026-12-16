@@ -2,3 +2,9 @@
 # finished videos are copied to /videos at the repo root and committed there.
 raw/
 out/
+
+# frames pulled out for checking a take
+v-*.png
+chk-*.png
+f-*.png
+L*-*.png

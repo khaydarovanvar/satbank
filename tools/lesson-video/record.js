@@ -186,9 +186,17 @@ async function doAct(pg, a) {
   } else if (k === 'scroll') {
     await pg.evaluate(([txt, y]) => {
       if (txt) {
-        const els = [].slice.call(document.querySelectorAll('#view h2,#view h3,#view h4,#view .box,#view p,#view .keys'));
-        const el = els.filter(n => n.textContent.trim().indexOf(txt) === 0)[0];
-        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        /* section labels are <b> inside .card, not headings, so search leaf
+           nodes for the text and scroll the card that holds it */
+        const els = [].slice.call(document.querySelectorAll('#view *'));
+        const hit = els.filter(function (n) {
+          return n.children.length === 0 && n.textContent.trim().indexOf(txt) === 0;
+        })[0];
+        if (hit) {
+          const target = hit.closest('.card, .keys, .tscroll') || hit;
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
       }
       window.scrollTo({ top: y || 0, behavior: 'smooth' });
     }, [a.text || null, a.y || 0]);
