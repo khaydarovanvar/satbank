@@ -1,0 +1,4 @@
+# recorder working directories: raw WebM captures and the built MP4s.
+# finished videos are copied to /videos at the repo root and committed there.
+raw/
+out/

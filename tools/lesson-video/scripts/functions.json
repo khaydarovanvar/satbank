@@ -3,28 +3,532 @@
   "num": 1,
   "title": "Functions, Intercepts & Translations",
   "subtitle": "The Desmos Guide for Digital SAT Math",
+  "holdScale": 1.13,
   "beats": [
-    { "cap": "A large share of SAT function questions ask one thing: <b>where does this graph cross an axis?</b>", "hold": 3600 },
-    { "cap": "Type the function in <b>function notation</b> — so you can evaluate it later.",
-      "acts": [ { "kind": "clear" },
-                { "kind": "bounds", "bounds": { "left": -2.5, "right": 8.5, "bottom": -3, "top": 12 } },
-                { "kind": "type", "id": "f", "latex": "f(x)=x^2-6x+9", "speed": 115 } ], "hold": 1800 },
-    { "cap": "Now <b>click the curve</b>. Desmos marks every intercept, maximum, minimum and intersection.",
-      "acts": [ { "kind": "clickMath", "x": 1, "y": 4, "settle": 1300 } ], "hold": 2200 },
-    { "cap": "Click a grey dot to read exact coordinates. The <b>x-intercept is (3, 0)</b>.",
-      "acts": [ { "kind": "clickMath", "x": 3, "y": 0, "settle": 1300 } ], "hold": 3000 },
-    { "cap": "And the <b>y-intercept is (0, 9)</b> — always f(0), the constant term.",
-      "acts": [ { "kind": "clickMath", "x": 0, "y": 9, "settle": 1300 } ], "hold": 3200 },
-    { "cap": "Need f(4)? Type it on a new line. Desmos prints the value.",
-      "acts": [ { "kind": "type", "id": "ev", "latex": "f(4)", "speed": 190 } ], "hold": 3400 },
-    { "cap": "Translations are where Desmos saves the most time. Define the new function from the old one.",
-      "acts": [ { "kind": "clear" },
-                { "kind": "bounds", "bounds": { "left": -4, "right": 10, "bottom": -6, "top": 7 } },
-                { "kind": "type", "id": "f", "latex": "f(x)=0.5x+1", "speed": 115 } ], "hold": 1400 },
-    { "cap": "<b>g(x) = f(x − 4) − 3</b> — no expanding by hand. Desmos draws it.",
-      "acts": [ { "kind": "type", "id": "g", "latex": "g(x)=f(x-4)-3", "speed": 115 } ], "hold": 3400 },
-    { "cap": "<b>Inside</b> the bracket, the shift is the <b>opposite</b> of the sign you see: x − 4 moves it right 4.", "hold": 3800 },
-    { "cap": "Trap: a shift <b>right</b> moves the x-intercepts but never changes the maximum or minimum <b>value</b>.", "hold": 4000 }
+    {
+      "cap": "Find the x-intercept and the y-intercept of <b>f(x) = x² − 6x + 9</b>, then add them together.",
+      "hold": 4600
+    },
+    {
+      "cap": "Most students factor it. That works — and it takes about ninety seconds, with two places to slip.",
+      "hold": 4800
+    },
+    {
+      "cap": "Here it is in about eight seconds, without factoring anything.",
+      "hold": 4000
+    },
+    {
+      "cap": "One thing first, because the whole lesson comes out of it.",
+      "hold": 3600
+    },
+    {
+      "cap": "Type a function, then <b>click on the curve</b>.",
+      "hold": 3800
+    },
+    {
+      "cap": "Desmos drops a grey dot at every x-intercept, y-intercept, maximum, minimum and intersection.",
+      "hold": 5200
+    },
+    {
+      "cap": "Click one of those dots and it gives you the <b>exact coordinates</b>.",
+      "hold": 4200
+    },
+    {
+      "cap": "That is the whole skill. The rest of this lesson is knowing <b>which dot</b> the question is asking for.",
+      "hold": 5000
+    },
+    {
+      "cap": "So: type the function — and type it in <b>function notation</b>, f(x) = … , not y = …",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -2.5,
+            "right": 8.5,
+            "bottom": -3,
+            "top": 12
+          }
+        },
+        {
+          "kind": "type",
+          "id": "f",
+          "latex": "f(x)=x^2-6x+9",
+          "speed": 125
+        }
+      ],
+      "hold": 3200
+    },
+    {
+      "cap": "Three extra keystrokes. They buy you the ability to <b>evaluate</b> it later.",
+      "hold": 4200
+    },
+    {
+      "cap": "Watch out: after <b>x²</b>, press the <b>right arrow</b> to come back down out of the exponent.",
+      "hold": 4800
+    },
+    {
+      "cap": "Now click the curve.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 1,
+          "y": 4,
+          "settle": 1400
+        }
+      ],
+      "hold": 3000
+    },
+    {
+      "cap": "There they are — every point that matters, already marked.",
+      "hold": 4000
+    },
+    {
+      "cap": "Click the dot sitting on the x-axis.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 3,
+          "y": 0,
+          "settle": 1500
+        }
+      ],
+      "hold": 3200
+    },
+    {
+      "cap": "<b>(3, 0)</b> — that is the x-intercept.",
+      "hold": 4000
+    },
+    {
+      "cap": "Now the one on the y-axis.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 0,
+          "y": 9,
+          "settle": 1500
+        }
+      ],
+      "hold": 3200
+    },
+    {
+      "cap": "<b>(0, 9)</b> — the y-intercept.",
+      "hold": 4000
+    },
+    {
+      "cap": "The question wanted a + b. That's 3 + 9 = <b>12</b>. And nothing was factored.",
+      "hold": 5200
+    },
+    {
+      "cap": "Now — the test almost never says “x-intercept”. It says something else that means the same thing.",
+      "acts": [
+        {
+          "kind": "scroll",
+          "text": "Vocabulary",
+          "wait": 1600
+        }
+      ],
+      "hold": 4600
+    },
+    {
+      "cap": "<b>Zero of the function. Root. Solution of f(x) = 0. Where the graph crosses the x-axis.</b>",
+      "hold": 5400
+    },
+    {
+      "cap": "Four different ways of pointing at the <b>same dot</b>.",
+      "hold": 3800
+    },
+    {
+      "cap": "The <b>y-intercept</b> comes with a shortcut: it is always <b>f(0)</b>.",
+      "hold": 4400
+    },
+    {
+      "cap": "For a polynomial that is just the constant on the end. Ours ended in <b>+ 9</b> — and the y-intercept was 9.",
+      "hold": 5400
+    },
+    {
+      "cap": "And when a question says <b>f(a) = b</b>, it is telling you the point <b>(a, b)</b> is on the graph. That is all it means.",
+      "hold": 5400
+    },
+    {
+      "cap": "Here is the payoff for typing f(x) instead of y.",
+      "acts": [
+        {
+          "kind": "scroll",
+          "y": 0,
+          "wait": 1400
+        }
+      ],
+      "hold": 3600
+    },
+    {
+      "cap": "Suppose the question asks for <b>f(4)</b>. On a new line, just type it.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "ev",
+          "latex": "f(4)",
+          "speed": 200
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "<b>= 1</b>. No substituting, no arithmetic, nothing to slip on.",
+      "hold": 4400
+    },
+    {
+      "cap": "Had you typed y = … , you could not have done that.",
+      "hold": 4000
+    },
+    {
+      "cap": "Second half: <b>translations</b> — where Desmos saves you the most time on the whole test.",
+      "hold": 4800
+    },
+    {
+      "cap": "A question gives you a function f, then defines <b>g(x) = f(x − 4) − 3</b>, and asks about g.",
+      "hold": 5200
+    },
+    {
+      "cap": "The slow way is to expand it. The fast way is that you don't have to.",
+      "hold": 4200
+    },
+    {
+      "cap": "Define f …",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -4,
+            "right": 10,
+            "bottom": -6,
+            "top": 7
+          }
+        },
+        {
+          "kind": "type",
+          "id": "f",
+          "latex": "f(x)=0.5x+1",
+          "speed": 125
+        }
+      ],
+      "hold": 2800
+    },
+    {
+      "cap": "… then define g <b>out of f</b>.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "g",
+          "latex": "g(x)=f(x-4)-3",
+          "speed": 125
+        }
+      ],
+      "hold": 3600
+    },
+    {
+      "cap": "Desmos just draws it. You never wrote out <b>0.5x − 4</b>.",
+      "hold": 4600
+    },
+    {
+      "cap": "One rule you do have to hold on to, because it is backwards.",
+      "hold": 3800
+    },
+    {
+      "cap": "<b>Inside</b> the bracket, the shift is the <b>opposite</b> of the sign you see.",
+      "hold": 4800
+    },
+    {
+      "cap": "<b>x − 4</b> moves the graph <b>right</b> four. Not left. Right.",
+      "hold": 5000
+    },
+    {
+      "cap": "<b>Outside</b> the bracket it behaves itself — <b>− 3</b> means down three.",
+      "hold": 4400
+    },
+    {
+      "cap": "Now a real one, at test difficulty.",
+      "hold": 3400
+    },
+    {
+      "cap": "The line f passes through <b>(−2, 0)</b> and <b>(0, 1)</b>. And <b>g(x) = f(x − 4) − 3</b>.",
+      "hold": 5200
+    },
+    {
+      "cap": "The graph of g, with the x- and y-axes, encloses a triangle. <b>What is its area?</b>",
+      "hold": 5000
+    },
+    {
+      "cap": "(A) 12    (B) 16    (C) 18    (D) 32",
+      "hold": 4200
+    },
+    {
+      "cap": "Try it before I do.",
+      "hold": 4000
+    },
+    {
+      "cap": "First I need f. Through (−2, 0) and (0, 1): intercept 1, slope one half.",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -3,
+            "right": 11,
+            "bottom": -6,
+            "top": 6
+          }
+        },
+        {
+          "kind": "type",
+          "id": "f",
+          "latex": "f(x)=0.5x+1",
+          "speed": 125
+        }
+      ],
+      "hold": 3600
+    },
+    {
+      "cap": "Then define g from it, exactly as before.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "g",
+          "latex": "g(x)=f(x-4)-3",
+          "speed": 125
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "Click g, then its x-intercept.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 6,
+          "y": -1,
+          "settle": 800
+        },
+        {
+          "kind": "clickMath",
+          "x": 8,
+          "y": 0,
+          "settle": 1500
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "<b>(8, 0)</b>. Now its y-intercept.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 0,
+          "y": -4,
+          "settle": 1500
+        }
+      ],
+      "hold": 3600
+    },
+    {
+      "cap": "<b>(0, −4)</b>. So the triangle has legs of <b>8</b> and <b>4</b>.",
+      "hold": 4800
+    },
+    {
+      "cap": "Half × 8 × 4 = <b>16</b>. The answer is <b>B</b>.",
+      "hold": 5000
+    },
+    {
+      "cap": "Notice what never happened: nobody expanded f(x − 4) − 3.",
+      "hold": 4600
+    },
+    {
+      "cap": "One harder one — because this is where translations actually show up on the test.",
+      "hold": 4000
+    },
+    {
+      "cap": "<b>f(x) = 2x² + bx + 5</b>, and <b>f(1) = −1</b>. If <b>g(x) = f(x + 2) − 3</b>, what is the minimum value of g?",
+      "hold": 6400
+    },
+    {
+      "cap": "Type f with the unknown still in it. Desmos offers a slider for <b>b</b> — take it.",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -5.5,
+            "right": 5.5,
+            "bottom": -11,
+            "top": 19
+          }
+        },
+        {
+          "kind": "type",
+          "id": "f",
+          "latex": "f(x)=2x^2+bx+5",
+          "speed": 120
+        },
+        {
+          "kind": "set",
+          "expr": {
+            "id": "sl_b",
+            "latex": "b=0"
+          },
+          "wait": 1000
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "Now type <b>f(1)</b> and drag b until it reads <b>−1</b>.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "ev",
+          "latex": "f(1)",
+          "speed": 200
+        },
+        {
+          "kind": "slider",
+          "id": "f",
+          "latex": "f(x)=2x^2+bx+5",
+          "name": "b",
+          "from": 0,
+          "to": -8,
+          "steps": 16,
+          "speed": 180
+        }
+      ],
+      "hold": 3800
+    },
+    {
+      "cap": "<b>b = −8</b>. Found without solving anything.",
+      "hold": 4200
+    },
+    {
+      "cap": "Now define g from f, the same way as before.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "g",
+          "latex": "g(x)=f(x+2)-3",
+          "speed": 125
+        }
+      ],
+      "hold": 3600
+    },
+    {
+      "cap": "Click g, then its lowest point.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 1,
+          "y": -4,
+          "settle": 800
+        },
+        {
+          "kind": "clickMath",
+          "x": 0,
+          "y": -6,
+          "settle": 1500
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "<b>(0, −6)</b>. The question asked for the <b>value</b> — so the answer is <b>−6</b>, not 0.",
+      "hold": 5800
+    },
+    {
+      "cap": "That is trap one, live: “minimum <b>value</b>” means the <b>y</b>-coordinate.",
+      "hold": 4800
+    },
+    {
+      "cap": "Three traps, and then you are done.",
+      "acts": [
+        {
+          "kind": "scroll",
+          "text": "Traps",
+          "wait": 1600
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "<b>One.</b> A left or right shift moves the x-intercepts — but it does <b>not</b> change the maximum or minimum <b>value</b>.",
+      "hold": 5600
+    },
+    {
+      "cap": "Only up-and-down shifts change that. “The minimum value of g” wants a <b>y</b>-coordinate.",
+      "hold": 5200
+    },
+    {
+      "cap": "<b>Two.</b> If the graph runs off the screen, zoom out — or press <b>zoom-fit</b>, the little house.",
+      "acts": [
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": 2,
+            "right": 5,
+            "bottom": -2,
+            "top": 2
+          },
+          "wait": 1600
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -3,
+            "right": 11,
+            "bottom": -6,
+            "top": 6
+          },
+          "wait": 1400
+        }
+      ],
+      "hold": 4200
+    },
+    {
+      "cap": "An intercept you cannot see is an intercept you will forget to count.",
+      "hold": 4400
+    },
+    {
+      "cap": "<b>Three.</b> Read which coordinate the question actually wants.",
+      "hold": 4200
+    },
+    {
+      "cap": "Half the marks lost on this topic are students who found the right dot — and reported the x when it asked for the y.",
+      "hold": 5800
+    },
+    {
+      "cap": "If the calculator ever fails you: x-intercepts, set <b>f(x) = 0</b> and solve. y-intercept, compute <b>f(0)</b>.",
+      "acts": [
+        {
+          "kind": "scroll",
+          "text": "By-hand",
+          "wait": 1600
+        }
+      ],
+      "hold": 5600
+    },
+    {
+      "cap": "And for a shift, every point <b>(a, b)</b> moves to <b>(a + h, b + k)</b>.",
+      "hold": 5000
+    },
+    {
+      "cap": "Five practice questions are below. Do them now, while the clicking is still fresh.",
+      "hold": 5000
+    }
   ],
   "outro": "Lesson 1 complete · 5 practice questions in the guide"
 }

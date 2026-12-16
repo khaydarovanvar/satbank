@@ -115,7 +115,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(420);
 
     for (const a of (b.acts || (b.act ? [b.act] : []))) await doAct(pg, a);
-    await sleep(b.hold || 2500);
+    await sleep(Math.round((b.hold || 2500) * (S.holdScale || 1)));
   }
 
   await pg.evaluate(() => {
@@ -182,6 +182,17 @@ async function doAct(pg, a) {
         await sleep(ms + 140);
       }
     }, [a.id, a.xs, a.ys, a.speed || 420]);
+
+  } else if (k === 'scroll') {
+    await pg.evaluate(([txt, y]) => {
+      if (txt) {
+        const els = [].slice.call(document.querySelectorAll('#view h2,#view h3,#view h4,#view .box,#view p,#view .keys'));
+        const el = els.filter(n => n.textContent.trim().indexOf(txt) === 0)[0];
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      }
+      window.scrollTo({ top: y || 0, behavior: 'smooth' });
+    }, [a.text || null, a.y || 0]);
+    await sleep(a.wait || 1400);
 
   } else if (k === 'slider') {
     // walk a slider value so the viewer sees the graph respond

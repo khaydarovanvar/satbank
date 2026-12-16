@@ -1,0 +1,30 @@
+{
+  "id": "functions",
+  "num": 1,
+  "title": "Functions, Intercepts & Translations",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    { "cap": "A large share of SAT function questions ask one thing: <b>where does this graph cross an axis?</b>", "hold": 3600 },
+    { "cap": "Type the function in <b>function notation</b> — so you can evaluate it later.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -2.5, "right": 8.5, "bottom": -3, "top": 12 } },
+                { "kind": "type", "id": "f", "latex": "f(x)=x^2-6x+9", "speed": 115 } ], "hold": 1800 },
+    { "cap": "Now <b>click the curve</b>. Desmos marks every intercept, maximum, minimum and intersection.",
+      "acts": [ { "kind": "clickMath", "x": 1, "y": 4, "settle": 1300 } ], "hold": 2200 },
+    { "cap": "Click a grey dot to read exact coordinates. The <b>x-intercept is (3, 0)</b>.",
+      "acts": [ { "kind": "clickMath", "x": 3, "y": 0, "settle": 1300 } ], "hold": 3000 },
+    { "cap": "And the <b>y-intercept is (0, 9)</b> — always f(0), the constant term.",
+      "acts": [ { "kind": "clickMath", "x": 0, "y": 9, "settle": 1300 } ], "hold": 3200 },
+    { "cap": "Need f(4)? Type it on a new line. Desmos prints the value.",
+      "acts": [ { "kind": "type", "id": "ev", "latex": "f(4)", "speed": 190 } ], "hold": 3400 },
+    { "cap": "Translations are where Desmos saves the most time. Define the new function from the old one.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -4, "right": 10, "bottom": -6, "top": 7 } },
+                { "kind": "type", "id": "f", "latex": "f(x)=0.5x+1", "speed": 115 } ], "hold": 1400 },
+    { "cap": "<b>g(x) = f(x − 4) − 3</b> — no expanding by hand. Desmos draws it.",
+      "acts": [ { "kind": "type", "id": "g", "latex": "g(x)=f(x-4)-3", "speed": 115 } ], "hold": 3400 },
+    { "cap": "<b>Inside</b> the bracket, the shift is the <b>opposite</b> of the sign you see: x − 4 moves it right 4.", "hold": 3800 },
+    { "cap": "Trap: a shift <b>right</b> moves the x-intercepts but never changes the maximum or minimum <b>value</b>.", "hold": 4000 }
+  ],
+  "outro": "Lesson 1 complete · 5 practice questions in the guide"
+}
