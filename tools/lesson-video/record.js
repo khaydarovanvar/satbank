@@ -41,6 +41,28 @@ const CHROME_CSS = `
   border:3px solid #64e58f;opacity:0;pointer-events:none}
 .vping.go{animation:vping .7s ease-out}
 @keyframes vping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.4)}}
+/* the pen layer: hand-drawn marks over anything on screen */
+.vpen{position:absolute;inset:0;overflow:visible}
+/* a result slammed on screen, for the beats that deserve it */
+.vbadge{position:absolute;right:5%;top:11%;transform:translateY(-6px) scale(.5) rotate(-3deg);opacity:0;
+  background:#ff3b6b;color:#fff;font:800 46px/1 Inter,system-ui,sans-serif;padding:16px 28px;
+  border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.4);letter-spacing:-.02em;
+  transition:transform .34s cubic-bezier(.2,1.7,.4,1),opacity .22s}
+.vbadge.on{opacity:1;transform:translateY(0) scale(1) rotate(-3deg)}
+/* the mascot sits in the caption band and the caption makes room for it,
+   so it never covers the lesson text or the graph */
+.vmas{position:absolute;left:18px;bottom:6px;width:146px;opacity:0;transform:translateY(30px) scale(.8);
+  transition:transform .42s cubic-bezier(.2,1.6,.4,1),opacity .3s;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));z-index:2}
+.vmas.on{opacity:1;transform:none}
+.vmas img{width:100%;display:block}
+.vfilm.mas .vcap{padding-left:182px}
+.vsay{position:absolute;left:176px;bottom:132px;max-width:300px;background:#fff;color:#0a1628;
+  font:600 19px/1.35 Inter,system-ui,sans-serif;padding:13px 16px;border-radius:15px;opacity:0;
+  transform:translateY(10px) scale(.92);transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .24s;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:3}
+.vsay:after{content:"";position:absolute;left:26px;bottom:-11px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.vsay.on{opacity:1;transform:none}
 `;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -74,6 +96,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       '<div class="vbar"><i id="vbarI"></i></div>' +
       '<div class="vping" id="vping"></div>' +
       '<div class="vcur" id="vcur"></div>' +
+      '<svg class="vpen" id="vpen"></svg>' +
+      '<div class="vbadge" id="vbadge"></div>' +
+      '<div class="vsay" id="vsay"></div>' +
+      '<div class="vmas" id="vmas"></div>' +
       '<div class="vcap" id="vcap"></div>' +
       '<div class="vtitle" id="vtitle"><div class="n">Lesson ' + S.num + ' of 16</div>' +
         '<h1>' + S.title + '</h1><p>' + S.subtitle + '</p></div>' +
@@ -92,6 +118,86 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
       setTimeout(() => cur.classList.remove('hit'), 220);
     };
+
+    /* math coordinates -> page pixels, so the pen can mark a point on the graph */
+    window.__m2p = function (mx, my) {
+      const b = CALC.graphpaperBounds, m = b.mathCoordinates, p = b.pixelCoordinates;
+      const r = document.getElementById('calcEl').getBoundingClientRect();
+      return [r.left + p.left + ((mx - m.left) / m.width) * p.width,
+              r.top + p.top + ((m.top - my) / m.height) * p.height];
+    };
+
+    /* shapes drawn the way a hand draws them: wobbly, and overshooting the start */
+    window.__shape = {
+      circle: function (cx, cy, rx, ry) {
+        let d = ''; const N = 70, a0 = -0.35, a1 = Math.PI * 2 + 0.6;
+        for (let i = 0; i <= N; i++) {
+          const t = a0 + (a1 - a0) * i / N;
+          const w = 1 + 0.05 * Math.sin(3 * t + 1.1) + 0.022 * Math.sin(7 * t + 0.4);
+          d += (i ? 'L' : 'M') + (cx + Math.cos(t) * rx * w).toFixed(1) + ' ' + (cy + Math.sin(t) * ry * w).toFixed(1);
+        }
+        return d;
+      },
+      underline: function (x1, x2, y) {
+        let d = ''; const N = 26;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          d += (i ? 'L' : 'M') + (x1 + (x2 - x1) * u).toFixed(1) + ' ' +
+               (y + Math.sin(u * Math.PI * 2.1) * 2.4 + (Math.random() - 0.5) * 0.7).toFixed(1);
+        }
+        return d;
+      },
+      box: function (x, y, w, h) {
+        const j = () => (Math.random() - 0.5) * 3.4;
+        return 'M' + (x + j()) + ' ' + (y + j()) + ' L' + (x + w + j()) + ' ' + (y + j()) +
+               ' L' + (x + w + j()) + ' ' + (y + h + j()) + ' L' + (x + j()) + ' ' + (y + h + j()) +
+               ' L' + (x + j()) + ' ' + (y - 3 + j());
+      },
+      line: function (x1, y1, x2, y2) {
+        let d = ''; const N = 22, dx = x2 - x1, dy = y2 - y1;
+        const L = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / L, ny = dx / L;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, w = Math.sin(u * Math.PI * 1.7) * 2.2 + (Math.random() - 0.5) * 0.8;
+          d += (i ? 'L' : 'M') + (x1 + dx * u + nx * w).toFixed(1) + ' ' + (y1 + dy * u + ny * w).toFixed(1);
+        }
+        return d;
+      },
+      arrow: function (x1, y1, x2, y2) {
+        const mx = (x1 + x2) / 2 + (y2 - y1) * 0.14, my = (y1 + y2) / 2 - (x2 - x1) * 0.14;
+        let d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) +
+                ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+        const a = Math.atan2(y2 - my, x2 - mx), h = 15;
+        d += ' M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L' + (x2 - h * Math.cos(a - 0.42)).toFixed(1) + ' ' + (y2 - h * Math.sin(a - 0.42)).toFixed(1);
+        d += ' M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L' + (x2 - h * Math.cos(a + 0.42)).toFixed(1) + ' ' + (y2 - h * Math.sin(a + 0.42)).toFixed(1);
+        return d;
+      }
+    };
+
+    /* a stroke that draws itself, left to right, like it is being written */
+    window.__pen = function (d, color, ms, width) {
+      const svg = document.getElementById('vpen');
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', d);
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', color || '#ff3b6b');
+      el.setAttribute('stroke-width', width || 4.5);
+      el.setAttribute('stroke-linecap', 'round');
+      el.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(el);
+      const L = el.getTotalLength();
+      el.style.strokeDasharray = L;
+      el.style.strokeDashoffset = L;
+      el.getBoundingClientRect();
+      el.style.transition = 'stroke-dashoffset ' + (ms || 700) + 'ms cubic-bezier(.35,.75,.4,1)';
+      el.style.strokeDashoffset = 0;
+    };
+    window.__penFade = function () {
+      const svg = document.getElementById('vpen');
+      [].slice.call(svg.children).forEach(function (el) {
+        el.style.transition = 'opacity .32s'; el.style.opacity = 0;
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 360);
+      });
+    };
   }, S);
 
   const trim = (Date.now() - t0) / 1000;       // where the film really starts
@@ -106,6 +212,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await pg.evaluate(p => {
       document.getElementById('vbarI').style.width = p + '%';
       document.getElementById('vcap').classList.remove('on');
+      if (window.__penFade) window.__penFade();
+      const bd = document.getElementById('vbadge'); if (bd) bd.classList.remove('on');
     }, Math.round((i / total) * 100));
     await sleep(260);
     await pg.evaluate(t => {
@@ -141,6 +249,14 @@ async function doAct(pg, a) {
 
   if (k === 'clear') {
     await pg.evaluate(() => CALC.setBlank());
+    /* setBlank leaves the last clicked point's label on screen; a click on the
+       now-empty paper dismisses it, otherwise it floats over the next section */
+    const empty = await pg.evaluate(() => {
+      const b = CALC.graphpaperBounds, p = b.pixelCoordinates;
+      const r = document.getElementById('calcEl').getBoundingClientRect();
+      return [r.left + p.left + p.width * 0.5, r.top + p.top + p.height * 0.12];
+    });
+    await pg.mouse.click(empty[0], empty[1]);
     await sleep(a.wait || 400);
 
   } else if (k === 'type') {
@@ -182,6 +298,60 @@ async function doAct(pg, a) {
         await sleep(ms + 140);
       }
     }, [a.id, a.xs, a.ys, a.speed || 420]);
+
+  } else if (k === 'pen') {
+    const ok = await pg.evaluate(a => {
+      const S = window.__shape;
+      let d = null;
+      if (a.target) {
+        const els = [].slice.call(document.querySelectorAll('#view *'));
+        const hit = els.filter(function (n) {
+          return n.children.length === 0 && n.textContent.trim().indexOf(a.target) === 0;
+        })[0];
+        if (!hit) return false;
+        const r = (hit.closest('.card, .keys, .tscroll') || hit).getBoundingClientRect();
+        d = a.shape === 'underline' ? S.underline(r.left + 6, r.right - 6, r.bottom + 4)
+                                    : S.box(r.left - 8, r.top - 7, r.width + 16, r.height + 14);
+      } else if (a.shape === 'arrow' || a.shape === 'line') {
+        const p1 = window.__m2p(a.x1, a.y1), p2 = window.__m2p(a.x2, a.y2);
+        d = S[a.shape](p1[0], p1[1], p2[0], p2[1]);
+      } else {
+        const p = window.__m2p(a.x, a.y);
+        d = S.circle(p[0], p[1], a.rx || 54, a.ry || a.rx || 42);
+      }
+      if (!d) return false;
+      window.__pen(d, a.color, a.ms, a.width);
+      return true;
+    }, a);
+    if (!ok) console.log('  pen act hit nothing:', JSON.stringify(a).slice(0, 80));
+    await sleep((a.ms || 700) + (a.after || 220));
+
+  } else if (k === 'badge') {
+    await pg.evaluate(t => {
+      const b = document.getElementById('vbadge');
+      b.textContent = t; b.classList.remove('on');
+      void b.offsetWidth; b.classList.add('on');
+    }, a.text);
+    await sleep(a.after || 420);
+
+  } else if (k === 'mascot') {
+    await pg.evaluate(a => {
+      const m = document.getElementById('vmas'), say = document.getElementById('vsay');
+      const film = document.querySelector('.vfilm');
+      if (a.show === false) {
+        m.classList.remove('on'); say.classList.remove('on'); film.classList.remove('mas'); return;
+      }
+      film.classList.add('mas');
+      if (!m.querySelector('img')) {
+        const img = document.createElement('img');
+        img.src = a.src || '/assets/mascots/penguin-thumbsup.png';
+        m.appendChild(img);
+      }
+      m.classList.add('on');
+      if (a.say) { say.innerHTML = a.say; say.classList.add('on'); }
+      else say.classList.remove('on');
+    }, a);
+    await sleep(a.after || 600);
 
   } else if (k === 'scroll') {
     await pg.evaluate(([txt, y]) => {
