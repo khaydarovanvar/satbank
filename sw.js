@@ -1,5 +1,6 @@
-const CACHE = 'sat-math-practice-v1';
-const APP_SHELL = ['./', './index.html', './figures.js', './data_all.js', './hardq_data.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'sat-math-practice-v2';
+const APP_SHELL = ['./', './index.html', './figures.js', './data_all.js', './hardq_data.js', './manifest.json', './icon-192.png', './icon-512.png',
+  './desmos-guide.html', './desmos-mock.html', './desmos_guide_data.js', './desmos_hardest_data.js', './desmos_mock1_data.js', './desmos_mock2_data.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));

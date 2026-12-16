@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desmos Guide — SAT QBank</title>
+<meta name="description" content="Every Desmos trick for the Digital SAT: 16 step-by-step lessons, worked examples, the hardest questions, a 27-question quiz and 2 full Desmos mock tests.">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f5f6f8;--surface:#fff;--surface-alt:#f0f2f5;--ink:#1a1a1a;--ink-soft:#40454f;--muted:#6b7280;--rule:#e5e7eb;--rule-strong:#d1d5db;
+  --blue:#1a5276;--blue-mid:#2471a3;--blue-light:#d4e6f1;--blue-dark:#0a2240;--accent:#4a90d9;
+  --green:#1e8449;--green-bg:#d5f5e3;--red:#c0392b;--red-bg:#fadbd8;--orange:#b9770e;--orange-bg:#fef3cd;--purple:#6c3483;--purple-bg:#ebdef0;
+  --desmos:#2d7d46;--keys-bg:#f3faf5;--keys-ink:#14532d;
+  --sans:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --side:260px;--calc:440px;--hdr:54px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#16191f;--surface:#1f232b;--surface-alt:#272c36;--ink:#e6e8ec;--ink-soft:#c3c8d2;--muted:#8d95a5;--rule:#333946;--rule-strong:#414857;
+  --blue:#7fb3e0;--blue-mid:#5d9cd6;--blue-light:#1b2d42;--blue-dark:#0a2240;--green:#58d68d;--green-bg:#173d2a;--red:#f1948a;--red-bg:#432422;
+  --orange:#f5c26b;--orange-bg:#3d3220;--purple:#c39bd3;--purple-bg:#33263b;--desmos:#4fbf72;--keys-bg:#14251a;--keys-ink:#b9f2c9;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65}
+a{color:var(--blue-mid)}
+code{font-family:var(--mono);font-size:.88em;background:var(--keys-bg);color:var(--keys-ink);padding:1px 5px;border-radius:4px;border:1px solid rgba(45,125,70,.25);white-space:nowrap}
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:60;background:var(--blue-dark);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px}
+.hdr .menu{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;font-size:18px;width:38px;height:34px;cursor:pointer}
+.hdr .back{color:#cfe0f3;text-decoration:none;font-size:13px;white-space:nowrap}
+.hdr .back:hover{color:#fff}
+.hdr .logo{font-weight:700;font-size:16px;white-space:nowrap}.hdr .logo span{color:var(--accent)}
+.hdr .sp{flex:1}
+.hdr .hbtn{font-family:var(--sans);font-weight:600;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.hdr .hbtn:hover{background:rgba(255,255,255,.22)}
+.hdr .hbtn.on{background:var(--desmos);border-color:var(--desmos)}
+/* layout */
+.side{position:fixed;top:var(--hdr);left:0;bottom:0;width:var(--side);overflow-y:auto;background:var(--surface);border-right:1px solid var(--rule);padding:14px 10px 40px;z-index:50}
+.side h6{margin:16px 10px 6px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;color:var(--ink-soft);text-decoration:none;font-size:13.5px;line-height:1.3}
+.side a:hover{background:var(--surface-alt)}
+.side a.active{background:var(--blue-light);color:var(--blue);font-weight:600}
+.side a .n{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--surface-alt);color:var(--muted)}
+.side a.active .n{background:var(--blue);color:#fff}
+.side a.done .n{background:var(--green);color:#fff}
+.side .prog{margin:4px 10px 0;font-size:12px;color:var(--muted)}
+.side .bar{height:5px;border-radius:3px;background:var(--surface-alt);margin:6px 10px 0;overflow:hidden}.side .bar i{display:block;height:100%;background:var(--green);width:0}
+.scrim{display:none;position:fixed;inset:var(--hdr) 0 0 0;background:rgba(0,0,0,.35);z-index:45}
+main{margin-left:var(--side);padding:calc(var(--hdr) + 26px) 28px 80px;transition:margin-right .2s}
+body.calc-open main{margin-right:var(--calc)}
+.view{max-width:860px;margin:0 auto}
+/* typography */
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-mid)}
+h1{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:6px 0 10px}
+h2{font-size:21px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:17px;margin:22px 0 8px}
+.lead{font-size:16.5px;color:var(--ink-soft);margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin:14px 0}
+.spot{border-left:4px solid var(--orange);background:var(--orange-bg)}
+.spot b:first-child,.tip b:first-child,.trap b:first-child,.why b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tip{border-left:4px solid var(--desmos);background:var(--keys-bg)}
+.trap{border-left:4px solid var(--red);background:var(--red-bg)}
+.why{border-left:4px solid var(--blue-mid);background:var(--blue-light)}
+.card ul,.card ol{margin:6px 0 0;padding-left:22px}.card li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps>li{counter-increment:s;position:relative;padding:2px 0 10px 40px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.keys{position:relative;font-family:var(--mono);font-size:13.8px;background:var(--keys-bg);color:var(--keys-ink);border:1px solid rgba(45,125,70,.35);border-left:4px solid var(--desmos);border-radius:8px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-x:auto;line-height:1.55}
+.keys .c{opacity:.65}
+.keys.has-try{padding-right:118px}
+.trybtn{position:absolute;top:8px;right:8px;font-family:var(--sans);font-size:12px;font-weight:600;background:var(--desmos);color:#fff;border:none;border-radius:6px;padding:5px 10px;cursor:pointer}
+.trybtn:hover{filter:brightness(1.1)}
+table.ref{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.ref th,table.ref td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+table.ref th{background:var(--surface-alt);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.ref td:first-child{white-space:nowrap}
+table.dt{border-collapse:collapse;margin:8px 0}table.dt th,table.dt td{border:1px solid var(--rule-strong);padding:4px 14px;text-align:center}table.dt th{background:var(--surface-alt)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.p-ex{background:var(--blue-light);color:var(--blue)}.p-hard{background:var(--red-bg);color:var(--red)}.p-e{background:var(--green-bg);color:var(--green)}.p-m{background:var(--orange-bg);color:var(--orange)}.p-h{background:var(--red-bg);color:var(--red)}.p-x{background:var(--purple-bg);color:var(--purple)}
+/* question cards */
+.qc{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:14px 0}
+.qc .qt{font-size:15.5px}
+.qc .qt .katex-display{margin:8px 0}
+.opts{display:grid;gap:8px;margin:12px 0 4px}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--rule-strong);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--surface)}
+.opt:hover{border-color:var(--blue-mid)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--rule-strong);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.sel{border-color:var(--blue-mid);background:var(--blue-light)}.opt.sel .l{background:var(--blue-mid);border-color:var(--blue-mid);color:#fff}
+.opt.ok{border-color:var(--green);background:var(--green-bg)}.opt.ok .l{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--red-bg)}.opt.bad .l{background:var(--red);border-color:var(--red);color:#fff}
+.opts.locked .opt{cursor:default}
+.spr{display:flex;gap:8px;align-items:center;margin:12px 0 4px;flex-wrap:wrap}
+.spr input{font-family:var(--mono);font-size:15px;padding:8px 12px;border:1.5px solid var(--rule-strong);border-radius:8px;width:180px;background:var(--surface);color:var(--ink)}
+.spr input.ok{border-color:var(--green)}.spr input.bad{border-color:var(--red)}
+.btn{font-family:var(--sans);font-weight:600;font-size:13.5px;border-radius:7px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--blue-mid);background:var(--surface);color:var(--blue-mid)}
+.btn:hover{background:var(--blue-light)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.5;cursor:default}
+.qrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.verdict{font-weight:700;font-size:14px}.verdict.ok{color:var(--green)}.verdict.bad{color:var(--red)}
+details.sol{margin-top:10px;border-top:1px dashed var(--rule-strong);padding-top:8px}
+details.sol summary{cursor:pointer;font-weight:600;color:var(--desmos);font-size:14px;list-style:none}
+details.sol summary::before{content:"▸ ";}
+details.sol[open] summary::before{content:"▾ ";}
+.solb{margin-top:8px}
+.solb ol{margin:4px 0;padding-left:22px}.solb li{margin:5px 0}
+.solb .hand{margin-top:8px;font-size:14px;color:var(--ink-soft);background:var(--surface-alt);border-radius:8px;padding:8px 12px}
+.solb .whytrap{margin-top:8px;font-size:14px;background:var(--red-bg);border-radius:8px;padding:8px 12px}
+.ansline{display:inline-block;margin-top:8px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:6px;padding:4px 10px}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qhead .num{font-weight:800;color:var(--blue-mid)}
+.qhead .ttl{font-weight:600;color:var(--ink-soft);font-size:14px}
+.qhead .sp{flex:1}
+.qhead .tpc{font-size:12px;color:var(--muted)}
+/* lesson nav */
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.donebtn.on{background:var(--green);border-color:var(--green);color:#fff}
+/* home cards */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.tile{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--blue-mid);transform:translateY(-2px)}
+.tile .tn{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-mid)}
+.tile .tt{font-size:16.5px;font-weight:700;margin:3px 0 4px}
+.tile .td{font-size:13px;color:var(--muted);line-height:1.5}
+.tile.big{border-width:2px;border-color:var(--blue-mid)}
+.tile.done .tn::after{content:" ✓ done";color:var(--green)}
+/* quiz */
+.qbar{position:sticky;top:calc(var(--hdr) + 8px);z-index:5;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.06);flex-wrap:wrap}
+.qbar .sp{flex:1}
+.score{background:var(--surface);border:2px solid var(--blue-mid);border-radius:12px;padding:18px 20px;margin:16px 0;text-align:center}
+.score .big{font-size:40px;font-weight:800;color:var(--blue)}
+.score .meter{height:10px;border-radius:5px;background:var(--surface-alt);overflow:hidden;margin:10px auto;max-width:420px}.score .meter i{display:block;height:100%;background:var(--green)}
+/* calculator */
+.calc{position:fixed;top:var(--hdr);right:0;bottom:0;width:var(--calc);background:var(--surface);border-left:1px solid var(--rule);z-index:55;display:none;flex-direction:column}
+body.calc-open .calc{display:flex}
+.calc .ch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--rule);font-size:13px;font-weight:600}
+.calc .ch .sp{flex:1}
+.calc .ch button{font-family:var(--sans);font-size:12px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:5px;padding:4px 9px;cursor:pointer}
+.calc #calcEl{flex:1;min-height:0}
+.calc .cmsg{padding:30px 20px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:1100px){:root{--calc:380px}}
+@media(max-width:900px){
+  .hdr .menu{display:block}
+  .side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
+  body.nav-open .side{transform:none}body.nav-open .scrim{display:block}
+  main{margin-left:0;padding:calc(var(--hdr) + 18px) 16px 80px}
+  body.calc-open main{margin-right:0;padding-bottom:62vh}
+  .calc{top:auto;left:0;width:auto;height:58vh;border-left:none;border-top:2px solid var(--desmos);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+  .grid2{grid-template-columns:1fr}
+  .hdr .back{display:none}
+}
+@media(max-width:700px){.keys{white-space:pre;overflow-x:auto}}
+@media(max-width:560px){.keys.has-try{padding-right:12px;padding-top:40px}.hdr .logo{font-size:14px}.hdr{padding:0 10px;gap:8px}.hdr .hbtn .lbl{display:none}.hdr .hbtn{padding:7px 10px;font-size:14px}}
+</style>
+</head><body>
+
+<header class="hdr">
+  <button class="menu" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+  <a class="back" href="index.html">&larr; SAT QBank</a>
+  <div class="logo"><span>Desmos</span> Guide</div>
+  <div class="sp"></div>
+  <button class="hbtn" onclick="go('mocks')">&#128197;<span class="lbl"> Mock Tests</span></button>
+  <button class="hbtn" id="calcBtn" onclick="toggleCalc()">&#128202;<span class="lbl"> Calculator</span></button>
+</header>
+<div class="scrim" onclick="toggleNav(false)"></div>
+<nav class="side" id="side"></nav>
+<main><div class="view" id="view"></div></main>
+<aside class="calc" id="calc">
+  <div class="ch"><span>Desmos Graphing Calculator</span><span class="sp"></span>
+    <button onclick="calcDeg()" id="degBtn" title="Switch between degree and radian mode">Radians</button>
+    <button onclick="calcClear()">Clear</button>
+    <button onclick="toggleCalc(false)">&#10005;</button></div>
+  <div id="calcEl"><div class="cmsg">Loading Desmos…</div></div>
+</aside>
+
+<!-- ======================= LESSON CONTENT ======================= -->
+<template id="tpl-intro">
+<div class="kicker">Start here</div>
+<h1>The Desmos Guide for Digital SAT Math</h1>
+<p class="lead">Every student on the Digital SAT gets the Desmos graphing calculator built into Bluebook. Most students use it as a basic calculator. This guide teaches you to make it do the algebra: solving equations, fitting functions, finding constants and checking answer choices. Often it takes seconds instead of minutes.</p>
+<div class="tiles" id="homeTiles"></div>
+
+<h2>The three golden rules</h2>
+<div class="card why"><b>Rule 1 — Scratch paper is a warning sign</b>If you are writing a lot of algebra, stop and ask: <i>can Desmos graph this?</i> Usually it can.</div>
+<div class="card why"><b>Rule 2 — “Solution” means intersection</b>A solution to an equation or a system is a point where two graphs meet. Graph both sides and click the dot.</div>
+<div class="card why"><b>Rule 3 — The tilde <code>~</code> solves for unknown constants</b>The <code>~</code> key runs a regression: it finds the values of letters like \(a,b,c,k\) that make two things match. It is the most powerful trick on the test (Lessons 3, 11 and 13).</div>
+
+<h2>Desmos in 5 minutes: the controls you need</h2>
+<table class="ref">
+<tr><th>You want</th><th>Type in Desmos</th><th>Notes</th></tr>
+<tr><td>Square root / cube root</td><td><code>sqrt(x)</code> &nbsp;<code>cbrt(x)</code> &nbsp;<code>nthroot</code></td><td>Typing the word turns into the symbol.</td></tr>
+<tr><td>Absolute value</td><td><code>abs(x-2)</code> or <code>|x-2|</code></td><td>Both work.</td></tr>
+<tr><td>Exponent / subscript</td><td><code>x^2</code> &nbsp;<code>x_1</code></td><td>Press → (right arrow) to leave the exponent.</td></tr>
+<tr><td>Fraction</td><td><code>3/(x+2)</code></td><td>Desmos builds a stacked fraction. Use parentheses.</td></tr>
+<tr><td>Pi, degrees</td><td><code>pi</code> &nbsp; wrench ⚙ → Degrees</td><td>Desmos starts in <b>radians</b>.</td></tr>
+<tr><td>≤ and ≥</td><td><code>&lt;=</code> &nbsp;<code>&gt;=</code></td><td>Shading appears automatically.</td></tr>
+<tr><td>Table</td><td>type the word <code>table</code></td><td>Columns are \(x_1\) and \(y_1\).</td></tr>
+<tr><td>Slider</td><td>use a new letter, e.g. <code>y=kx+3</code></td><td>Click “add slider: k”. Click the slider’s ends to change its range and step.</td></tr>
+<tr><td>Regression</td><td><code>y_1 ~ m x_1 + b</code></td><td>The <code>~</code> is the key left of 1 (Shift + `).</td></tr>
+<tr><td>Lists & statistics</td><td><code>mean([3,5,8])</code> &nbsp;<code>median(L)</code></td><td>Square brackets make a list.</td></tr>
+<tr><td>Percent</td><td><code>30% of 80</code></td><td>Type % and Desmos writes “of”.</td></tr>
+<tr><td>Exact value of a point</td><td>click the grey dot</td><td>Shows coordinates. Long-press to keep it labelled.</td></tr>
+</table>
+<div class="card tip"><b>Use the built-in calculator</b>Press <b>📊 Calculator</b> (top right) to open Desmos next to the lessons. Every green keystroke box with a <b>▶ Try in Desmos</b> button loads that example for you, so you can click the points yourself.</div>
+<div class="card trap"><b>Two habits that cost points</b><ul>
+<li><b>Using \(x\) and \(y\) as unknown constants.</b> Desmos reserves \(x\) and \(y\) for graphing. Name unknown constants \(a,b,k,\ldots\), and name a table’s columns \(x_1,y_1\).</li>
+<li><b>Copying a rounded decimal.</b> If Desmos shows \(9.71428571\), the answer is a fraction (\(68/7\)). For a typed answer, enter as many digits as fit (5 characters for a positive answer, 6 for a negative one) or the fraction.</li></ul></div>
+<h2>How to use this guide</h2>
+<ol class="steps">
+<li><b>Read a lesson</b>: when to use the trick, the exact keystrokes, the traps and the by-hand backup.</li>
+<li><b>Work the examples</b>: try each one in Desmos <i>before</i> you open the solution.</li>
+<li><b>Do the practice</b>: answer, press <b>Check</b>, and read the solution even when you are right.</li>
+<li><b>Take the Hardest Questions</b>, then the <b>27-question Quiz</b>, then <b>Mock Test 1 and 2</b> under timed conditions.</li>
+</ol>
+</template>
+
+<template id="tpl-functions">
+<p class="lead">Type a function and Desmos draws it. Click the curve and grey dots appear at every x-intercept, y-intercept, maximum, minimum and intersection. Click a dot to read its exact coordinates.</p>
+<div class="card spot"><b>Spot it</b>“x-intercept”, “y-intercept”, “zero of the function”, “\(f(3)=\)?”, “\(g(x)=f(x-4)+2\)”, “the graph of \(y=f(x)\) is shifted…”</div>
+<h3>Intercepts and zeros</h3>
+<ol class="steps">
+<li>Type the function using function notation so you can evaluate it later: <code>f(x)=x^2-6x+9</code>.</li>
+<li>Click the curve. Grey dots appear where it crosses the axes. Here the x-intercept is \((3,0)\) and the y-intercept is \((0,9)\).</li>
+<li>To evaluate, type <code>f(4)</code> on a new line. Desmos prints the value (1).</li>
+</ol>
+<div class="keys" data-try="f-int">f(x)=x^2-6x+9     <span class="c"># click the curve: (3,0) and (0,9)</span>
+f(4)              <span class="c"># = 1</span></div>
+<div class="card why"><b>Vocabulary that maps to clicks</b><ul>
+<li><b>x-intercept / zero / root / solution of f(x)=0</b>: where the graph crosses the x-axis (y = 0).</li>
+<li><b>y-intercept</b>: where it crosses the y-axis (x = 0). It is always \(f(0)\), the constant term of a polynomial.</li>
+<li><b>f(a) = b</b> means the point \((a,b)\) is on the graph.</li></ul></div>
+<h3>Translations: \(g(x)=f(x-h)+k\)</h3>
+<p>Desmos lets you define a new function from an old one, so you never have to expand a shifted formula by hand.</p>
+<table class="ref"><tr><th>Change</th><th>Effect on the graph</th></tr>
+<tr><td>\(f(x-4)\)</td><td>right 4 (inside: the <b>opposite</b> of the sign you see)</td></tr>
+<tr><td>\(f(x+4)\)</td><td>left 4</td></tr>
+<tr><td>\(f(x)+3\) / \(f(x)-3\)</td><td>up 3 / down 3 (outside: the same sign)</td></tr>
+<tr><td>\(-f(x)\) / \(f(-x)\)</td><td>reflect over the x-axis / over the y-axis</td></tr>
+<tr><td>\(2f(x)\)</td><td>vertical stretch: y-values double, x-intercepts stay put</td></tr></table>
+<div class="keys" data-try="f-trans">f(x)=0.5x+1
+g(x)=f(x-4)-3     <span class="c"># Desmos draws g(x)=0.5x-4: click its intercepts</span></div>
+<div class="card trap"><b>Traps</b><ul>
+<li>A shift right changes the x-intercepts but not the max or min <i>value</i>. A shift up or down changes the max/min value. A question asking for “the minimum value of g” wants a y-coordinate.</li>
+<li>If the graph is off-screen, use the zoom-fit (🏠) button or zoom out. An intercept you can’t see is easy to miss when counting.</li></ul></div>
+<div class="card"><b>By-hand backup.</b> x-intercepts: set \(f(x)=0\). y-intercept: compute \(f(0)\). For \(g(x)=f(x-h)+k\), every point \((a,b)\) on \(f\) moves to \((a+h,\,b+k)\).</div>
+</template>
+
+<template id="tpl-vertex">
+<p class="lead">Questions about maximums, minimums, vertex form and projectile height are click-and-read in Desmos. The vertex is a grey dot at the top or bottom of the parabola.</p>
+<div class="card spot"><b>Spot it</b>“maximum height”, “minimum value of \(f\)”, “which form displays the minimum/vertex as a constant”, “axis of symmetry”, “the graph is symmetric about \(x=5\)”, “\(f(1)=f(9)\)”.</div>
+<ol class="steps">
+<li>Type the quadratic with <code>x</code> as the input, even if the problem uses \(t\): <code>y=-16x^2+64x+5</code>.</li>
+<li>If you can’t see the top, press zoom-fit (🏠) or zoom out. Projectile graphs are tall.</li>
+<li>Click the vertex. The <b>x</b>-coordinate is <i>when/where</i> the max happens; the <b>y</b>-coordinate is the max <i>value</i>. Read the question for which one it wants.</li>
+</ol>
+<div class="keys" data-try="vertex">y=-16x^2+64x+5   <span class="c"># click the top → (2, 69)</span></div>
+<h3>Which form shows what?</h3>
+<table class="ref"><tr><th>Form</th><th>Displays</th><th>Example</th></tr>
+<tr><td>Standard \(ax^2+bx+c\)</td><td>y-intercept \(c\)</td><td>\(x^2-6x+13\)</td></tr>
+<tr><td>Vertex \(a(x-h)^2+k\)</td><td>vertex \((h,k)\): the min/max value \(k\)</td><td>\((x-3)^2+4\)</td></tr>
+<tr><td>Factored \(a(x-p)(x-q)\)</td><td>x-intercepts \(p,q\)</td><td>\((x-1)(x-9)\)</td></tr></table>
+<p>For a “which form shows the minimum” question, click the vertex, write \(a(x-h)^2+k\) from it, and graph your guess on top of the original to confirm the two graphs overlap.</p>
+<h3>Unknown coefficient? Use a slider</h3>
+<div class="keys" data-try="vertex-slider">y=-2x^2+12x+c    <span class="c"># add slider c; drag until the vertex reads (3, 25)</span></div>
+<div class="card why"><b>Symmetry facts</b><ul>
+<li>The vertex x-coordinate is \(h=-\dfrac{b}{2a}\).</li>
+<li>If \(f(p)=f(q)\), the axis of symmetry is halfway between them: \(x=\dfrac{p+q}{2}\). The vertex sits exactly midway between the two zeros.</li>
+<li>\(a>0\) opens up (a minimum); \(a<0\) opens down (a maximum).</li></ul></div>
+<div class="card trap"><b>Traps</b><ul>
+<li>Answering the time (x) when the question asks for the height (y), or the reverse.</li>
+<li>Factored form is equivalent to the original but doesn’t <i>display</i> the minimum. Read “displays … as a constant” carefully.</li></ul></div>
+</template>
+
+<template id="tpl-regression">
+<p class="lead">Given points or a table, don’t compute slope with rise over run. Make a table and let Desmos fit the function. The fit is exact when the model passes through every point.</p>
+<div class="card spot"><b>Spot it</b>“The graph of \(f\) contains the points…”, a table of \(x\) and \(f(x)\), “which equation defines \(f\)”, “\(g(2)=18\) and \(g(5)=486\)”, “an exponential function”.</div>
+<ol class="steps">
+<li>On an empty line type the word <code>table</code>. A table with columns \(x_1\) and \(y_1\) appears.</li>
+<li>Enter the points, one per row.</li>
+<li>On a new line type the model with a tilde, using \(x_1\) and \(y_1\). Desmos prints the parameters.</li>
+</ol>
+<div class="keys" data-try="reg-lin">table            <span class="c"># x_1: 2, 4    y_1: 5, 11</span>
+y_1 ~ m x_1 + b  <span class="c"># → m = 3, b = -1</span></div>
+<table class="ref"><tr><th>Model</th><th>Regression to type</th><th>Points needed</th></tr>
+<tr><td>Line</td><td><code>y_1 ~ m x_1 + b</code></td><td>2</td></tr>
+<tr><td>Quadratic</td><td><code>y_1 ~ a x_1^2 + b x_1 + c</code></td><td>3</td></tr>
+<tr><td>Exponential</td><td><code>y_1 ~ a b^(x_1)</code></td><td>2</td></tr>
+<tr><td>Cubic with known leading term</td><td><code>y_1 ~ x_1^3 + b x_1^2 + c x_1 + d</code></td><td>3</td></tr></table>
+<div class="keys" data-try="reg-quad">table            <span class="c"># (2,2), (3,4), (4,2)</span>
+y_1 ~ a x_1^2 + b x_1 + c   <span class="c"># → a=-2, b=12, c=-14</span></div>
+<div class="keys" data-try="reg-exp">table            <span class="c"># (2,18), (5,486)</span>
+y_1 ~ a b^(x_1)  <span class="c"># → a=2, b=3   so g(x)=2·3^x</span></div>
+<div class="card tip"><b>Check the fit</b>Desmos shows \(R^2\) (or RMSE). \(R^2=1\) or RMSE = 0 means the model passes <i>exactly</i> through every point. If not, you picked the wrong model or mistyped a point.</div>
+<div class="card trap"><b>Traps</b><ul>
+<li>The table columns must be \(x_1, y_1\). If you write \(x\) and \(y\) in the regression, nothing fits.</li>
+<li>If a table gives \(g\) but the question asks about \(f\), with \(g(x)=f(x)+3\) for example, fit \(g\) first, then translate.</li>
+<li>Exponential fits can fail when a point has y = 0. Use a slider instead (Lesson 6 shows the slider method).</li></ul></div>
+<div class="card"><b>By-hand backup.</b> Line: \(m=\dfrac{y_2-y_1}{x_2-x_1}\), then \(b=y_1-mx_1\). Exponential: \(\dfrac{g(5)}{g(2)}=b^3\).</div>
+</template>
+
+<template id="tpl-systems">
+<p class="lead">A system’s solution is the point where its graphs cross. Type each equation exactly as given. Desmos accepts any form (standard, slope-intercept, even nonlinear). Then click the intersection.</p>
+<div class="card spot"><b>Spot it</b>“The solution to the system is \((x,y)\). What is \(x+y\)?”, “how many solutions”, a pair of equations in braces, a word problem with two unknowns (tickets, coins, mixtures).</div>
+<ol class="steps">
+<li>Type each equation on its own line, as written. There’s no need to solve for \(y\).</li>
+<li>Click the crossing point and read \((x,y)\).</li>
+<li>Answer the question asked: \(x\), \(y\), \(x+y\), \(xy\)… Type the expression into Desmos if it is messy.</li>
+</ol>
+<div class="keys" data-try="sys">y=2x-5
+y=-x+7           <span class="c"># click the crossing → (4, 3), so x+y = 7</span></div>
+<div class="grid2">
+<div class="card"><b>One crossing</b> → exactly one solution (different slopes).</div>
+<div class="card"><b>Parallel</b> → no solution (same slope, different intercepts).</div>
+<div class="card"><b>Same line</b> → infinitely many solutions (one equation is a multiple of the other).</div>
+<div class="card"><b>Curve + line</b> → 0, 1 or 2 crossings. Count the dots.</div></div>
+<div class="card tip"><b>Word problems</b>Write the two equations with \(x\) and \(y\) (e.g. adult and child tickets): one for the <i>count</i> and one for the <i>money</i>. Graph and click. Zoom out, because word-problem answers are often large numbers.</div>
+<div class="card trap"><b>Traps</b><ul>
+<li>Big numbers put the intersection off-screen. Zoom out or use zoom-fit.</li>
+<li>When two curves cross twice, the question may want the sum of the x’s, or the larger y. Click both points.</li>
+<li>Decimal coordinates like \(1.6667\) are fractions (\(5/3\)). Keep them exact when you combine.</li></ul></div>
+</template>
+
+<template id="tpl-single">
+<p class="lead">To solve any one-variable equation, turn it into a system. Graph <b>y = left side</b> and <b>y = right side</b>, and every intersection is a solution. This works for linear, quadratic, radical, absolute value and rational equations, and the picture shows you how many solutions there are.</p>
+<div class="card spot"><b>Spot it</b>“What is the solution to…”, “how many solutions”, “sum of the solutions”, “positive solution”, radicals \(\sqrt{\;}\), absolute values \(|\;|\), fractions with \(x\) in the denominator.</div>
+<ol class="steps">
+<li>Type <code>y=</code> (left side) on one line.</li>
+<li>Type <code>y=</code> (right side) on the next.</li>
+<li>Click each intersection. Its <b>x</b>-coordinate is a solution, and the number of dots is the number of solutions.</li>
+</ol>
+<div class="keys" data-try="single-lin">y=4(2x-3)+5
+y=8x+1           <span class="c"># parallel lines: never touch → ZERO solutions</span></div>
+<div class="keys" data-try="single-rad">y=5sqrt(x-3)-2sqrt(x-3)
+y=12             <span class="c"># one crossing at x = 19</span></div>
+<div class="keys" data-try="single-abs">y=3abs(x-2)
+y=x+6            <span class="c"># two crossings: x = 0 and x = 6 → sum 6</span></div>
+<div class="card why"><b>Why not just type the equation?</b>Typing <code>5sqrt(x-3)-2sqrt(x-3)=12</code> draws a vertical line at the answer. That works, but if the answer is an ugly decimal you can’t click a vertical line, and it won’t show <i>why</i> there are 0 or infinitely many solutions. Two graphs always work.</div>
+<div class="card tip"><b>Extraneous solutions show up for free</b>Squaring both sides of \(\sqrt{2x+7}=x-4\) gives \(x=1\) and \(x=9\), but only \(x=9\) is real. The graphs cross only once, so Desmos never shows you the fake root.</div>
+<div class="card trap"><b>Traps</b><ul>
+<li>“Positive solution” or “greater solution”: don’t answer with the first dot you click.</li>
+<li>Typed answers: \(68/7\approx9.714285\). Enter <code>68/7</code> or <code>9.714</code>, not 9.71.</li></ul></div>
+</template>
+
+<template id="tpl-nsol">
+<p class="lead">“For what value of \(k\) does the system have <i>no</i> solution?” “Exactly one point of intersection?” “Infinitely many solutions?” These questions have a constant you don’t know. Make it a <b>slider</b> and drag until the picture matches the condition.</p>
+<div class="card spot"><b>Spot it</b>“no solution”, “no real solutions”, “exactly one solution / one point of intersection”, “infinitely many solutions”, “tangent”, “for what value of \(k\)”.</div>
+<table class="ref"><tr><th>Condition</th><th>What it looks like</th><th>Algebra rule</th></tr>
+<tr><td>Two lines, no solution</td><td>parallel, never touch</td><td>same slope, different intercept</td></tr>
+<tr><td>Two lines, infinitely many</td><td>the lines lie on top of each other</td><td>one equation = a multiple of the other</td></tr>
+<tr><td>Line & parabola, exactly one</td><td>the line just touches (tangent)</td><td>discriminant \(b^2-4ac=0\)</td></tr>
+<tr><td>Quadratic = 0, no real solution</td><td>parabola never touches the x-axis</td><td>\(b^2-4ac&lt;0\)</td></tr>
+<tr><td>Quadratic = 0, two solutions</td><td>crosses the x-axis twice</td><td>\(b^2-4ac&gt;0\)</td></tr></table>
+<ol class="steps">
+<li>Type both equations as written. When Desmos offers “add slider: k”, click it.</li>
+<li>Drag the slider slowly, or press ▶ to animate it. Watch the number of intersection dots change.</li>
+<li>Stop where the condition holds: lines parallel, lines merged, or the line just touching. For a precise value, click the slider’s number and type candidate values.</li>
+</ol>
+<div class="keys" data-try="nsol-par">3x-ky=7
+6x+4y=15         <span class="c"># slide k: at k = -2 the lines are parallel → no solution</span></div>
+<div class="keys" data-try="nsol-tan">y=x^2+x+1
+y=kx-3           <span class="c"># slide k: the line touches once at k = 5 (and at k = -3)</span></div>
+<div class="card tip"><b>Slider settings</b>Click the slider’s endpoints to widen the range (e.g. −50 to 50) and set the step to 1 or 0.5. Many tangency problems have <b>two</b> answers (one positive, one negative slope). Read whether the question says \(k&gt;0\) or asks for the sum.</div>
+<div class="card trap"><b>Traps</b><ul>
+<li>A regression (<code>~</code>) can’t prove “no solution”. Use the slider picture or the discriminant.</li>
+<li>For linear systems, compare the full equations, not just the slopes. Parallel means no solution; identical means infinitely many.</li></ul></div>
+<div class="card"><b>By-hand backup.</b> For \(ax+by=c\) and \(dx+ey=f\): no solution if \(\frac{a}{d}=\frac{b}{e}\ne\frac{c}{f}\); infinitely many if all three ratios are equal. Line and parabola: set them equal, move everything to one side, and use the discriminant.</div>
+</template>
+
+<template id="tpl-constant">
+<p class="lead">Some equations contain a letter such as \(c\), \(k\) or \(a\), and the answer choices are written in terms of it (\(4c\), \(-6k\)…). Give the letter a value with a slider, solve numerically, and see which choice gives the same number.</p>
+<div class="card spot"><b>Spot it</b>“where \(c\) is a positive constant”, answer choices containing the constant, “which of the following is a solution”.</div>
+<ol class="steps">
+<li>Graph <code>y=</code> (left side) and <code>y=</code> (right side) and add a slider for the constant.</li>
+<li>Set the slider to a simple value that follows the rules (\(c&gt;0\) → use \(c=1\) or \(2\)).</li>
+<li>Click the intersections and note the x-values.</li>
+<li>Plug the same constant into each answer choice. The one that matches is correct. If two choices match, change the slider (say to 3) and test again.</li>
+</ol>
+<div class="keys" data-try="const">y=x^2+2cx
+y=24c^2
+c=1              <span class="c"># intersections x = -6 and x = 4 → -6c and 4c</span></div>
+<div class="card tip"><b>Avoid 0 and 1 when choices are close</b>With \(c=1\), the choices \(c\) and \(c^2\) give the same number. Pick an unusual value like \(c=3\) or \(6.5\) when you need to separate them.</div>
+<div class="card"><b>By-hand backup.</b> Factor with the constant treated like a number: \(x^2+2cx-24c^2=(x+6c)(x-4c)\).</div>
+</template>
+
+<template id="tpl-rpoints">
+<p class="lead">This is one of the most reliable tricks on the test. Two equations describe the <b>same line</b>, and the answer choices are points written with a free variable \(r\). Graph the line, type each choice as a point with a slider \(r\), and drag. The correct point stays on the line as it moves.</p>
+<div class="card spot"><b>Spot it</b>“For each real number \(r\), which of the following points lies on the graph of each equation?”</div>
+<ol class="steps">
+<li>Type both equations. They overlap, because the system has infinitely many solutions.</li>
+<li>Type a choice as a point, e.g. <code>(r, -3/4 r + 3)</code>, and add the slider \(r\).</li>
+<li>Drag \(r\) (or press ▶). If the point stays on the line the whole time, that’s the answer. If it leaves the line, test the next choice.</li>
+</ol>
+<div class="keys" data-try="rpts">3x+4y=12
+6x+8y=24         <span class="c"># the same line</span>
+(r, -3/4 r + 3)  <span class="c"># slide r: the point rides the line ✔</span></div>
+<div class="card"><b>By-hand backup.</b> Substitute the choice’s \(x\) into the equation, solve for \(y\), and compare. For \(3x+4y=12\) with \(x=r\): \(y=\frac{12-3r}{4}=-\frac34r+3\). This works even when \(x=3r\) or \(x=\frac{r}{3}+2\).</div>
+<div class="card trap"><b>Trap</b>A choice can pass through the line at <i>one</i> value of \(r\) only. Drag across a wide range, because one lucky point doesn’t prove it works for every \(r\).</div>
+</template>
+
+<template id="tpl-ineq">
+<p class="lead">Desmos shades the region that satisfies an inequality. For a system, the solutions are where all the shadings overlap. To test a point, type it and see whether it lands in the overlap.</p>
+<div class="card spot"><b>Spot it</b>“Which point is a solution to the system of inequalities”, “at least / at most / no more than”, “maximum / minimum possible value”, constraint word problems.</div>
+<ol class="steps">
+<li>Type each inequality. Use <code>&lt;=</code> for ≤ and <code>&gt;=</code> for ≥. Dashed boundaries are strict; solid ones include the line.</li>
+<li>The double-shaded region is the solution set. Type an answer choice point, e.g. <code>(-15,47)</code>, and see whether it lands inside.</li>
+<li>For a largest or smallest \(x\) or \(y\), click the highest, lowest, left-most or right-most <b>corner</b> of the overlap.</li>
+</ol>
+<div class="keys" data-try="ineq">y&gt;20
+3x+y&lt;10
+(-15,47)         <span class="c"># inside the overlap ✔</span></div>
+<h3>Word problems</h3>
+<p>Translate each sentence into one inequality. “At least 70” → \(\ge 70\). “No more than twice” → \(\le 2\times\). Add \(x\ge0,\;y\ge0\) for counts.</p>
+<div class="keys" data-try="ineq-word">2x+y&gt;=70
+y&lt;=2(x-5)
+y&gt;=0              <span class="c"># left-most point of the overlap: x = 20</span></div>
+<div class="card trap"><b>Traps</b><ul>
+<li>The best point isn’t always the intersection of the two lines. Look at the whole overlap.</li>
+<li>For whole-number items, round in the direction that keeps you inside the region: \(8.33\) trays means 9.</li>
+<li>With a strict inequality (\(&lt;\)), the boundary isn’t included, so the greatest integer is one less.</li></ul></div>
+</template>
+
+<template id="tpl-equiv">
+<p class="lead">Two expressions are equivalent when their graphs are identical. Graph the original as <code>y=…</code>, then graph each answer choice. The one that sits exactly on top of it is the answer.</p>
+<div class="card spot"><b>Spot it</b>“Which expression is equivalent to…”, rational expressions, factoring, expanding, “for \(x\ne2\)”.</div>
+<ol class="steps">
+<li>Graph the original: <code>y=3/(x+2)+4/(x-2)</code>.</li>
+<li>Graph one choice at a time with a different color. If it perfectly overlaps, it’s equivalent.</li>
+<li>Toggle a graph off and on (click its colored circle) to see whether the other one is hiding underneath.</li>
+</ol>
+<div class="keys" data-try="equiv">y=3/(x+2)+4/(x-2)
+y=(7x+2)/(x^2-4)  <span class="c"># same graph → equivalent ✔</span></div>
+<h3>Two variables (x and y in the expression)</h3>
+<p>Desmos can’t graph \(y\) as a fixed number while also using it for the vertical axis. Replace \(y\) with a capital <code>Y</code> slider, set it to a value like 1 or 2, and compare the graphs in \(x\).</p>
+<div class="keys" data-try="equiv-2v">Y=2
+y=(x+3Y)^2-(x-2Y)^2      <span class="c"># original</span>
+y=10xY+5Y^2              <span class="c"># choice C: overlaps ✔</span></div>
+<div class="card tip"><b>Number check (works everywhere)</b>Pick a value, e.g. \(x=3\). Evaluate the original and each choice by typing them into Desmos, and keep the choice that gives the same number. Use a second value if two choices tie.</div>
+</template>
+
+<template id="tpl-custom">
+<p class="lead">This is the real power move. When no built-in model fits, type the exact form after the tilde and Desmos solves for every unknown constant at once. It handles rational functions, “true for all \(x\)” identities, exponent rules and integer factoring.</p>
+<div class="card spot"><b>Spot it</b>“is true for all values of \(x\)”, “where \(a,b,c\) are constants”, “equivalent to \(ax^2+bx+c\). What is \(b\)?”, “\(f(x)=\frac{a}{x-b}\) passes through…”, exponent questions like \(a^{-1/3}\cdot a^k=a^{-5/6}\).</div>
+<h3>A. From points (custom model)</h3>
+<div class="keys" data-try="custom-rat">table                    <span class="c"># (5,3), (9,1)</span>
+y_1 ~ a/(x_1 - b)        <span class="c"># → a = 6, b = 3</span></div>
+<h3>B. From an identity: match two forms</h3>
+<p>An identity is true for every \(x\), so feed Desmos a list of x-values and make it match both sides:</p>
+<ol class="steps">
+<li>Write the equation with \(x_1\) in place of \(x\), and <code>~</code> in place of <code>=</code>.</li>
+<li>On the next line type <code>x_1=[1...5]</code>. This gives Desmos five sample inputs.</li>
+<li>Read the constants in the regression panel. RMSE = 0 means an exact match.</li>
+</ol>
+<div class="keys" data-try="custom-id">(a/6)x_1^2 + (b/6)x_1 + c/6 ~ -12(5x_1-4)^2 + 6(5x_1-3)^2
+x_1=[1...5]              <span class="c"># → a=-900, b=1800, c=-828 → a+b+c = 72</span></div>
+<h3>C. Exponent rules</h3>
+<p>Use the base as the sample variable (any value above 1):</p>
+<div class="keys" data-try="custom-exp">(y_1^(-1/3) y_1^k)/y_1^2 ~ y_1^(-5/6)
+y_1=[2...6]              <span class="c"># → k = 1.5</span></div>
+<h3>D. “Which must be an integer?”</h3>
+<p>Match the forms to find the fixed constants, then use the structure (coefficient matching) for the rest. Example: for \(9x^2-ax-44=(bx+c)(x+d)\), the regression gives \(b=9\). Expanding gives \(a=-(9d+c)\), so \(\frac{a+c}{b}=-d\), which is always an integer.</p>
+<div class="card trap"><b>One catch</b>A regression returns <b>one</b> set of values. If the problem has two valid answers (e.g. \(x^2\sim16\) gives only \(+4\), never \(-4\)), the regression won’t show both. For ± situations use graphs (Lesson 5) or reason about the structure.</div>
+<div class="card"><b>By-hand backup.</b> Expand both sides and match coefficients of \(x^2\), \(x\) and the constant. Shortcut: \(a+b+c\) is the polynomial’s value at \(x=1\).</div>
+</template>
+
+<template id="tpl-interms">
+<p class="lead">“Which of the following expresses \(s\) in terms of \(p,q,r\)?” Instead of rearranging a scary formula, pick numbers for the other letters, find the target numerically, and test the choices.</p>
+<div class="card spot"><b>Spot it</b>“in terms of”, “which of the following is equivalent to \(s\)”, “solve the formula for…”, physics or finance formulas.</div>
+<ol class="steps">
+<li>Make sliders for the other letters with random, unusual values (avoid 0, 1 and equal values): <code>p=2</code>, <code>q=3</code>, <code>r=5</code>.</li>
+<li>Find the target by graphing: put \(x\) where the target is. <code>y=6/p</code> and <code>y=4/q+4/r-4/x</code>. Click the intersection.</li>
+<li>Type each answer choice. The one that equals that x-value is the answer.</li>
+</ol>
+<div class="keys" data-try="interms">p=2
+q=3
+r=5
+y=6/p
+y=4/q+4/r-4/x            <span class="c"># intersection x = s</span>
+2pqr/(2pq+2pr-3qr)       <span class="c"># choice B: same number ✔</span></div>
+<div class="card tip"><b>When the formula has exactly one answer</b>If there’s no \(x^2\), absolute value or ±, you can also write the formula with <code>~</code> and let Desmos solve for the target directly.</div>
+<div class="card"><b>By-hand backup.</b> Isolate the target’s term, combine fractions over a common denominator, then flip: \(\frac{4}{s}=\frac{4}{q}+\frac{4}{r}-\frac{6}{p}\Rightarrow s=\frac{2pqr}{2pq+2pr-3qr}\).</div>
+</template>
+
+<template id="tpl-lists">
+<p class="lead">Put several equations into one regression with square brackets. Because they’re on one line, Desmos treats every \(a\) as the same \(a\) and solves them together. This unlocks nonlinear systems, chained percentages and “find the function from three facts” questions.</p>
+<div class="card spot"><b>Spot it</b>“\(a+b=5\) and \(ab=6\)”, several sentences of percents (“150% greater than”, “75% less than”), a function described by several conditions (\(f(2)=7\), vertex at \(x=8\)).</div>
+<h3>Nonlinear system on one line</h3>
+<div class="keys" data-try="lists">[a+b, a*b] ~ [5, 6]       <span class="c"># → a = 3, b = 2</span></div>
+<h3>Percentages: every sentence is an equation</h3>
+<table class="ref"><tr><th>Words</th><th>Desmos</th></tr>
+<tr><td>\(c\) is 150% greater than \(d\)</td><td><code>c = d + 150% of d</code></td></tr>
+<tr><td>\(d\) is 75% less than 58</td><td><code>d = 58 - 75% of 58</code></td></tr>
+<tr><td>\(x\) is 120% of \(y\)</td><td><code>x = 120% of y</code></td></tr>
+<tr><td>increase by \(p\%\), then decrease 25%</td><td><code>(1+p/100)(1-25/100)</code></td></tr></table>
+<div class="keys" data-try="lists-pct">[c, d] ~ [d + 150% of d, 58 - 75% of 58]   <span class="c"># → c = 36.25</span></div>
+<h3>A function from several conditions</h3>
+<div class="keys" data-try="lists-fn">f(x)=ax^2+bx+c
+[f(2), f(5), -b/(2a)] ~ [7, 13, 8]    <span class="c"># → then type f(17) = -3</span></div>
+<div class="card tip"><b>Easy percent chains: plug in 100</b>For “sophomores are 120% of freshmen, freshmen are 90% of juniors”, let juniors = 100. Then freshmen = 90 and sophomores = 108, which is 8% more.</div>
+<div class="card trap"><b>Traps</b><ul><li>“150% <b>of</b> \(d\)” is \(1.5d\), but “150% <b>greater than</b> \(d\)” is \(2.5d\).</li><li>Percent change is always relative to the <b>original</b> amount.</li></ul></div>
+</template>
+
+<template id="tpl-stats">
+<p class="lead">Desmos computes statistics from a list, so you never add up a column by hand. You can even solve for a missing data value with a regression.</p>
+<div class="card spot"><b>Spot it</b>mean, average, median, range, “a value is added/removed”, “the mean of the new data set is…”, frequency tables.</div>
+<div class="keys" data-try="stats">L=[3,5,8,8,11,13]
+mean(L)                 <span class="c"># 8</span>
+median(L)               <span class="c"># 8</span>
+max(L)-min(L)           <span class="c"># range 10</span>
+stdev(L)                <span class="c"># rarely needed</span></div>
+<h3>Missing value</h3>
+<div class="keys" data-try="stats-miss">mean([44,47,52,55,48,51,53,x_1]) ~ 53   <span class="c"># → x_1 = 74</span></div>
+<h3>Frequency tables</h3>
+<p>For “value 2 appears 5 times, value 3 appears 4 times…”, use <code>repeat</code> or the weighted mean: <code>mean([2,3,4],[5,4,1])</code>. The second list is the frequencies, and Desmos weights by it. Or compute \(\frac{\sum(\text{value}\times\text{freq})}{\sum\text{freq}}\).</p>
+<div class="card why"><b>Concepts the SAT tests (no calculator needed)</b><ul>
+<li><b>Outliers</b> pull the mean toward them; the median barely moves.</li>
+<li><b>Standard deviation</b> measures spread. Data bunched near the mean has a small SD. Adding a constant to every value doesn’t change the SD.</li>
+<li><b>Range</b> = max − min. Removing the max or min changes it; removing a middle value doesn’t.</li>
+<li><b>Margin of error</b> shrinks with a larger random sample. Conclusions only apply to the population that was sampled.</li></ul></div>
+<div class="card"><b>By-hand backup.</b> Sum = mean × count. “The mean increases by 3 when an 8th value is added”: the new sum is \(8\times53=424\), so the new value is \(424-350=74\).</div>
+</template>
+
+<template id="tpl-geo">
+<p class="lead">Desmos helps with two geometry question types: <b>trig values</b> and <b>circle equations</b>. For everything else in geometry, see Lesson 16.</p>
+<div class="card spot"><b>Spot it</b>\(\sin\), \(\cos\), \(\tan\) of a specific angle; “\(\frac{5\pi}{6}\) radians”; an equation with both \(x^2\) and \(y^2\) (“the graph is a circle. What is its radius/center?”).</div>
+<h3>Trig values</h3>
+<p>Desmos starts in <b>radian</b> mode. If the angle is in degrees, open the wrench ⚙ and choose <b>Degrees</b> (in this page’s calculator, use the <b>Radians/Degrees</b> button).</p>
+<div class="keys" data-try="trig">sin((7pi)/6)      <span class="c"># radian mode → -0.5</span>
+tan((5pi)/6)      <span class="c"># -0.57735 = -√3/3</span></div>
+<table class="ref"><tr><th>Decimal you see</th><th>Exact value</th></tr>
+<tr><td>0.5</td><td>\(\tfrac12\)</td></tr><tr><td>0.70710678</td><td>\(\tfrac{\sqrt2}{2}\)</td></tr>
+<tr><td>0.86602540</td><td>\(\tfrac{\sqrt3}{2}\)</td></tr><tr><td>0.57735027</td><td>\(\tfrac{\sqrt3}{3}=\tfrac{1}{\sqrt3}\)</td></tr>
+<tr><td>1.73205081</td><td>\(\sqrt3\)</td></tr></table>
+<h3>Circles: no completing the square</h3>
+<ol class="steps">
+<li>Type the equation exactly as given. Desmos draws the circle.</li>
+<li>Click the grey dots at the very top and bottom. Their vertical distance is the diameter, and the center is the midpoint.</li>
+<li>Or read the left/right extreme points the same way. Use <code>distance((x1,y1),(x2,y2))</code> for slanted cases.</li>
+</ol>
+<div class="keys" data-try="circle">4x^2+40x+4y^2-16y=28    <span class="c"># top (-5, 8), bottom (-5,-4) → diameter 12 → r = 6</span></div>
+<div class="card trap"><b>Traps</b><ul>
+<li>The x-intercepts of a circle aren’t its endpoints. Use the top and bottom (or left and right) extreme points.</li>
+<li>Radius vs. radius²: in \((x-h)^2+(y-k)^2=r^2\), the number on the right is \(r^2\).</li>
+<li>Check the mode: \(\sin(30)\) is \(-0.988\) in radians but \(0.5\) in degrees.</li></ul></div>
+<div class="card"><b>By-hand backup.</b> Divide by the common coefficient, then complete the square: \(x^2+10x+y^2-4y=7\Rightarrow(x+5)^2+(y-2)^2=36\).</div>
+</template>
+
+<template id="tpl-cant">
+<p class="lead">Desmos handles a lot of the math section, but not all of it. Recognize these question types quickly and solve them by hand, so you don’t waste a minute trying to graph something that can’t be graphed.</p>
+<div class="grid2">
+<div class="card trap"><b>Desmos can’t…</b><ul>
+<li>read angle relationships from a figure (parallel lines, triangles, inscribed angles)</li>
+<li>find areas or volumes of shapes you can’t write as an equation</li>
+<li>answer conceptual statistics (SD, sampling, margin of error)</li>
+<li>write the equation for a word problem. You still have to translate the words.</li>
+<li>prove “no real solution” with a regression</li>
+<li>show every answer when a regression returns only one</li></ul></div>
+<div class="card tip"><b>Know these cold</b><ul>
+<li>Triangle angles sum to 180°; a straight line is 180°.</li>
+<li>Pythagorean triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25.</li>
+<li>30-60-90: \(x, x\sqrt3, 2x\). 45-45-90: \(x,x,x\sqrt2\).</li>
+<li>Similar figures: lengths scale by \(k\), areas by \(k^2\), volumes by \(k^3\).</li>
+<li>\(\sin\theta=\cos(90^\circ-\theta)\).</li>
+<li>Arc length \(=\frac{\theta}{360}\cdot2\pi r\); 180° = \(\pi\) radians.</li></ul></div></div>
+<div class="card why"><b>Mixed approach</b>Many hard questions combine both. You reason about the structure by hand, then let Desmos confirm or do the arithmetic. The examples below show this kind of mixed solution.</div>
+</template>
+
+<!-- ======================= DATA & ENGINE ======================= -->
+<script src="desmos_guide_data.js"></script>
+<script src="desmos_hardest_data.js"></script>
+<script>
+var LESSONS = [
+ {id:'functions', t:'Functions, Intercepts & Translations', s:'Click intercepts, shift graphs'},
+ {id:'vertex',    t:'Max, Min & Vertex Form', s:'Click the vertex'},
+ {id:'regression',t:'Regression Through Points', s:'table + y₁ ~ m x₁ + b'},
+ {id:'systems',   t:'Systems of Equations', s:'Click the intersection'},
+ {id:'single',    t:'Single-Variable Equations', s:'y = left, y = right'},
+ {id:'nsol',      t:'One, None or Infinitely Many', s:'Slide k until it fits'},
+ {id:'constant',  t:'Solving With a Constant', s:'Slider, then match a choice'},
+ {id:'rpoints',   t:'Points in Terms of r', s:'The point rides the line'},
+ {id:'ineq',      t:'Inequalities & Systems', s:'Shade, test, find corners'},
+ {id:'equiv',     t:'Equivalent Expressions', s:'Graphs that overlap'},
+ {id:'custom',    t:'Custom Regression', s:'Match forms with x₁=[1…5]'},
+ {id:'interms',   t:'“In Terms Of” Problems', s:'Pick numbers, test choices'},
+ {id:'lists',     t:'Element Lists & Percentages', s:'[a+b, ab] ~ [5, 6]'},
+ {id:'stats',     t:'Statistics', s:'mean(), median(), missing values'},
+ {id:'geo',       t:'Trig Values & Circles', s:'Degree mode; type the circle'},
+ {id:'cant',      t:'What Desmos Can’t Do', s:'By-hand essentials'}
+];
+var TOPIC_NAME = {}; LESSONS.forEach(function(l,i){ TOPIC_NAME[l.id] = (i+1)+'. '+l.t; });
+
+/* ---------- Try-in-Desmos expression sets (Desmos LaTeX) ---------- */
+var TRY = {
+ 'f-int':[ 'f(x)=x^2-6x+9', 'f(4)' ],
+ 'f-trans':[ 'f(x)=0.5x+1', 'g(x)=f(x-4)-3', {bounds:[-6,12,-8,8]} ],
+ 'vertex':[ 'y=-16x^2+64x+5', {bounds:[-1,5,-10,80]} ],
+ 'vertex-slider':[ 'y=-2x^2+12x+c', {slider:'c', v:1, min:-10, max:30, step:1}, {bounds:[-3,9,-10,40]} ],
+ 'reg-lin':[ {table:[[2,4],[5,11]]}, 'y_1\\sim mx_1+b' ],
+ 'reg-quad':[ {table:[[2,3,4],[2,4,2]]}, 'y_1\\sim ax_1^2+bx_1+c' ],
+ 'reg-exp':[ {table:[[2,5],[18,486]]}, 'y_1\\sim ab^{x_1}', {bounds:[-1,7,-50,550]} ],
+ 'sys':[ 'y=2x-5', 'y=-x+7' ],
+ 'single-lin':[ 'y=4\\left(2x-3\\right)+5', 'y=8x+1' ],
+ 'single-rad':[ 'y=5\\sqrt{x-3}-2\\sqrt{x-3}', 'y=12', {bounds:[-2,25,-2,16]} ],
+ 'single-abs':[ 'y=3\\left|x-2\\right|', 'y=x+6', {bounds:[-4,10,-2,16]} ],
+ 'nsol-par':[ '3x-ky=7', '6x+4y=15', {slider:'k', v:1, min:-5, max:5, step:0.5} ],
+ 'nsol-tan':[ 'y=x^2+x+1', 'y=kx-3', {slider:'k', v:1, min:-6, max:8, step:1}, {bounds:[-6,6,-6,14]} ],
+ 'const':[ 'y=x^2+2cx', 'y=24c^2', {slider:'c', v:1, min:0.5, max:3, step:0.5}, {bounds:[-10,8,-15,40]} ],
+ 'rpts':[ '3x+4y=12', '6x+8y=24', '\\left(r,-\\frac{3}{4}r+3\\right)', {slider:'r', v:1, min:-10, max:10, step:0.1} ],
+ 'ineq':[ 'y>20', '3x+y<10', '\\left(-15,47\\right)', {bounds:[-30,20,-10,60]} ],
+ 'ineq-word':[ '2x+y\\ge70', 'y\\le2\\left(x-5\\right)', 'y\\ge0', {bounds:[-5,45,-5,75]} ],
+ 'equiv':[ 'y=\\frac{3}{x+2}+\\frac{4}{x-2}', 'y=\\frac{7x+2}{x^2-4}' ],
+ 'equiv-2v':[ {slider:'Y', v:2, min:-5, max:5, step:1}, 'y=\\left(x+3Y\\right)^2-\\left(x-2Y\\right)^2', 'y=10xY+5Y^2', {bounds:[-6,6,-40,80]} ],
+ 'custom-rat':[ {table:[[5,9],[3,1]]}, 'y_1\\sim\\frac{a}{x_1-b}' ],
+ 'custom-id':[ '\\frac{a}{6}x_1^2+\\frac{b}{6}x_1+\\frac{c}{6}\\sim-12\\left(5x_1-4\\right)^2+6\\left(5x_1-3\\right)^2', 'x_1=\\left[1...5\\right]' ],
+ 'custom-exp':[ '\\frac{y_1^{-\\frac{1}{3}}y_1^k}{y_1^2}\\sim y_1^{-\\frac{5}{6}}', 'y_1=\\left[2...6\\right]' ],
+ 'interms':[ 'p=2', 'q=3', 'r=5', 'y=\\frac{6}{p}', 'y=\\frac{4}{q}+\\frac{4}{r}-\\frac{4}{x}', '\\frac{2pqr}{2pq+2pr-3qr}', {bounds:[-2,10,-2,6]} ],
+ 'lists':[ '\\left[a+b,ab\\right]\\sim\\left[5,6\\right]' ],
+ 'lists-pct':[ '\\left[c,d\\right]\\sim\\left[d+150\\%\\operatorname{of}d,58-75\\%\\operatorname{of}58\\right]' ],
+ 'lists-fn':[ 'f(x)=ax^2+bx+c', '\\left[f(2),f(5),-\\frac{b}{2a}\\right]\\sim\\left[7,13,8\\right]', 'f(17)' ],
+ 'stats':[ 'L=\\left[3,5,8,8,11,13\\right]', '\\operatorname{mean}\\left(L\\right)', '\\operatorname{median}\\left(L\\right)', '\\max\\left(L\\right)-\\min\\left(L\\right)', '\\operatorname{stdev}\\left(L\\right)' ],
+ 'stats-miss':[ '\\operatorname{mean}\\left(\\left[44,47,52,55,48,51,53,x_1\\right]\\right)\\sim53' ],
+ 'trig':[ '\\sin\\left(\\frac{7\\pi}{6}\\right)', '\\tan\\left(\\frac{5\\pi}{6}\\right)', {degree:false} ],
+ 'circle':[ '4x^2+40x+4y^2-16y=28', {bounds:[-14,6,-6,10]} ]
+};
+
+/* ---------- state ---------- */
+var LS = 'satDesmosGuide_v1';
+var ST = (function(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}'); }catch(e){ return {}; } })();
+ST.done = ST.done || {};
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(ST)); }catch(e){} }
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+/* ---------- sidebar ---------- */
+function buildSide(){
+  var h = '<h6>Start</h6><a href="#intro" data-v="intro"><span class="n">0</span>How to use Desmos</a><h6>Lessons</h6>';
+  LESSONS.forEach(function(l,i){
+    h += '<a href="#'+l.id+'" data-v="'+l.id+'" class="'+(ST.done[l.id]?'done':'')+'"><span class="n">'+(ST.done[l.id]?'✓':(i+1))+'</span>'+l.t+'</a>';
+  });
+  var n = LESSONS.filter(function(l){ return ST.done[l.id]; }).length;
+  h += '<div class="prog">'+n+' / '+LESSONS.length+' lessons complete</div><div class="bar"><i style="width:'+Math.round(n/LESSONS.length*100)+'%"></i></div>';
+  h += '<h6>Test yourself</h6>'+
+       '<a href="#hardest" data-v="hardest"><span class="n">🔥</span>The Hardest Questions</a>'+
+       '<a href="#quiz" data-v="quiz"><span class="n">✎</span>27-Question Quiz</a>'+
+       '<a href="#mocks" data-v="mocks"><span class="n">★</span>Mock Tests (2)</a>';
+  el('side').innerHTML = h;
+  markSide();
+}
+function markSide(){
+  var v = curView();
+  [].forEach.call(document.querySelectorAll('.side a'), function(a){ a.classList.toggle('active', a.getAttribute('data-v')===v); });
+}
+function toggleNav(on){ document.body.classList.toggle('nav-open', on===undefined ? !document.body.classList.contains('nav-open') : on); }
+
+/* ---------- routing ---------- */
+function curView(){ var h = location.hash.replace('#',''); return h || 'intro'; }
+function go(v){ if(location.hash==='#'+v) render(); else location.hash = v; }
+window.addEventListener('hashchange', render);
+
+function render(){
+  var v = curView(), html = '';
+  var li = LESSONS.findIndex(function(l){ return l.id===v; });
+  if(v==='intro') html = tpl('intro');
+  else if(li>=0) html = lessonHTML(li);
+  else if(v==='hardest') html = hardestHTML();
+  else if(v==='quiz') html = quizHTML();
+  else if(v==='mocks') html = mocksHTML();
+  else { html = tpl('intro'); }
+  el('view').innerHTML = html;
+  if(v==='intro') homeTiles();
+  if(li>=0) mountQs(LESSONS[li].id);
+  if(v==='hardest') mountHardest();
+  if(v==='quiz') mountQuiz();
+  addTry(el('view'));
+  math(el('view'));
+  markSide(); toggleNav(false);
+  window.scrollTo(0,0);
+}
+function tpl(id){ var t = el('tpl-'+id); return t ? t.innerHTML : ''; }
+function math(node){
+  if(window.renderMathInElement) renderMathInElement(node,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+
+function homeTiles(){
+  var h = '';
+  LESSONS.forEach(function(l,i){
+    h += '<a class="tile'+(ST.done[l.id]?' done':'')+'" href="#'+l.id+'"><div class="tn">Lesson '+(i+1)+'</div><div class="tt">'+l.t+'</div><div class="td">'+l.s+'</div></a>';
+  });
+  h += '<a class="tile big" href="#hardest"><div class="tn">Challenge</div><div class="tt">🔥 The Hardest Questions</div><div class="td">'+(window.DESMOS_HARDEST?DESMOS_HARDEST.length:30)+' top-difficulty problems with Desmos and by-hand solutions</div></a>';
+  h += '<a class="tile big" href="#quiz"><div class="tn">Checkpoint</div><div class="tt">✎ 27-Question Quiz</div><div class="td">One question per technique, graded, with solutions</div></a>';
+  h += '<a class="tile big" href="#mocks"><div class="tn">Final exam</div><div class="tt">★ Desmos Mock Tests 1 & 2</div><div class="td">2 modules × 25 questions each, timed, with full solutions</div></a>';
+  el('homeTiles').innerHTML = h;
+}
+
+/* ---------- lesson view ---------- */
+function lessonHTML(i){
+  var l = LESSONS[i], d = (window.DG_LESSONS||{})[l.id] || {ex:[],pr:[]};
+  var h = '<div class="kicker">Lesson '+(i+1)+' of '+LESSONS.length+'</div><h1>'+l.t+'</h1>'+tpl(l.id);
+  if(d.ex.length){ h += '<h2>Worked examples</h2><p class="lead" style="font-size:15px">Try each one in Desmos first, then open the solution.</p><div id="exList"></div>'; }
+  if(d.pr.length){ h += '<h2>⭐ Hard practice</h2><p class="lead" style="font-size:15px">Answer and press <b>Check</b>. The full Desmos solution opens after you check.</p><div id="prList"></div>'; }
+  var prev = i>0 ? LESSONS[i-1] : null, next = i<LESSONS.length-1 ? LESSONS[i+1] : null;
+  h += '<div class="lnav">'+
+    (prev ? '<a class="btn" href="#'+prev.id+'">&larr; '+prev.t+'</a>' : '<a class="btn" href="#intro">&larr; Start</a>')+
+    '<button class="btn donebtn'+(ST.done[l.id]?' on':'')+'" id="doneBtn" onclick="toggleDone(\''+l.id+'\')">'+(ST.done[l.id]?'✓ Lesson complete':'Mark lesson complete')+'</button>'+
+    (next ? '<a class="btn pri" href="#'+next.id+'">'+next.t+' &rarr;</a>' : '<a class="btn pri" href="#hardest">Hardest Questions &rarr;</a>')+
+    '</div>';
+  return h;
+}
+function toggleDone(id){
+  ST.done[id] = !ST.done[id]; save(); buildSide();
+  var b = el('doneBtn'); b.classList.toggle('on', !!ST.done[id]); b.textContent = ST.done[id] ? '✓ Lesson complete' : 'Mark lesson complete';
+}
+function mountQs(id){
+  var d = (window.DG_LESSONS||{})[id]; if(!d) return;
+  if(el('exList')) el('exList').innerHTML = d.ex.map(function(q,i){ return qCard(q, 'ex-'+id+'-'+i, {label:'Example '+(i+1), pill:'p-ex', pillText:'Example', reveal:true}); }).join('');
+  if(el('prList')) el('prList').innerHTML = d.pr.map(function(q,i){ return qCard(q, 'pr-'+id+'-'+i, {label:(i+1)+'.', pill:'p-hard', pillText:'Hard'}); }).join('');
+  REG = {}; d.ex.forEach(function(q,i){ REG['ex-'+id+'-'+i]=q; }); d.pr.forEach(function(q,i){ REG['pr-'+id+'-'+i]=q; });
+}
+
+/* ---------- generic interactive question card ---------- */
+var REG = {};
+function solHTML(q, open){
+  var h = '<details class="sol"'+(open?' open':'')+'><summary>'+(q.steps && q.tp==='hand' ? 'Solution' : 'Desmos solution')+'</summary><div class="solb"><ol>';
+  (q.steps||[]).forEach(function(s){ h += '<li>'+s+'</li>'; });
+  h += '</ol>';
+  if(q.hand){
+    var hd = Array.isArray(q.hand) ? q.hand : [q.hand];
+    h += '<div class="hand"><b>By hand:</b> '+(hd.length>1 ? '<ol>'+hd.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>' : hd[0])+'</div>';
+  }
+  if(q.why) h += '<div class="whytrap"><b>The trap:</b> '+q.why+'</div>';
+  h += '<span class="ansline">Answer: '+(q.ansText!=null ? q.ansText : (q.choices ? 'ABCD'[q.ansIdx]+') '+q.choices[q.ansIdx] : q.ans))+'</span></div></details>';
+  return h;
+}
+function qCard(q, key, o){
+  var h = '<div class="qc" id="'+key+'"><div class="qhead"><span class="pill '+o.pill+'">'+o.pillText+'</span><span class="num">'+o.label+'</span>'+(q.title?'<span class="ttl">'+q.title+'</span>':'')+'<span class="sp"></span>'+(o.topic?'<span class="tpc">'+o.topic+'</span>':'')+'</div><div class="qt">'+q.text+'</div>';
+  if(q.choices){
+    h += '<div class="opts">'+q.choices.map(function(c,j){ return '<div class="opt" onclick="pick(\''+key+'\','+j+')"><span class="l">'+'ABCD'[j]+'</span><span>'+c+'</span></div>'; }).join('')+'</div>';
+  } else if(q.ans!=null){
+    h += '<div class="spr"><input type="text" inputmode="decimal" placeholder="Your answer" onkeydown="if(event.key===\'Enter\')check(\''+key+'\')"></div>';
+  }
+  if(q.choices || q.ans!=null) h += '<div class="qrow"><button class="btn pri" onclick="check(\''+key+'\')">Check</button><span class="verdict"></span></div>';
+  h += solHTML(q, false);
+  return h+'</div>';
+}
+function pick(key, j){
+  var c = el(key); if(c.querySelector('.opts.locked')) return;
+  [].forEach.call(c.querySelectorAll('.opt'), function(n,k){ n.classList.toggle('sel', k===j); });
+  c.dataset.sel = j;
+}
+function check(key){
+  var c = el(key), q = REG[key]; if(!q) return;
+  var ok, v = c.querySelector('.verdict');
+  if(q.choices){
+    if(c.dataset.sel===undefined){ v.className='verdict bad'; v.textContent='Pick an answer first.'; return; }
+    var j = +c.dataset.sel; ok = j===q.ansIdx;
+    c.querySelector('.opts').classList.add('locked');
+    [].forEach.call(c.querySelectorAll('.opt'), function(n,k){ n.classList.remove('sel'); if(k===q.ansIdx) n.classList.add('ok'); else if(k===j) n.classList.add('bad'); });
+  } else {
+    var inp = c.querySelector('.spr input'); if(!inp.value.trim()){ v.className='verdict bad'; v.textContent='Type an answer first.'; return; }
+    ok = sprOK(inp.value, q.ans); inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+  }
+  v.className = 'verdict '+(ok?'ok':'bad'); v.textContent = ok ? '✓ Correct' : '✗ Not quite — read the solution';
+  c.querySelector('details.sol').open = true;
+}
+/* SAT-style typed answer check: exact value, or a decimal that fills the answer box */
+function parseNum(s){
+  s = String(s==null?'':s).trim().replace(/−/g,'-').replace(/\s+/g,'');
+  var m = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if(m) return parseFloat(m[1])/parseFloat(m[2]);
+  if(/^-?\d*\.?\d+$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+function sprOK(input, ans){
+  var v = parseNum(input); if(isNaN(v)) return false;
+  if(Math.abs(v-ans) < 1e-9) return true;
+  var s = String(input).trim().replace(/−/g,'-'), dot = s.indexOf('.');
+  if(dot<0 || s.indexOf('/')>=0) return false;
+  var places = s.length-dot-1, len = s.replace('-','').length;
+  return (len>=5 || places>=3) && Math.abs(v-ans) <= Math.pow(10,-places)+1e-12;
+}
+
+/* ---------- hardest ---------- */
+function hardestHTML(){
+  var n = (window.DESMOS_HARDEST||[]).length;
+  return '<div class="kicker">Challenge set</div><h1>🔥 The Hardest Desmos Questions</h1>'+
+    '<p class="lead">'+n+' questions at the very top of Digital SAT difficulty, the kind that appear at the end of a hard Module 2. Each one comes with a step-by-step Desmos solution, a full by-hand solution, and the trap most students fall into. Spend up to 3 minutes per question before checking.</p>'+
+    '<div class="card tip"><b>How to use this set</b>Open the calculator (📊 top right) and keep it open. If you get one wrong, redo it in Desmos from the solution steps, then retry it tomorrow without looking.</div>'+
+    '<div id="hdList"></div>';
+}
+function mountHardest(){
+  var H = window.DESMOS_HARDEST||[]; REG = {};
+  el('hdList').innerHTML = H.map(function(q,i){ REG['hd-'+i]=q; return qCard(q,'hd-'+i,{label:'Q'+(i+1), pill:'p-x', pillText:'Hardest', topic:TOPIC_NAME[q.tp]||''}); }).join('');
+}
+
+/* ---------- 27-question quiz ---------- */
+var QZ = {answers:{}, submitted:false};
+function quizHTML(){
+  return '<div class="kicker">Checkpoint</div><h1>✎ The 27-Question Desmos Quiz</h1>'+
+   '<p class="lead">One question for each technique, in lesson order. Answer all of them, then press <b>Submit</b> to see your score and the Desmos solution for every question. Typed answers accept fractions (31/5) or decimals.</p>'+
+   '<div class="qbar"><b>Answered: <span id="qzCount">0</span> / '+DG_QUIZ.length+'</b><span class="sp"></span><button class="btn" onclick="resetQuiz()">Reset</button><button class="btn pri" id="qzSubmit" onclick="submitQuiz()">Submit quiz</button></div>'+
+   '<div id="qzScore"></div><div id="qzList"></div>'+
+   '<div style="text-align:center;margin-top:20px"><button class="btn pri" onclick="submitQuiz()" id="qzSubmit2">Submit quiz</button></div>';
+}
+var DLAB = {E:['p-e','Easy'], M:['p-m','Medium'], H:['p-h','Hard'], X:['p-x','Expert']};
+function mountQuiz(){
+  QZ = {answers:{}, submitted:false};
+  var h = '';
+  DG_QUIZ.forEach(function(q,i){
+    var dl = DLAB[q.d] || DLAB.M;
+    h += '<div class="qc" id="qz-'+i+'"><div class="qhead"><span class="num">'+(i+1)+'</span><span class="pill '+dl[0]+'">'+dl[1]+'</span><span class="ttl">'+q.title+'</span></div><div class="qt">'+q.text+'</div>';
+    if(q.choices) h += '<div class="opts">'+q.choices.map(function(c,j){ return '<div class="opt" onclick="qzPick('+i+','+j+')"><span class="l">'+'ABCD'[j]+'</span><span>'+c+'</span></div>'; }).join('')+'</div>';
+    else h += '<div class="spr"><input type="text" inputmode="decimal" placeholder="Your answer" oninput="qzType('+i+',this.value)"></div>';
+    h += '<div class="qrow"><span class="verdict"></span></div><div class="qsol" style="display:none">'+solHTML(q,true)+'</div></div>';
+  });
+  el('qzList').innerHTML = h;
+}
+function qzPick(i,j){ if(QZ.submitted) return; QZ.answers[i]=j; [].forEach.call(el('qz-'+i).querySelectorAll('.opt'),function(n,k){ n.classList.toggle('sel',k===j); }); qzCount(); }
+function qzType(i,v){ if(QZ.submitted) return; QZ.answers[i]=v.trim(); qzCount(); }
+function qzCount(){ var n=0; for(var k in QZ.answers) if(QZ.answers[k]!=='' && QZ.answers[k]!=null) n++; el('qzCount').textContent=n; }
+function submitQuiz(){
+  if(QZ.submitted) return;
+  var left = DG_QUIZ.length - +el('qzCount').textContent;
+  if(left && !confirm('You have '+left+' unanswered question'+(left>1?'s':'')+'. Submit anyway?')) return;
+  QZ.submitted = true; var right = 0;
+  DG_QUIZ.forEach(function(q,i){
+    var c = el('qz-'+i), a = QZ.answers[i], ok;
+    if(q.choices){ ok = a===q.ansIdx; [].forEach.call(c.querySelectorAll('.opt'),function(n,k){ n.classList.remove('sel'); if(k===q.ansIdx) n.classList.add('ok'); else if(k===a) n.classList.add('bad'); }); c.querySelector('.opts').classList.add('locked'); }
+    else { var inp=c.querySelector('input'); ok = a!=null && a!=='' && sprOK(a,q.ans); inp.disabled=true; inp.classList.add(ok?'ok':'bad'); }
+    if(ok) right++;
+    var v=c.querySelector('.verdict'); v.className='verdict '+(ok?'ok':'bad'); v.textContent= ok?'✓ Correct':(a==null||a===''?'— Not answered':'✗ Incorrect');
+    c.querySelector('.qsol').style.display='block';
+  });
+  var pct = Math.round(right/DG_QUIZ.length*100);
+  var msg = pct>=90?'Outstanding — you are ready for the mock tests.':pct>=70?'Strong. Redo the missed ones in Desmos, then take Mock Test 1.':pct>=50?'Good start. Revisit the lessons for the red questions and retry.':'Study each solution and run it in Desmos yourself — then retry.';
+  el('qzScore').innerHTML = '<div class="score"><div class="big">'+right+' / '+DG_QUIZ.length+'</div><div class="meter"><i style="width:'+pct+'%"></i></div><div>'+pct+'% · '+msg+'</div></div>';
+  el('qzSubmit').disabled = el('qzSubmit2').disabled = true;
+  try{ ST.quizBest = Math.max(ST.quizBest||0, right); save(); }catch(e){}
+  el('qzScore').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function resetQuiz(){ if(confirm('Clear all your quiz answers?')){ render(); } }
+
+/* ---------- mocks ---------- */
+function mocksHTML(){
+  var h = '<div class="kicker">Final exam</div><h1>★ Desmos Mock Tests</h1>'+
+   '<p class="lead">Two full mock tests built for the Desmos techniques in this guide. Like the Digital SAT, each test has <b>two modules</b>, and Module 2 is harder. Each module has <b>25 questions</b> and a <b>40-minute</b> timer, and a built-in Desmos calculator sits next to the questions. When you submit, you get your score, a topic breakdown and the full solution to every question.</p><div class="tiles">';
+  [1,2].forEach(function(t){
+    var last = null; try{ last = JSON.parse(localStorage.getItem('satDesmosMock'+t+'_last')||'null'); }catch(e){}
+    h += '<a class="tile big" href="desmos-mock.html?test='+t+'" target="_blank"><div class="tn">Desmos Mock Test</div><div class="tt">Test '+t+'</div><div class="td">Module 1 · 25 questions · 40 min<br>Module 2 · 25 questions · 40 min<br>'+(last?'<b>Last score: '+last.right+' / '+last.total+'</b>':'Not taken yet')+'</div></a>';
+  });
+  h += '</div><div class="card tip"><b>Test-day habits to practise</b><ul><li>Easy questions first; mark hard ones for review and come back.</li><li>Keep Desmos open the whole time and start every question by asking: <i>can I graph this?</i></li><li>For typed answers, enter fractions or as many decimal places as fit.</li><li>Use the leftover time to check every typed answer in Desmos.</li></ul></div>'+
+  '<div class="card"><b>Before the mocks:</b> finish the lessons, the <a href="#hardest">Hardest Questions</a> and the <a href="#quiz">27-Question Quiz</a>. Your browser saves your progress if you close a mock test partway through.</div>';
+  return h;
+}
+
+/* ---------- Desmos calculator ---------- */
+var CALC = null, calcLoading = false, pendingTry = null;
+function loadDesmos(cb){
+  if(window.Desmos){ cb(); return; }
+  if(calcLoading){ pendingTry = cb; return; }
+  calcLoading = true; pendingTry = cb;
+  var s = document.createElement('script');
+  s.src = 'https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6';
+  s.onload = function(){ var f = pendingTry; pendingTry = null; f && f(); };
+  s.onerror = function(){ el('calcEl').innerHTML = '<div class="cmsg">Couldn’t load Desmos. Check your connection, or open <a href="https://www.desmos.com/calculator" target="_blank">desmos.com/calculator</a> in another tab.</div>'; calcLoading=false; };
+  document.head.appendChild(s);
+}
+function ensureCalc(cb){
+  loadDesmos(function(){
+    if(!CALC){
+      el('calcEl').innerHTML = '';
+      CALC = Desmos.GraphingCalculator(el('calcEl'), {expressionsCollapsed:false, settingsMenu:true, zoomButtons:true, keypad:true, border:false, degreeMode:false});
+      window.CALC = CALC;
+    }
+    cb && cb();
+  });
+}
+function toggleCalc(on){
+  var open = on===undefined ? !document.body.classList.contains('calc-open') : on;
+  document.body.classList.toggle('calc-open', open);
+  el('calcBtn').classList.toggle('on', open);
+  if(open) ensureCalc(function(){ CALC.resize(); });
+}
+function calcClear(){ if(CALC){ CALC.setBlank(); syncDeg(); } }
+function calcDeg(){ if(!CALC) return; CALC.updateSettings({degreeMode: !CALC.settings.degreeMode}); syncDeg(); }
+function syncDeg(){ if(CALC) el('degBtn').textContent = CALC.settings.degreeMode ? 'Degrees' : 'Radians'; }
+function tryIt(id){
+  var set = TRY[id]; if(!set) return;
+  toggleCalc(true);
+  ensureCalc(function(){
+    CALC.setBlank(); var n = 0, bounds = null;
+    set.forEach(function(e){
+      if(typeof e === 'string'){ CALC.setExpression({id:'t'+(n++), latex:e}); }
+      else if(e.table){
+        CALC.setExpression({id:'t'+(n++), type:'table', columns:[
+          {latex:'x_1', values:e.table[0].map(String)}, {latex:'y_1', values:e.table[1].map(String), points:true, lines:false}]});
+      }
+      else if(e.slider){ CALC.setExpression({id:'t'+(n++), latex:e.slider+'='+e.v, sliderBounds:{min:String(e.min), max:String(e.max), step:String(e.step)}}); }
+      else if(e.bounds){ bounds = e.bounds; }
+      else if('degree' in e){ CALC.updateSettings({degreeMode:e.degree}); }
+    });
+    if(bounds) CALC.setMathBounds({left:bounds[0], right:bounds[1], bottom:bounds[2], top:bounds[3]});
+    else CALC.setMathBounds({left:-10, right:10, bottom:-10, top:10});
+    syncDeg();
+  });
+}
+function addTry(root){
+  [].forEach.call(root.querySelectorAll('.keys[data-try]'), function(k){
+    if(k.querySelector('.trybtn')) return;
+    var b = document.createElement('button'); b.className='trybtn'; b.textContent='▶ Try in Desmos';
+    b.onclick = function(){ tryIt(k.getAttribute('data-try')); };
+    k.classList.add('has-try'); k.appendChild(b);
+  });
+}
+window.addEventListener('resize', function(){ if(CALC) CALC.resize(); });
+
+/* ---------- boot ---------- */
+buildSide();
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render); else render();
+window.addEventListener('load', function(){ math(el('view')); });
+</script>
+</body></html>
