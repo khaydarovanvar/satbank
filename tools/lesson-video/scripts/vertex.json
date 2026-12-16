@@ -1,0 +1,117 @@
+{
+  "id": "vertex",
+  "num": 2,
+  "title": "Max, Min & Vertex Form",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    {
+      "cap": "“Maximum height”, “minimum value”, “axis of symmetry” — all of these are <b>click and read</b>.",
+      "hold": 3600
+    },
+    {
+      "cap": "Type the quadratic with <b>x</b> as the input, even when the problem uses t.",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -1.2,
+            "right": 5.2,
+            "bottom": -12,
+            "top": 88
+          }
+        },
+        {
+          "kind": "type",
+          "id": "q",
+          "latex": "y=-16x^2+64x+5",
+          "speed": 110
+        }
+      ],
+      "hold": 2400
+    },
+    {
+      "cap": "Projectile graphs are tall — if you can't see the top, zoom out or press <b>zoom-fit</b>.",
+      "hold": 3000
+    },
+    {
+      "cap": "Click the top of the parabola. The vertex is a grey dot.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 1,
+          "y": 53,
+          "settle": 700
+        },
+        {
+          "kind": "clickMath",
+          "x": 2,
+          "y": 69,
+          "settle": 1500
+        }
+      ],
+      "hold": 3000
+    },
+    {
+      "cap": "<b>x = 2</b> is <b>when</b> the maximum happens. <b>y = 69</b> is the maximum <b>value</b>.",
+      "hold": 4000
+    },
+    {
+      "cap": "Read the question for which one it wants — that single confusion costs more marks than the algebra.",
+      "hold": 3800
+    },
+    {
+      "cap": "Unknown coefficient? Put it in and Desmos offers a <b>slider</b>. Then drag.",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -1.5,
+            "right": 7.5,
+            "bottom": -8,
+            "top": 34
+          }
+        },
+        {
+          "kind": "slider",
+          "id": "q2",
+          "latex": "y=-2x^2+12x+c",
+          "name": "c",
+          "from": 0,
+          "to": 7,
+          "steps": 21,
+          "speed": 150
+        }
+      ],
+      "hold": 2600
+    },
+    {
+      "cap": "Stop when the vertex reads <b>(3, 25)</b> — that gives <b>c = 7</b>.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 1,
+          "y": 17,
+          "settle": 700
+        },
+        {
+          "kind": "clickMath",
+          "x": 3,
+          "y": 25,
+          "settle": 1500
+        }
+      ],
+      "hold": 3400
+    },
+    {
+      "cap": "Trap: factored form is <b>equivalent</b> to the original, but it doesn't <b>display</b> the minimum.",
+      "hold": 4000
+    }
+  ],
+  "outro": "Lesson 2 complete · 5 practice questions in the guide"
+}

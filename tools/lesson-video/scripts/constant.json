@@ -1,0 +1,95 @@
+{
+  "id": "constant",
+  "num": 7,
+  "title": "Solving With a Constant",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    {
+      "cap": "“where c is a positive constant”, and every answer choice contains c. Give c a <b>value</b>.",
+      "hold": 3800
+    },
+    {
+      "cap": "Graph each side and add a slider for the constant. Here: x² + 2cx = 24c².",
+      "acts": [
+        {
+          "kind": "clear"
+        },
+        {
+          "kind": "bounds",
+          "bounds": {
+            "left": -11,
+            "right": 9,
+            "bottom": -14,
+            "top": 44
+          }
+        },
+        {
+          "kind": "type",
+          "id": "a",
+          "latex": "y=x^2+2cx",
+          "speed": 105
+        }
+      ],
+      "hold": 1100
+    },
+    {
+      "cap": "Right side, then set the slider to a simple legal value — c = 1.",
+      "acts": [
+        {
+          "kind": "type",
+          "id": "b",
+          "latex": "y=24c^2",
+          "speed": 115
+        },
+        {
+          "kind": "set",
+          "expr": {
+            "id": "sl_c",
+            "latex": "c=1"
+          },
+          "wait": 1200
+        }
+      ],
+      "hold": 2400
+    },
+    {
+      "cap": "Click the intersections and read the x-values.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": 2,
+          "y": 8,
+          "settle": 700
+        },
+        {
+          "kind": "clickMath",
+          "x": 4,
+          "y": 24,
+          "settle": 1400
+        }
+      ],
+      "hold": 2600
+    },
+    {
+      "cap": "<b>x = 4</b> and <b>x = −6</b>, with c = 1.",
+      "acts": [
+        {
+          "kind": "clickMath",
+          "x": -6,
+          "y": 24,
+          "settle": 1400
+        }
+      ],
+      "hold": 3200
+    },
+    {
+      "cap": "Now put c = 1 into each answer choice. <b>4c</b> gives 4 and <b>−6c</b> gives −6 — those match.",
+      "hold": 4200
+    },
+    {
+      "cap": "Trap: with c = 1 the choices <b>c</b> and <b>c²</b> are both 1. If two choices tie, re-slide to c = 3 and test again.",
+      "hold": 4400
+    }
+  ],
+  "outro": "Lesson 7 complete · 6 practice questions in the guide"
+}

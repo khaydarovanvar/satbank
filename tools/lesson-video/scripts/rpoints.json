@@ -1,0 +1,20 @@
+{
+  "id": "rpoints", "num": 8,
+  "title": "Points in Terms of r",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    { "cap": "“For each real number r, which point lies on the graph of each equation?” — one of the most reliable tricks on the test.", "hold": 4200 },
+    { "cap": "Type both equations. They land on top of each other: the system has infinitely many solutions.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -5, "right": 11, "bottom": -5, "top": 9 } },
+                { "kind": "type", "id": "a", "latex": "3x+4y=12", "speed": 115 },
+                { "kind": "type", "id": "b", "latex": "6x+8y=24", "speed": 115 } ], "hold": 2600 },
+    { "cap": "One line, not two — the second equation is just the first doubled.", "hold": 3200 },
+    { "cap": "Now type an answer choice <b>as a point</b>, with a slider for r.",
+      "acts": [ { "kind": "slider", "id": "p", "latex": "(r,-0.75r+3)", "name": "r", "from": -3, "to": 9, "steps": 30, "speed": 130 } ], "hold": 2400 },
+    { "cap": "Drag r. The point <b>rides along the line</b> the whole way — that choice is the answer.", "hold": 3800 },
+    { "cap": "A wrong choice drifts off the line as soon as you move r.", "hold": 3400 },
+    { "cap": "Trap: a wrong choice can sit on the line at <b>one</b> value of r. Drag across a wide range — one lucky point proves nothing.", "hold": 4400 }
+  ],
+  "outro": "Lesson 8 complete · 5 practice questions in the guide"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "regression",
+  "num": 3,
+  "title": "Regression Through Points",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    {
+      "cap": "You get a table of points and a question asking which equation fits.",
+      "hold": 3400
+    },
+    {
+      "cap": "Most students compute slope by hand. There is a faster way.",
+      "hold": 3200
+    },
+    {
+      "cap": "Step 1 — type the word <b>table</b> on an empty line.",
+      "act": "table-empty",
+      "hold": 1500
+    },
+    {
+      "cap": "Step 2 — enter the points, one row at a time.",
+      "act": "table-fill",
+      "hold": 900
+    },
+    {
+      "cap": "Step 3 — on a new line, type the model with a tilde: <b>y₁ ~ m x₁ + b</b>",
+      "act": "type-reg",
+      "hold": 1600
+    },
+    {
+      "cap": "Desmos fits it instantly: <b>m = 3</b>, <b>b = 2</b>. The equation is y = 3x + 2.",
+      "hold": 4200
+    },
+    {
+      "cap": "<b>r² = 1</b> means the fit is exact — the line passes through every point.",
+      "hold": 3800
+    },
+    {
+      "cap": "Same trick for any model. Quadratic? Type y₁ ~ ax₁² + bx₁ + c.",
+      "act": "quad",
+      "hold": 3600
+    },
+    {
+      "cap": "Spot it: “the graph contains the points…”, a table of x and f(x), “which equation defines f”.",
+      "hold": 4000
+    }
+  ],
+  "outro": "Lesson 3 complete · 6 practice questions in the guide"
+}

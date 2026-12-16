@@ -1,0 +1,21 @@
+{
+  "id": "systems", "num": 4,
+  "title": "Systems of Equations",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    { "cap": "A system's solution is simply <b>the point where the two graphs cross</b>.", "hold": 3200 },
+    { "cap": "Type each equation exactly as given. You never need to solve for y.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -2, "right": 9, "bottom": -7, "top": 11 } },
+                { "kind": "type", "id": "a", "latex": "y=2x-5", "speed": 120 } ], "hold": 1200 },
+    { "cap": "Second equation, second line. Desmos takes any form — standard, slope-intercept, even curves.",
+      "acts": [ { "kind": "type", "id": "b", "latex": "y=-x+7", "speed": 120 } ], "hold": 2000 },
+    { "cap": "Click the crossing point and read it off.",
+      "acts": [ { "kind": "clickMath", "x": 1, "y": -3, "settle": 700 },
+                { "kind": "clickMath", "x": 4, "y": 3, "settle": 1500 } ], "hold": 3200 },
+    { "cap": "The solution is <b>(4, 3)</b>. Now answer what was actually asked — if it wants x + y, that's <b>7</b>.", "hold": 4200 },
+    { "cap": "One crossing = one solution. Parallel = <b>no</b> solution. Same line = <b>infinitely many</b>.", "hold": 4000 },
+    { "cap": "Trap: word-problem answers are often large, so the crossing sits off-screen. Zoom out before you conclude there is none.", "hold": 4200 }
+  ],
+  "outro": "Lesson 4 complete · 5 practice questions in the guide"
+}

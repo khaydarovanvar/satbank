@@ -1,0 +1,22 @@
+{
+  "id": "nsol", "num": 6,
+  "title": "One, None or Infinitely Many",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    { "cap": "“For what value of k does the system have no solution?” — the unknown constant becomes a <b>slider</b>.", "hold": 3800 },
+    { "cap": "Type both equations as written. Desmos offers “add slider: k” — take it.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -5, "right": 9, "bottom": -7, "top": 17 } },
+                { "kind": "type", "id": "a", "latex": "y=x^2+x+1", "speed": 110 } ], "hold": 1200 },
+    { "cap": "A parabola and a line whose slope we don't know yet.",
+      "acts": [ { "kind": "slider", "id": "b", "latex": "y=kx-3", "name": "k", "from": -1, "to": 5, "steps": 24, "speed": 150 } ], "hold": 2200 },
+    { "cap": "Watch the <b>number of crossings</b> change as k slides: two, then one, then none.", "hold": 3600 },
+    { "cap": "At <b>k = 5</b> the line just touches the parabola — <b>tangent</b>, exactly one solution.",
+      "acts": [ { "kind": "clickMath", "x": 3, "y": 13, "settle": 700 },
+                { "kind": "clickMath", "x": 2, "y": 7, "settle": 1500 } ], "hold": 3800 },
+    { "cap": "Tangent is the picture; <b>b² − 4ac = 0</b> is the algebra. The slider finds it faster.", "hold": 3800 },
+    { "cap": "For two lines: <b>parallel</b> means no solution, <b>merged into one</b> means infinitely many.", "hold": 3800 },
+    { "cap": "Trap: there is often a <b>second</b> value of k. Here k = −3 is tangent too — slide both ways before answering.", "hold": 4400 }
+  ],
+  "outro": "Lesson 6 complete · 8 practice questions in the guide"
+}

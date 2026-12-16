@@ -1,0 +1,28 @@
+{
+  "id": "single", "num": 5,
+  "title": "Single-Variable Equations",
+  "subtitle": "The Desmos Guide for Digital SAT Math",
+  "beats": [
+    { "cap": "Any one-variable equation becomes a system: graph <b>y = left side</b> and <b>y = right side</b>.", "hold": 3600 },
+    { "cap": "Every intersection is a solution — and the number of dots is the number of solutions.", "hold": 3400 },
+    { "cap": "Take 4(2x − 3) + 5 = 8x + 1. Type each side on its own line.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -4, "right": 8, "bottom": -14, "top": 26 } },
+                { "kind": "type", "id": "a", "latex": "y=4(2x-3)+5", "speed": 100 } ], "hold": 1100 },
+    { "cap": "And the right side.",
+      "acts": [ { "kind": "type", "id": "b", "latex": "y=8x+1", "speed": 120 } ], "hold": 2600 },
+    { "cap": "Parallel lines. They never touch — so the equation has <b>zero solutions</b>. No algebra needed.", "hold": 4200 },
+    { "cap": "It works for absolute values too: 3|x − 2| = x + 6.",
+      "acts": [ { "kind": "clear" },
+                { "kind": "bounds", "bounds": { "left": -4, "right": 10, "bottom": -3, "top": 18 } },
+                { "kind": "set", "expr": { "id": "a", "latex": "y=3\\operatorname{abs}(x-2)" }, "wait": 900 },
+                { "kind": "type", "id": "b", "latex": "y=x+6", "speed": 120 } ], "hold": 2200 },
+    { "cap": "Two crossings this time.",
+      "acts": [ { "kind": "clickMath", "x": 4, "y": 10, "settle": 700 },
+                { "kind": "clickMath", "x": 0, "y": 6, "settle": 1400 } ], "hold": 2600 },
+    { "cap": "<b>x = 0</b> and <b>x = 6</b>. If the question wants the sum of the solutions, that's <b>6</b>.",
+      "acts": [ { "kind": "clickMath", "x": 6, "y": 12, "settle": 1400 } ], "hold": 3600 },
+    { "cap": "Why not type the equation itself? It draws a vertical line you can't click — and it hides <b>why</b> there are 0 or many solutions.", "hold": 4400 }
+  ],
+  "outro": "Lesson 5 complete · 7 practice questions in the guide"
+}
