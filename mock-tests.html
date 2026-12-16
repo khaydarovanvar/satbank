@@ -25,7 +25,7 @@ h1{font-size:30px;font-weight:700;margin-bottom:6px}
 <div class="wrap">
   <a class="back" href="index.html">&larr; Back to SAT QBank</a>
   <h1>Full Mock Tests</h1>
-  <p class="sub">Bluebook-style adaptive practice exams &middot; 98 questions each (54 R&amp;W + 44 Math)</p>
+  <p class="sub">Bluebook-style adaptive practice exams &middot; 98 questions each (54 R&amp;W + 44 Math) &middot; plus Desmos-focused tests</p>
   <div class="grid" id="grid"></div>
   <div class="note">Each test draws a unique, non-overlapping set of questions spanning every official Reading &amp; Writing and Math domain/skill. Both sections adapt: your Module 1 score decides whether Module 2 is standard or higher-difficulty, just like the real digital SAT. Results are saved to the shared results sheet.</div>
 </div>
@@ -38,6 +38,15 @@ for (var i = 1; i <= 11; i++) {
   a.target = '_blank';
   a.innerHTML = '<div class="num">Practice Test</div><div class="name">Test ' + i + '</div><div class="meta">2 R&amp;W modules &middot; 2 Math modules<br>2 hr 14 min &middot; Adaptive</div>';
   grid.appendChild(a);
+}
+for (var t = 1; t <= 2; t++) {
+  var g = document.createElement('a');
+  g.className = 'card';
+  g.href = 'desmos-mock.html?test=' + t;
+  g.target = '_blank';
+  g.style.borderColor = 'var(--blue)';
+  g.innerHTML = '<div class="num">Desmos Guide</div><div class="name">Desmos Mock ' + t + '</div><div class="meta">2 modules &middot; 25 questions each<br>80 min &middot; Built-in Desmos</div>';
+  grid.appendChild(g);
 }
 var d = document.createElement('a');
 d.className = 'card';
