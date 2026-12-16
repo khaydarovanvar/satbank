@@ -12,12 +12,16 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const CHROME_CSS = `
 .vfilm{position:fixed;inset:0;z-index:99999;pointer-events:none;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-.vcap{position:absolute;left:0;right:0;bottom:0;padding:26px 46px 30px;
-  background:linear-gradient(to top,rgba(10,22,40,.97) 60%,rgba(10,22,40,0));
-  color:#fff;font-size:27px;line-height:1.4;font-weight:500;letter-spacing:-.01em;
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:26px 196px 32px;text-align:center;
+  background:linear-gradient(to top,rgba(10,22,40,.97) 62%,rgba(10,22,40,0));
+  color:#fff;font-size:28px;line-height:1.42;font-weight:500;letter-spacing:-.01em;
   opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .vcap.on{opacity:1;transform:none}
+/* three highlight colours: <b> a term, <em> a number, <mark> the answer */
 .vcap b{color:#64e58f;font-weight:700}
+.vcap em{color:#ffd166;font-weight:700;font-style:normal}
+.vcap mark{background:#ffd166;color:#0a1628;font-weight:800;padding:2px 10px;border-radius:8px}
+.vcap s{color:#ff8fa8;font-weight:700;text-decoration:none}
 .vtitle{position:absolute;inset:0;background:#0a1628;color:#fff;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:18px;opacity:1;transition:opacity .55s}
 .vtitle.off{opacity:0}
@@ -42,7 +46,7 @@ const CHROME_CSS = `
 .vping.go{animation:vping .7s ease-out}
 @keyframes vping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.4)}}
 /* the pen layer: hand-drawn marks over anything on screen */
-.vpen{position:absolute;inset:0;overflow:visible}
+.vpen{position:absolute;inset:0;overflow:visible;z-index:6}
 /* a result slammed on screen, for the beats that deserve it */
 .vbadge{position:absolute;right:5%;top:11%;transform:translateY(-6px) scale(.5) rotate(-3deg);opacity:0;
   background:#ff3b6b;color:#fff;font:800 46px/1 Inter,system-ui,sans-serif;padding:16px 28px;
@@ -56,11 +60,38 @@ const CHROME_CSS = `
   filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));z-index:2}
 .vmas.on{opacity:1;transform:none}
 .vmas img{width:100%;display:block}
-.vfilm.mas .vcap{padding-left:182px}
 .vsay{position:absolute;left:176px;bottom:132px;max-width:300px;background:#fff;color:#0a1628;
   font:600 19px/1.35 Inter,system-ui,sans-serif;padding:13px 16px;border-radius:15px;opacity:0;
   transform:translateY(10px) scale(.92);transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .24s;
   box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:3}
+.vq{position:absolute;left:28px;top:88px;width:516px;background:rgba(10,22,40,.975);color:#fff;
+  border-radius:18px;padding:22px 26px 24px;box-shadow:0 18px 46px rgba(0,0,0,.5);
+  border:1px solid rgba(100,229,143,.32);opacity:0;transform:translateY(14px) scale(.98);
+  transition:opacity .34s,transform .34s;z-index:4}
+.vq.on{opacity:1;transform:none}
+.vq .lab{font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  color:#64e58f;margin-bottom:13px}
+.vq .qt{font:600 22px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.vq .qt em{color:#ffd166;font-style:normal;font-weight:700}
+.vq .qt b{color:#64e58f;font-weight:700}
+.vq ol{margin:17px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.vq li{font:600 20px/1.3 Inter,system-ui,sans-serif;padding:10px 15px;border-radius:11px;
+  background:rgba(255,255,255,.075);transition:background .3s,color .3s}
+.vq li.hit{background:#64e58f;color:#0a1628;font-weight:800}
+.vq .ch{overflow:hidden;max-height:400px;transition:max-height .4s,opacity .3s,margin .4s}
+.vq .ch.gone{max-height:0;opacity:0;margin:0}
+.vq .st{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:st}
+.vq .st li{font:500 17px/1.42 Inter,system-ui,sans-serif;background:none;padding:0 0 0 36px;
+  position:relative;color:#9fb3c8;opacity:0;transform:translateY(6px);
+  transition:opacity .34s,transform .34s,color .34s}
+.vq .st li:before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;
+  width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.12);color:#9fb3c8;
+  font:800 14px/25px Inter,system-ui,sans-serif;text-align:center;transition:background .34s,color .34s}
+.vq .st li.on{opacity:1;transform:none}
+.vq .st li.cur{color:#fff}
+.vq .st li.cur:before{background:#64e58f;color:#0a1628}
+.vq .st em{color:#ffd166;font-style:normal;font-weight:700}
+.vq .st b{color:#64e58f;font-weight:700}
 .vsay:after{content:"";position:absolute;left:26px;bottom:-11px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .vsay.on{opacity:1;transform:none}
 `;
@@ -85,7 +116,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   await pg.click('#calcBtn');
   await pg.waitForFunction(() => document.querySelector('.dcg-grapher'), { timeout: 45000 });
-  await pg.evaluate(() => { document.body.classList.add('side-off'); setCalcSize(620, false); CALC.resize(); });
+  await pg.evaluate(() => { document.body.classList.add('side-off'); setCalcSize(700, false); CALC.resize(); });
   await pg.waitForTimeout(1200);
 
   await pg.addStyleTag({ content: CHROME_CSS });
@@ -98,6 +129,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       '<div class="vcur" id="vcur"></div>' +
       '<svg class="vpen" id="vpen"></svg>' +
       '<div class="vbadge" id="vbadge"></div>' +
+      '<div class="vq" id="vq"></div>' +
       '<div class="vsay" id="vsay"></div>' +
       '<div class="vmas" id="vmas"></div>' +
       '<div class="vcap" id="vcap"></div>' +
@@ -209,12 +241,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const total = S.beats.length;
   for (let i = 0; i < total; i++) {
     const b = S.beats[i];
-    await pg.evaluate(p => {
+    /* keepPen / keepBadge let a mark survive into the next caption, so a
+       drawing and the answer it leads to can share the screen */
+    await pg.evaluate(([p, keepPen, keepBadge]) => {
       document.getElementById('vbarI').style.width = p + '%';
       document.getElementById('vcap').classList.remove('on');
-      if (window.__penFade) window.__penFade();
-      const bd = document.getElementById('vbadge'); if (bd) bd.classList.remove('on');
-    }, Math.round((i / total) * 100));
+      if (!keepPen && window.__penFade) window.__penFade();
+      const bd = document.getElementById('vbadge');
+      if (bd && !keepBadge) bd.classList.remove('on');
+    }, [Math.round((i / total) * 100), !!b.keepPen, !!b.keepBadge]);
     await sleep(260);
     await pg.evaluate(t => {
       const c = document.getElementById('vcap');
@@ -261,13 +296,24 @@ async function doAct(pg, a) {
 
   } else if (k === 'type') {
     // reveal the latex a character at a time, so it reads as typing
-    await pg.evaluate(async ([id, latex, ms]) => {
+    await pg.evaluate(async ([id, latex, ms, atoms]) => {
       const sleep = x => new Promise(r => setTimeout(r, x));
+      /* latex with control sequences (\left| ...) must grow a token at a
+         time, or the half-typed command flashes as a Desmos error */
+      if (atoms && atoms.length) {
+        let acc = '';
+        for (const t of atoms) {
+          acc += t;
+          CALC.setExpression({ id, latex: acc });
+          await sleep(Math.round(ms * 2.4));
+        }
+        return;
+      }
       for (let n = 1; n <= latex.length; n++) {
         CALC.setExpression({ id, latex: latex.slice(0, n) });
         await sleep(ms);
       }
-    }, [a.id, a.latex, a.speed || 95]);
+    }, [a.id, a.latex, a.speed || 95, a.atoms || null]);
 
   } else if (k === 'set') {
     await pg.evaluate(e => CALC.setExpression(e), a.expr);
@@ -304,7 +350,9 @@ async function doAct(pg, a) {
       const S = window.__shape;
       let d = null;
       if (a.target) {
-        const els = [].slice.call(document.querySelectorAll('#view *'));
+        /* search the question panel first (it covers the lesson when open),
+           then the lesson page itself */
+        const els = [].slice.call(document.querySelectorAll('.vq.on *, #view *'));
         const hit = els.filter(function (n) {
           return n.children.length === 0 && n.textContent.trim().indexOf(a.target) === 0;
         })[0];
@@ -325,6 +373,45 @@ async function doAct(pg, a) {
     }, a);
     if (!ok) console.log('  pen act hit nothing:', JSON.stringify(a).slice(0, 80));
     await sleep((a.ms || 700) + (a.after || 220));
+
+  } else if (k === 'qcard') {
+    await pg.evaluate(a => {
+      const q = document.getElementById('vq');
+      if (a.show === false) { q.classList.remove('on'); return; }
+      if (a.text) {
+        q.innerHTML =
+          '<div class="lab">' + (a.label || '') + '</div>' +
+          '<div class="qt">' + a.text + '</div>' +
+          (a.choices
+            ? '<div class="ch"><ol>' + a.choices.map((c, i) =>
+                '<li data-i="' + i + '">' + 'ABCD'[i] + ') ' + c + '</li>').join('') + '</ol></div>'
+            : '') +
+          '<ul class="st"></ul>';
+      }
+      if (a.choicesOpen === true || a.choicesOpen === false) {
+        const ch = q.querySelector('.ch');
+        if (ch) ch.classList.toggle('gone', a.choicesOpen === false);
+      }
+      if (typeof a.hit === 'number') {
+        const li = q.querySelector('li[data-i="' + a.hit + '"]');
+        if (li) li.classList.add('hit');
+      }
+      q.classList.add('on');
+    }, a);
+    await sleep(a.after || 520);
+
+  } else if (k === 'step') {
+    await pg.evaluate(a => {
+      const st = document.querySelector('.vq .st');
+      if (!st) return;
+      [].slice.call(st.children).forEach(li => li.classList.remove('cur'));
+      let li = st.children[a.n - 1];
+      if (!li) { li = document.createElement('li'); st.appendChild(li); }
+      if (a.text) li.innerHTML = a.text;
+      void li.offsetWidth;
+      li.classList.add('on', 'cur');
+    }, a);
+    await sleep(a.after || 560);
 
   } else if (k === 'badge') {
     await pg.evaluate(t => {
