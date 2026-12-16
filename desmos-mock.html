@@ -548,15 +548,21 @@ function loadDesmos(cb){
   document.head.appendChild(s);
 }
 /* ---------- resizable calculator panel ---------- */
-var CSKEY='satDesmosCalcSize_v1', CALC_DEF=560, CALC_MIN=300, root=document.documentElement;
+/* Desmos only puts the expression list beside the graph above 450px, so that is
+   the floor for the docked panel -- any narrower and it stacks under the graph. */
+var CSKEY='satDesmosCalcSize_v1', CALC_MIN=450, CONTENT_MIN=300, root=document.documentElement;
 var CS=(function(){ try{ return JSON.parse(localStorage.getItem(CSKEY)||'{}'); }catch(e){ return {}; } })();
 function saveCS(){ try{ localStorage.setItem(CSKEY, JSON.stringify(CS)); }catch(e){} }
 function vertical(){ return window.matchMedia('(max-width:820px)').matches; }
-function maxW(){ return Math.max(CALC_MIN, window.innerWidth - 300); }
+function maxW(){ return Math.max(CALC_MIN, window.innerWidth - CONTENT_MIN); }
+function defW(){
+  var m = maxW();
+  return Math.max(Math.min(560, m), Math.min(m, Math.round(window.innerWidth * 0.42)));
+}
 function maxH(){ return Math.round(window.innerHeight * 0.85); }
 function applyCalcSize(){
   if(vertical()) root.style.setProperty('--calch', Math.max(220, Math.min(maxH(), CS.h || Math.round(window.innerHeight*0.52)))+'px');
-  else root.style.setProperty('--calc', Math.max(CALC_MIN, Math.min(maxW(), CS.w || CALC_DEF))+'px');
+  else root.style.setProperty('--calc', Math.max(CALC_MIN, Math.min(maxW(), CS.w || defW()))+'px');
 }
 function setCalcSize(px, store){
   if(vertical()){
@@ -569,7 +575,7 @@ function setCalcSize(px, store){
 }
 function calcWide(){
   if(vertical()) setCalcSize((CS.h||0) > window.innerHeight*0.7 ? Math.round(window.innerHeight*0.5) : maxH(), true);
-  else setCalcSize((CS.w||CALC_DEF) > maxW()-40 ? CALC_DEF : maxW(), true);
+  else setCalcSize((CS.w||defW()) > maxW()-40 ? defW() : maxW(), true);
   if(CALC) CALC.resize();
 }
 (function(){
