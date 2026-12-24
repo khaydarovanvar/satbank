@@ -87,7 +87,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 .qtext{font-size:16px;line-height:1.65;margin-bottom:14px;white-space:pre-wrap}
 .qtext .katex{font-size:1.02em}
 .figwrap{margin:4px 0 18px;max-width:640px}
-.figwrap svg{max-width:100%;height:auto}
+.figwrap svg{max-width:100%;height:auto;background:#fff;border-radius:6px;display:block}
+.figwrap{overflow-x:auto}
+.figtitle{font-weight:700;font-size:14px;margin:0 0 8px}
+.qtext u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.datatable.mini{margin:0;font-size:13px}
+.datatable.mini th,.datatable.mini td{padding:3px 16px}
 .datatable{border-collapse:collapse;font-size:13px;margin:4px 0 18px}
 .datatable th,.datatable td{border:1px solid var(--rule);padding:6px 12px;text-align:center}
 .datatable th{background:var(--surface-alt);font-weight:600}
@@ -217,7 +222,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 </div>
 
 <script src="figures.js"></script>
-<script src="sat10_questions_data.js"></script>
+<script src="sat10_questions_data.js?v=20261224"></script>
 <script>
 var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzGbRelzG1sMo5RrMhfvX8D-E4D-yjJRN_Rp1vmb7btqAfto5prtNRGTr7CwCupIhXXw/exec";
 var RWDIR = 'The questions in this section address a number of important reading and writing skills. Each question includes one or more passages. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s). All questions in this section are multiple-choice with four answer choices.';
@@ -260,7 +265,11 @@ function el(id){return document.getElementById(id);}
 function sprOk(val,ans){
   if(val==null)return false;
   var u=String(val).replace(/\s/g,'').toLowerCase();
-  return String(ans).split(',').some(function(a){return a.replace(/\s/g,'').toLowerCase()===u;});
+  function num(t){ var m=/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/.exec(t); if(m) return (+m[2])?(+m[1])/(+m[2]):NaN;
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(t)?+t:NaN; }
+  var un=num(u);
+  return String(ans).split(',').some(function(a){ a=a.replace(/\s/g,'').toLowerCase();
+    if(a===u) return true; var an=num(a); return !isNaN(un)&&!isNaN(an)&&Math.abs(un-an)<1e-9; });
 }
 function beginTest(){
   var name=el('studentName').value.trim();
@@ -294,6 +303,7 @@ function loadQuestion(){
     '<div class="q-tags"><span class="q-tag '+q.diff+'">'+q.diff+'</span></div></div>'+
     '<button class="q-flag'+(S.flags[key]?' flagged':'')+'" onclick="toggleFlag()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2v12M3 2l9 4-9 4"/></svg>Mark for Review</button></div>';
 
+  if(q.figureHTML){ html += '<div class="figwrap">'+q.figureHTML+'</div>'; }
   html += '<div class="qtext">'+q.text+'</div>';
 
   if(m.type==='math'){
@@ -323,7 +333,7 @@ function loadQuestion(){
     var val=typeof S.answers[key]==='string'?S.answers[key]:'';
     html+='<div class="spr-wrap"><input type="text" class="spr-input" value="'+val+'" placeholder="Your answer" oninput="saveSPR(this.value)"><div class="spr-label">Student-Produced Response &mdash; type your answer</div></div>';
     if(S.reviewing){var uv=S.answers[key]||'',rt=sprOk(uv,q.ans);
-      html+='<div class="explanation" style="background:'+(rt?'var(--green-bg)':'var(--red-bg)')+'">Correct answer: '+q.ans+(rt?' ✔':' (you answered: '+(uv||'blank')+')')+'</div>';}
+      html+='<div class="explanation" style="background:'+(rt?'var(--green-bg)':'var(--red-bg)')+'">Correct answer: '+String(q.ans).split(',')[0]+(rt?' ✔':' (you answered: '+(uv||'blank')+')')+'</div>';}
   }
   el('pane').innerHTML=html;
   if(typeof renderMathInElement === 'function'){
