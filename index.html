@@ -154,6 +154,10 @@
   .tag.Easy{background:var(--greenbg);color:var(--green-dark);} .tag.Medium{background:#fdf0db;color:#7a5c03;} .tag.Hard{background:var(--redbg);color:var(--red-dark);}
   .skilltag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:3px;margin-left:6px;vertical-align:middle;background:var(--accent-light);color:var(--accent-dark);}
   .qtext{font-size:18px;line-height:1.55;margin-bottom:18px;}
+  .qtext u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .figwrap{overflow-x:auto}
+  .figwrap svg{background:#fff;border-radius:6px;max-width:100%;height:auto}
+  .figtitle{font-weight:700;font-size:14px;margin:0 0 8px}
   .qtext .katex{font-size:1.02em;}
   .qtext .katex-display{margin:14px 0;}
   table.datatable, table.minitable{border-collapse:collapse;margin-bottom:18px;font-size:16px;}
@@ -4801,9 +4805,9 @@
         </div>
 </template>
 
-<script src="data_all.js"></script>
-<script src="hardq_data.js"></script>
-<script src="eng_data.js"></script>
+<script src="data_all.js?v=20261224"></script>
+<script src="hardq_data.js?v=20261224"></script>
+<script src="eng_data.js?v=20261224"></script>
 <script>
 var filterMode = "All";
 var VIEW = DATA.map((q,i)=>i);
@@ -5409,6 +5413,7 @@ function renderEng(){
       '<button class="markbtn '+(engFlagged[di]?'on':'')+'" onclick="toggleFlagEng()" title="Mark for review">&#9873;<\/button>'+
     '<\/div><\/div>';
   if(q.text){
+    if(q.figureHTML){ html += '<div class="figwrap">'+q.figureHTML+'<\/div>'; }
     html += '<div class="qtext">'+escapeEngHtml(q.text)+(q.diff?'<span class="tag '+q.diff+'">'+q.diff+'<\/span>':'')+'<span class="skilltag">'+q.skill+'<\/span><\/div>';
     if(q.choices){
       html += '<div class="choices">';
@@ -5451,7 +5456,7 @@ function renderEng(){
   document.getElementById('engPrevBtn').disabled = engIdx===0;
   document.getElementById('engNextBtn').textContent = engIdx===ENGVIEW.length-1 ? 'Finish' : 'Next';
 }
-function escapeEngHtml(s){ return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>'); }
+function escapeEngHtml(s){ return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/&lt;(\/?)(u|b|i)&gt;/g,'<$1$2>').replace(/\n/g,'<br>'); }
 function selectChoiceEng(i){ var di=ENGVIEW[engIdx]; engAnswered[di]=engAnswered[di]||{}; engAnswered[di].sel=i; saveProgressEng(); renderEng(); }
 function toggleElimEng(i,e){ e.stopPropagation(); var di=ENGVIEW[engIdx]; engAnswered[di]=engAnswered[di]||{}; engAnswered[di].elim=engAnswered[di].elim||{}; engAnswered[di].elim[i]=!engAnswered[di].elim[i]; saveProgressEng(); renderEng(); }
 function revealEng(){ var di=ENGVIEW[engIdx]; engAnswered[di]=engAnswered[di]||{}; engAnswered[di].revealed=!engAnswered[di].revealed; saveProgressEng(); renderEng(); }
