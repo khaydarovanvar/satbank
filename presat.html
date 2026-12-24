@@ -138,7 +138,7 @@ function setSkill(s){fSkill=s;idx=0;rebuild()}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fmt(s,allowU){ // escape, then re-allow u/b/i/br that our data carries
  var h=esc(s);
- h=h.replace(/&lt;(\/?)(u|b|i|br)&gt;/g,'<$1$2>');
+ h=h.replace(/&lt;(\/?)(u|b|i|br|sup|sub)&gt;/g,'<$1$2>');
  return h;
 }
 function render(){
@@ -188,7 +188,12 @@ function checkSpr(){
  var ok=accepted.some(function(a){
   if(a.toLowerCase()===val.toLowerCase())return true;
   var na=normNum(a),nv=normNum(val);
-  return na!==null&&nv!==null&&Math.abs(na-nv)<1e-6;
+  if(na===null||nv===null)return false;
+  if(Math.abs(na-nv)<1e-6)return true;
+  // a fraction key also accepts a decimal entry rounded or truncated to the grid (as the SAT does)
+  if(!/\//.test(a)||!/\./.test(val))return false;
+  var dmin=2;accepted.forEach(function(x){if(/^-?\d*\.\d+$/.test(x))dmin=Math.max(dmin,x.split('.')[1].length)});
+  return (val.split('.')[1]||'').length>=dmin&&Math.abs(na-nv)<Math.pow(10,-dmin);
  });
  prog[q.id]={sel:val,ok:ok}; saveProg(); render(); showExpl();
 }
